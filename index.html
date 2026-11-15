@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon</title>
+  <style>
+    /* CSS Variables for Themes */
+    :root[data-theme="white"] {
+      --bg-color: #ffffff;
+      --text-color: #0a0a0a;
+      --border-color: #e5e7eb;
+      --button-bg: #f4f4f5;
+      --button-hover: #e4e4e7;
+      --button-active: #d4d4d8;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --dot-color: #ffffff;
+      --dot-border: #999999;
+    }
+
+    :root[data-theme="black"] {
+      --bg-color: #050505;
+      --text-color: #ffffff;
+      --border-color: #27272a;
+      --button-bg: #18181b;
+      --button-hover: #27272a;
+      --button-active: #3f3f46;
+      --shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+      --dot-color: #000000;
+      --dot-border: #555555;
+    }
+
+    :root[data-theme="gray"] {
+      --bg-color: #4b5563;
+      --text-color: #ffffff;
+      --border-color: #6b7280;
+      --button-bg: #374151;
+      --button-hover: #1f2937;
+      --button-active: #111827;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --dot-color: #4b5563;
+      --dot-border: #9ca3af;
+    }
+
+    :root[data-theme="midnight"] {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --border-color: #1e293b;
+      --button-bg: #1e293b;
+      --button-hover: #334155;
+      --button-active: #475569;
+      --shadow: 0 4px 25px rgba(2, 6, 23, 0.7);
+      --dot-color: #0f172a;
+      --dot-border: #38bdf8;
+    }
+
+    /* Base Reset & Transition */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Top Right Header & Theme Switcher */
+    .top-bar {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-switcher-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .theme-button {
+      background: var(--button-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      outline: none;
+      user-select: none;
+    }
+
+    .theme-button:hover {
+      background: var(--button-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-button:active {
+      background: var(--button-active);
+      transform: translateY(0);
+    }
+
+    .theme-indicator-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--dot-color);
+      border: 2px solid var(--dot-border);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Dropdown Menu for Direct Picking */
+    .theme-dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      padding: 0.5rem;
+      min-width: 170px;
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 100;
+    }
+
+    .theme-dropdown.show {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .theme-option {
+      background: transparent;
+      color: var(--text-color);
+      border: none;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+    }
+
+    .theme-option:hover {
+      background: var(--button-bg);
+    }
+
+    .theme-option.active {
+      font-weight: 700;
+      background: var(--button-bg);
+    }
+
+    .theme-option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Centered "Coming Soon" */
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .title-coming-soon {
+      font-size: clamp(3.5rem, 12vw, 10rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-color);
+      margin: 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Right Theme Switcher -->
+  <header class="top-bar">
+    <div class="theme-switcher-group">
+      <button id="themeCycleBtn" class="theme-button" title="Switch Theme (Click to switch)">
+        <span id="themeDot" class="theme-indicator-dot"></span>
+        <span id="themeLabel">Theme: White</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <!-- Dropdown list -->
+      <div id="themeDropdown" class="theme-dropdown">
+        <button class="theme-option active" data-theme-value="white">
+          <span class="theme-option-left">
+            <span class="theme-indicator-dot" style="background: #ffffff; border-color: #999;"></span>
+            White
+          </span>
+          <span class="check-mark">✓</span>
+        </button>
+        <button class="theme-option" data-theme-value="black">
+          <span class="theme-option-left">
+            <span class="theme-indicator-dot" style="background: #000000; border-color: #555;"></span>
+            Black
+          </span>
+          <span class="check-mark"></span>
+        </button>
+        <button class="theme-option" data-theme-value="gray">
+          <span class="theme-option-left">
+            <span class="theme-indicator-dot" style="background: #4b5563; border-color: #9ca3af;"></span>
+            Gray
+          </span>
+          <span class="check-mark"></span>
+        </button>
+        <button class="theme-option" data-theme-value="midnight">
+          <span class="theme-option-left">
+            <span class="theme-indicator-dot" style="background: #0f172a; border-color: #38bdf8;"></span>
+            Midnight
+          </span>
+          <span class="check-mark"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- In the middle: Coming Soon (very big font size) -->
+  <main class="hero-container">
+    <h1 class="title-coming-soon">Coming Soon</h1>
+  </main>
+
+  <script>
+    const themes = [
+      { id: 'white', name: 'White' },
+      { id: 'black', name: 'Black' },
+      { id: 'gray', name: 'Gray' },
+      { id: 'midnight', name: 'Midnight' }
+    ];
+
+    let currentThemeIndex = 0; // Starts with white
+
+    const htmlRoot = document.documentElement;
+    const cycleBtn = document.getElementById('themeCycleBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    const dropdown = document.getElementById('themeDropdown');
+    const dropdownOptions = document.querySelectorAll('.theme-option');
+
+    function applyTheme(themeId) {
+      const index = themes.findIndex(t => t.id === themeId);
+      if (index === -1) return;
+      currentThemeIndex = index;
+      const theme = themes[index];
+
+      // Update HTML attribute
+      htmlRoot.setAttribute('data-theme', theme.id);
+
+      // Update Button label
+      themeLabel.textContent = `Theme: ${theme.name}`;
+
+      // Update Dropdown active states
+      dropdownOptions.forEach(opt => {
+        const val = opt.getAttribute('data-theme-value');
+        const check = opt.querySelector('.check-mark');
+        if (val === theme.id) {
+          opt.classList.add('active');
+          if (check) check.textContent = '✓';
+        } else {
+          opt.classList.remove('active');
+          if (check) check.textContent = '';
+        }
+      });
+    }
+
+    // Toggle dropdown or switch theme
+    cycleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdown.classList.toggle('show');
+    });
+
+    // Theme options click
+    dropdownOptions.forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const selected = opt.getAttribute('data-theme-value');
+        applyTheme(selected);
+        dropdown.classList.remove('show');
+      });
+    });
+
+    // Close dropdown on click outside
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('show');
+    });
+
+    // Keyboard shortcut 'T' to cycle themes
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 't' || e.key === 'T') {
+        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        applyTheme(themes[currentThemeIndex].id);
+      }
+    });
+
+    // Initial theme is White
+    applyTheme('white');
+  </script>
+</body>
+</html>
