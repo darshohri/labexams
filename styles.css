@@ -1,0 +1,594 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================================
+   NOTEPAD++ LIGHT / DARK THEME VARIABLES
+   ========================================================= */
+.npp-window {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Notepad++ LIGHT Theme (Classic Windows Notepad++) */
+.npp-window[data-npp-theme="light"] {
+  --npp-title-text: #111111;
+  --npp-menu-bg: #f5f5f5;
+  --npp-menu-text: #1e1e1e;
+  --npp-menu-border: #e0e0e0;
+  --npp-toolbar-bg: #f0f0f0;
+  --npp-toolbar-border: #d2d2d2;
+  --npp-sep: #c8c8c8;
+  --npp-search-bg: #f7f7f7;
+  --npp-search-input-bg: #ffffff;
+  --npp-search-input-border: #c4c4c4;
+  --npp-search-text: #1a1a1a;
+  --npp-search-placeholder: #737373;
+  --npp-tabbar-bg: #e4e4e4;
+  --npp-tab-inactive-bg: #dcdcdc;
+  --npp-tab-inactive-hover: #e9e9e9;
+  --npp-tab-inactive-text: #333333;
+  --npp-tab-active-bg: #ffffff;
+  --npp-tab-active-text: #000000;
+  --npp-tab-border: #bfbfbf;
+  --npp-tab-accent: #f28c28;
+  --npp-editor-bg: #ffffff;
+  --npp-editor-text: #000000;
+  --npp-gutter-bg: #e4e4e4;
+  --npp-gutter-text: #808080;
+  --npp-gutter-border: #d0d0d0;
+  --npp-fold-bg: #f3f3f3;
+  --npp-fold-line: #b8b8b8;
+  --npp-active-line: #e8f2ff;
+  --npp-status-bg: #f0f0f0;
+  --npp-status-text: #222222;
+  --npp-status-border: #cecece;
+  --npp-theme-btn-bg: #ffffff;
+  --npp-theme-btn-border: #bdbdbd;
+  --npp-theme-btn-hover: #eaeaea;
+  --npp-theme-btn-text: #1f2937;
+  --npp-copy-bg: #ffffff;
+  --npp-copy-border: #8cb4e8;
+  --npp-copy-hover: #e5f1fb;
+  --npp-output-bg: #ffffff;
+  --npp-output-border: #86efac;
+  --npp-output-hover: #ecfdf5;
+  --npp-icon-muted: #555555;
+
+  /* Classic Notepad++ Syntax Colors (Light) */
+  --syn-tag: #0000ff;
+  --syn-bracket: #0000ff;
+  --syn-attr: #ff0000;
+  --syn-string: #800080;
+  --syn-comment: #008000;
+  --syn-doctype: #808080;
+  --syn-keyword: #0000ff;
+  --syn-number: #ff8000;
+  --syn-css-prop: #0080ff;
+}
+
+/* Notepad++ DARK Theme (Notepad++ Dark Mode) */
+.npp-window[data-npp-theme="dark"] {
+  --npp-title-text: #e5e5e5;
+  --npp-menu-bg: #2b2b2b;
+  --npp-menu-text: #dcdcdc;
+  --npp-menu-border: #3a3a3a;
+  --npp-toolbar-bg: #292929;
+  --npp-toolbar-border: #3a3a3a;
+  --npp-sep: #484848;
+  --npp-search-bg: #242424;
+  --npp-search-input-bg: #1a1a1a;
+  --npp-search-input-border: #444444;
+  --npp-search-text: #eeeeee;
+  --npp-search-placeholder: #8e8e8e;
+  --npp-tabbar-bg: #1b1b1b;
+  --npp-tab-inactive-bg: #2b2b2b;
+  --npp-tab-inactive-hover: #353535;
+  --npp-tab-inactive-text: #b8b8b8;
+  --npp-tab-active-bg: #1e1e1e;
+  --npp-tab-active-text: #ffffff;
+  --npp-tab-border: #3c3c3c;
+  --npp-tab-accent: #f28c28;
+  --npp-editor-bg: #1e1e1e;
+  --npp-editor-text: #dcdcdc;
+  --npp-gutter-bg: #252526;
+  --npp-gutter-text: #858585;
+  --npp-gutter-border: #383838;
+  --npp-fold-bg: #202020;
+  --npp-fold-line: #4d4d4d;
+  --npp-active-line: #2a2d2e;
+  --npp-status-bg: #252526;
+  --npp-status-text: #cccccc;
+  --npp-status-border: #3a3a3a;
+  --npp-theme-btn-bg: #353535;
+  --npp-theme-btn-border: #525252;
+  --npp-theme-btn-hover: #444444;
+  --npp-theme-btn-text: #f3f4f6;
+  --npp-copy-bg: #2e3b4e;
+  --npp-copy-border: #4e80b8;
+  --npp-copy-hover: #374a63;
+  --npp-output-bg: #1e3a2f;
+  --npp-output-border: #2f855a;
+  --npp-output-hover: #254b3c;
+  --npp-icon-muted: #c2c2c2;
+
+  /* Notepad++ Dark Mode Syntax Colors */
+  --syn-tag: #569cd6;
+  --syn-bracket: #808080;
+  --syn-attr: #9cdcfe;
+  --syn-string: #ce9178;
+  --syn-comment: #6a9955;
+  --syn-doctype: #9ca3af;
+  --syn-keyword: #c586c0;
+  --syn-number: #b5cea8;
+  --syn-css-prop: #9cdcfe;
+}
+
+/* =========================================================
+   NOTEPAD++ MENU BAR (NON-FUNCTIONAL, TOP BAR)
+   ========================================================= */
+.npp-menubar {
+  height: 26px;
+  background: var(--npp-menu-bg);
+  color: var(--npp-menu-text);
+  border-bottom: 1px solid var(--npp-menu-border);
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 1px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.npp-menu-item {
+  font-size: 12px;
+  padding: 2px 7px;
+  background: transparent;
+  border: none;
+  color: var(--npp-menu-text);
+  cursor: default;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+/* =========================================================
+   NOTEPAD++ TOOLBAR ("ALL THE SYMBOLS")
+   ========================================================= */
+.npp-toolbar {
+  min-height: 30px;
+  background: var(--npp-toolbar-bg);
+  border-bottom: 1px solid var(--npp-toolbar-border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 3px 8px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.npp-tool-btn {
+  width: 24px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: default;
+  color: var(--npp-icon-muted);
+  flex-shrink: 0;
+}
+
+.npp-tool-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.npp-tool-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--npp-sep);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Functional Copy & Output Symbols in Toolbar */
+.npp-copy-btn,
+.npp-output-btn {
+  width: auto;
+  padding: 0 7px;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--npp-title-text);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.npp-copy-btn {
+  background: var(--npp-copy-bg);
+  border: 1px solid var(--npp-copy-border);
+}
+
+.npp-copy-btn:hover {
+  background: var(--npp-copy-hover);
+}
+
+.npp-copy-btn.copied {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.npp-output-btn {
+  background: var(--npp-output-bg);
+  border: 1px solid var(--npp-output-border);
+  margin-left: 2px;
+}
+
+.npp-output-btn:hover {
+  background: var(--npp-output-hover);
+}
+
+.npp-copy-toast {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #16a34a;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding-right: 6px;
+}
+
+.npp-copy-toast.show {
+  opacity: 1;
+}
+
+/* =========================================================
+   FILE SEARCH BAR + THEME TOGGLE BUTTON
+   ========================================================= */
+.npp-search-strip {
+  background: var(--npp-search-bg);
+  border-bottom: 1px solid var(--npp-tab-border);
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.npp-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 380px;
+}
+
+.npp-search-icon {
+  position: absolute;
+  left: 8px;
+  width: 14px;
+  height: 14px;
+  color: var(--npp-search-placeholder);
+  pointer-events: none;
+}
+
+.npp-search-input {
+  width: 100%;
+  height: 25px;
+  padding: 0 26px 0 28px;
+  font-size: 12px;
+  font-family: inherit;
+  background: var(--npp-search-input-bg);
+  color: var(--npp-search-text);
+  border: 1px solid var(--npp-search-input-border);
+  border-radius: 3px;
+  outline: none;
+  user-select: text;
+}
+
+.npp-search-input::placeholder {
+  color: var(--npp-search-placeholder);
+}
+
+.npp-search-input:focus {
+  border-color: #3b82f6;
+}
+
+.npp-search-clear {
+  position: absolute;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: var(--npp-search-placeholder);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.npp-search-clear.visible {
+  display: inline-flex;
+}
+
+.npp-search-clear:hover {
+  color: var(--npp-search-text);
+}
+
+.npp-search-meta {
+  font-size: 11.5px;
+  color: var(--npp-search-placeholder);
+  white-space: nowrap;
+}
+
+.npp-theme-toggle {
+  margin-left: auto;
+  background: var(--npp-theme-btn-bg);
+  color: var(--npp-theme-btn-text);
+  border: 1px solid var(--npp-theme-btn-border);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.npp-theme-toggle:hover {
+  background: var(--npp-theme-btn-hover);
+}
+
+/* =========================================================
+   FILE TABS STRIP
+   ========================================================= */
+.npp-tabbar {
+  background: var(--npp-tabbar-bg);
+  border-bottom: 1px solid var(--npp-tab-border);
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 6px 0;
+  gap: 2px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.npp-tab {
+  height: 26px;
+  padding: 0 10px 0 8px;
+  background: var(--npp-tab-inactive-bg);
+  color: var(--npp-tab-inactive-text);
+  border: 1px solid var(--npp-tab-border);
+  border-bottom: none;
+  border-top: 2px solid transparent;
+  border-radius: 2px 2px 0 0;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  position: relative;
+  top: 1px;
+}
+
+.npp-tab:hover {
+  background: var(--npp-tab-inactive-hover);
+}
+
+.npp-tab.active {
+  background: var(--npp-tab-active-bg);
+  color: var(--npp-tab-active-text);
+  border-top: 3px solid var(--npp-tab-accent);
+  height: 28px;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.npp-tab.dimmed {
+  opacity: 0.45;
+}
+
+.npp-tab.matched:not(.active) {
+  border-top: 2px solid #3b82f6;
+}
+
+.npp-tab-disk {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.npp-tab-close {
+  font-size: 12px;
+  line-height: 1;
+  margin-left: 4px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* =========================================================
+   CODE EDITOR WORKSPACE
+   ========================================================= */
+.npp-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--npp-editor-bg);
+  color: var(--npp-editor-text);
+  overflow: auto;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.npp-editor-table {
+  display: flex;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.npp-gutter {
+  display: flex;
+  flex-shrink: 0;
+  background: var(--npp-gutter-bg);
+  border-right: 1px solid var(--npp-gutter-border);
+  user-select: none;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.npp-line-nums {
+  min-width: 44px;
+  padding: 6px 8px 16px 6px;
+  text-align: right;
+  color: var(--npp-gutter-text);
+}
+
+.npp-line-num {
+  height: 20px;
+  font-size: 12.5px;
+}
+
+.npp-fold-col {
+  width: 16px;
+  background: var(--npp-fold-bg);
+  border-left: 1px solid var(--npp-gutter-border);
+  padding: 6px 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.npp-fold-cell {
+  height: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.npp-fold-box {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--npp-gutter-text);
+  font-size: 8px;
+  line-height: 7px;
+  text-align: center;
+  color: var(--npp-gutter-text);
+  background: var(--npp-editor-bg);
+}
+
+.npp-fold-vline {
+  width: 1px;
+  height: 100%;
+  background: var(--npp-fold-line);
+}
+
+.npp-code-area {
+  flex: 1;
+  padding: 6px 0 16px;
+  user-select: text;
+  white-space: pre;
+  min-width: max-content;
+}
+
+.npp-line {
+  height: 20px;
+  padding: 0 20px 0 8px;
+  cursor: text;
+}
+
+.npp-line.active-line {
+  background: var(--npp-active-line);
+}
+
+/* Syntax Token Classes */
+.tok-tag {
+  color: var(--syn-tag);
+}
+.tok-bracket {
+  color: var(--syn-bracket);
+}
+.tok-attr {
+  color: var(--syn-attr);
+}
+.tok-string {
+  color: var(--syn-string);
+}
+.tok-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.tok-doctype {
+  color: var(--syn-doctype);
+}
+.tok-keyword {
+  color: var(--syn-keyword);
+  font-weight: 600;
+}
+.tok-number {
+  color: var(--syn-number);
+}
+.tok-css-prop {
+  color: var(--syn-css-prop);
+}
+
+/* =========================================================
+   NOTEPAD++ STATUS BAR
+   ========================================================= */
+.npp-statusbar {
+  height: 24px;
+  background: var(--npp-status-bg);
+  color: var(--npp-status-text);
+  border-top: 1px solid var(--npp-status-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.npp-status-right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.npp-status-seg {
+  padding: 0 10px;
+  border-left: 1px solid var(--npp-status-border);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Output</title>
+</head>
+<body>
+  <script src="files.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      const files = Array.isArray(window.WDD_FILES) ? window.WDD_FILES : [];
+      const params = new URLSearchParams(window.location.search);
+      let requestedId = params.get('file');
+      if (!requestedId) {
+        try {
+          requestedId = sessionStorage.getItem('lastOutputFileId');
+        } catch (_) {}
+      }
+
+      const file = files.find(f => f.id === requestedId) || files[0];
+      if (!file) {
+        document.body.textContent = 'File not found.';
+        return;
+      }
+
+      try {
+        sessionStorage.setItem('lastOutputFileId', file.id);
+      } catch (_) {}
+
+      const fallbackTitle = file.name;
+      document.open();
+      document.write(file.code);
+      document.close();
+
+      if (!document.title || document.title === 'Output') {
+        document.title = fallbackTitle;
+      }
+    });
+  </script>
+</body>
+</html>

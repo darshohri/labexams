@@ -1,0 +1,605 @@
+(() => {
+  // =========================================================
+  // 1. STORAGE HELPERS & STATE
+  // =========================================================
+  function saveStorage(storage, key, val) {
+    try {
+      storage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function loadStorage(storage, key) {
+    try {
+      return storage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  const files = Array.isArray(window.WDD_FILES) ? window.WDD_FILES : [];
+  const savedFileId = loadStorage(sessionStorage, 'nppActiveFileId');
+  let activeFileId = files.some(f => f.id === savedFileId)
+    ? savedFileId
+    : (files.length > 0 ? files[0].id : null);
+  let searchQuery = '';
+  let nppTheme = loadStorage(localStorage, 'nppTheme') === 'dark' ? 'dark' : 'light';
+  let activeLineNumber = 1;
+  let copyToastTimer = null;
+
+  const nppWindow = document.getElementById('nppWindow');
+  const nppThemeToggle = document.getElementById('nppThemeToggle');
+  const nppThemeIcon = document.getElementById('nppThemeIcon');
+  const nppThemeLabel = document.getElementById('nppThemeLabel');
+  const nppCopyBtn = document.getElementById('nppCopyBtn');
+  const nppOutputBtn = document.getElementById('nppOutputBtn');
+  const nppCopyToast = document.getElementById('nppCopyToast');
+  const nppFileSearch = document.getElementById('nppFileSearch');
+  const nppSearchClear = document.getElementById('nppSearchClear');
+  const nppSearchMeta = document.getElementById('nppSearchMeta');
+  const nppTabBar = document.getElementById('nppTabBar');
+  const nppLineNums = document.getElementById('nppLineNums');
+  const nppFoldCol = document.getElementById('nppFoldCol');
+  const nppCodeArea = document.getElementById('nppCodeArea');
+  const nppStatusLang = document.getElementById('nppStatusLang');
+  const nppStatusLength = document.getElementById('nppStatusLength');
+  const nppStatusPos = document.getElementById('nppStatusPos');
+
+  // =========================================================
+  // 2. SAFE HTML ESCAPING & LINE-BY-LINE SYNTAX HIGHLIGHTER
+  // =========================================================
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function highlightCssValue(val) {
+    let out = '';
+    let i = 0;
+    while (i < val.length) {
+      if (val[i] === '#' && /[0-9a-fA-F]/.test(val[i + 1] || '')) {
+        let j = i + 1;
+        while (j < val.length && /[0-9a-fA-F]/.test(val[j])) j++;
+        out += `<span class="tok-number">${escapeHtml(val.slice(i, j))}</span>`;
+        i = j;
+        continue;
+      }
+      if (/\d/.test(val[i])) {
+        let j = i;
+        while (j < val.length && /[\d.]/.test(val[j])) j++;
+        while (j < val.length && /[a-zA-Z%]/.test(val[j])) j++;
+        out += `<span class="tok-number">${escapeHtml(val.slice(i, j))}</span>`;
+        i = j;
+        continue;
+      }
+      out += escapeHtml(val[i]);
+      i++;
+    }
+    return out;
+  }
+
+  function highlightCssLine(line) {
+    if (line === '') return ' ';
+    const commentIdx = line.indexOf('/*');
+    let codePart = line;
+    let commentPart = '';
+    if (commentIdx !== -1) {
+      codePart = line.slice(0, commentIdx);
+      commentPart = `<span class="tok-comment">${escapeHtml(line.slice(commentIdx))}</span>`;
+    }
+
+    const propMatch = codePart.match(/^(\s*)([a-zA-Z-]+)(\s*:\s*)(.*)$/);
+    if (propMatch) {
+      const [, indent, prop, colon, rest] = propMatch;
+      return `${escapeHtml(indent)}<span class="tok-css-prop">${escapeHtml(prop)}</span>${escapeHtml(colon)}${highlightCssValue(rest)}${commentPart}`;
+    }
+
+    const selMatch = codePart.match(/^(\s*)([.#]?[a-zA-Z0-9_-]+)(\s*\{.*)$/);
+    if (selMatch) {
+      const [, indent, sel, braceRest] = selMatch;
+      return `${escapeHtml(indent)}<span class="tok-tag">${escapeHtml(sel)}</span>${escapeHtml(braceRest)}${commentPart}`;
+    }
+
+    return `${escapeHtml(codePart)}${commentPart}` || ' ';
+  }
+
+  function highlightJsLine(line) {
+    if (line === '') return ' ';
+    let result = '';
+    let i = 0;
+    const keywords = new Set([
+      'function', 'var', 'let', 'const', 'if', 'else', 'return',
+      'true', 'false', 'null', 'for', 'while', 'new', 'document'
+    ]);
+
+    while (i < line.length) {
+      if (line[i] === '/' && line[i + 1] === '/') {
+        result += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+        break;
+      }
+      if (line[i] === '"' || line[i] === "'") {
+        const quote = line[i];
+        let j = i + 1;
+        while (j < line.length && line[j] !== quote) {
+          if (line[j] === '\\') j++;
+          j++;
+        }
+        const strToken = line.slice(i, Math.min(j + 1, line.length));
+        result += `<span class="tok-string">${escapeHtml(strToken)}</span>`;
+        i = j + 1;
+        continue;
+      }
+      if (/[a-zA-Z_$]/.test(line[i])) {
+        let j = i;
+        while (j < line.length && /[a-zA-Z0-9_$]/.test(line[j])) j++;
+        const word = line.slice(i, j);
+        result += keywords.has(word)
+          ? `<span class="tok-keyword">${escapeHtml(word)}</span>`
+          : escapeHtml(word);
+        i = j;
+        continue;
+      }
+      if (/\d/.test(line[i])) {
+        let j = i;
+        while (j < line.length && /\d/.test(line[j])) j++;
+        result += `<span class="tok-number">${escapeHtml(line.slice(i, j))}</span>`;
+        i = j;
+        continue;
+      }
+      result += escapeHtml(line[i]);
+      i++;
+    }
+    return result;
+  }
+
+  function highlightTagChunk(tagStr) {
+    const doctypeMatch = tagStr.match(/^<!DOCTYPE[\s\S]*>$/i);
+    if (doctypeMatch) {
+      return `<span class="tok-doctype">${escapeHtml(tagStr)}</span>`;
+    }
+
+    let out = '';
+    let i = 0;
+    const len = tagStr.length;
+
+    if (tagStr.startsWith('</')) {
+      out += `<span class="tok-bracket">${escapeHtml('</')}</span>`;
+      i = 2;
+    } else if (tagStr.startsWith('<')) {
+      out += `<span class="tok-bracket">${escapeHtml('<')}</span>`;
+      i = 1;
+    }
+
+    let nameEnd = i;
+    while (nameEnd < len && /[a-zA-Z0-9:-]/.test(tagStr[nameEnd])) {
+      nameEnd++;
+    }
+    if (nameEnd > i) {
+      out += `<span class="tok-tag">${escapeHtml(tagStr.slice(i, nameEnd))}</span>`;
+      i = nameEnd;
+    }
+
+    while (i < len) {
+      if (tagStr.slice(i) === '/>' || tagStr.slice(i) === '>') {
+        out += `<span class="tok-bracket">${escapeHtml(tagStr.slice(i))}</span>`;
+        break;
+      }
+      if (/\s/.test(tagStr[i])) {
+        out += escapeHtml(tagStr[i]);
+        i++;
+        continue;
+      }
+      if (tagStr[i] === '"' || tagStr[i] === "'") {
+        const quote = tagStr[i];
+        let j = i + 1;
+        while (j < len && tagStr[j] !== quote) j++;
+        const strVal = tagStr.slice(i, Math.min(j + 1, len));
+        out += `<span class="tok-string">${escapeHtml(strVal)}</span>`;
+        i = j + 1;
+        continue;
+      }
+      if (tagStr[i] === '=') {
+        out += '=';
+        i++;
+        continue;
+      }
+      if (/[a-zA-Z0-9_:-]/.test(tagStr[i])) {
+        let j = i;
+        while (j < len && /[a-zA-Z0-9_:-]/.test(tagStr[j])) j++;
+        out += `<span class="tok-attr">${escapeHtml(tagStr.slice(i, j))}</span>`;
+        i = j;
+        continue;
+      }
+      out += escapeHtml(tagStr[i]);
+      i++;
+    }
+
+    return out;
+  }
+
+  function highlightHtmlCode(code) {
+    const lines = code.split('\n');
+    let inComment = false;
+    let inStyle = false;
+    let inScript = false;
+
+    return lines.map((line) => {
+      if (inStyle) {
+        const endStyleIdx = line.toLowerCase().indexOf('</style>');
+        if (endStyleIdx !== -1) {
+          inStyle = false;
+          const before = line.slice(0, endStyleIdx);
+          const after = line.slice(endStyleIdx);
+          return highlightCssLine(before) + highlightTagChunk(after);
+        }
+        return highlightCssLine(line);
+      }
+
+      if (inScript) {
+        const endScriptIdx = line.toLowerCase().indexOf('</script>');
+        if (endScriptIdx !== -1) {
+          inScript = false;
+          const before = line.slice(0, endScriptIdx);
+          const after = line.slice(endScriptIdx);
+          return highlightJsLine(before) + highlightTagChunk(after);
+        }
+        return highlightJsLine(line);
+      }
+
+      let out = '';
+      let i = 0;
+      while (i < line.length) {
+        if (inComment) {
+          const endIdx = line.indexOf('-->', i);
+          if (endIdx === -1) {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+            i = line.length;
+          } else {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i, endIdx + 3))}</span>`;
+            inComment = false;
+            i = endIdx + 3;
+          }
+          continue;
+        }
+
+        if (line.startsWith('<!--', i)) {
+          const endIdx = line.indexOf('-->', i + 4);
+          if (endIdx === -1) {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+            inComment = true;
+            i = line.length;
+          } else {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i, endIdx + 3))}</span>`;
+            i = endIdx + 3;
+          }
+          continue;
+        }
+
+        if (line[i] === '<') {
+          const closeIdx = line.indexOf('>', i);
+          if (closeIdx !== -1) {
+            const tagText = line.slice(i, closeIdx + 1);
+            out += highlightTagChunk(tagText);
+            if (/^<style\b/i.test(tagText) && !tagText.endsWith('/>')) {
+              inStyle = true;
+            } else if (/^<script\b/i.test(tagText) && !tagText.endsWith('/>')) {
+              inScript = true;
+            }
+            i = closeIdx + 1;
+            continue;
+          }
+        }
+
+        const nextLt = line.indexOf('<', i);
+        const textEnd = nextLt === -1 ? line.length : nextLt;
+        out += escapeHtml(line.slice(i, textEnd));
+        i = textEnd;
+      }
+
+      return out === '' ? ' ' : out;
+    });
+  }
+
+  // =========================================================
+  // 3. SEARCH ORDERING & TABS RENDERING
+  // =========================================================
+  function getOrderedFiles(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      return files.map((file, idx) => ({
+        file,
+        matched: false,
+        dimmed: false,
+        score: idx
+      }));
+    }
+
+    const scored = files.map((file, idx) => {
+      const lowerName = file.name.toLowerCase();
+      let rank = 3;
+      if (lowerName === q) {
+        rank = 0;
+      } else if (lowerName.startsWith(q)) {
+        rank = 1;
+      } else if (lowerName.includes(q)) {
+        rank = 2;
+      }
+      return {
+        file,
+        matched: rank < 3,
+        dimmed: rank === 3,
+        rank,
+        idx
+      };
+    });
+
+    scored.sort((a, b) => {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      return a.idx - b.idx;
+    });
+
+    return scored;
+  }
+
+  function createTabDiskSvg() {
+    return `<svg class="npp-tab-disk" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 2h10l2 2v10H2V2z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/>
+      <rect x="4" y="2" width="6" height="4" fill="#e2e8f0"/>
+      <rect x="4" y="9" width="8" height="5" fill="#ffffff"/>
+    </svg>`;
+  }
+
+  function renderTabs() {
+    const ordered = getOrderedFiles(searchQuery);
+    const matchCount = ordered.filter(item => item.matched).length;
+
+    if (!searchQuery.trim()) {
+      nppSearchMeta.textContent = `${files.length} files`;
+    } else if (matchCount > 0) {
+      nppSearchMeta.textContent = `${matchCount} match${matchCount === 1 ? '' : 'es'} moved first`;
+    } else {
+      nppSearchMeta.textContent = 'No matching file name';
+    }
+
+    nppTabBar.innerHTML = '';
+
+    ordered.forEach(({ file, matched, dimmed }) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'npp-tab';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(file.id === activeFileId));
+      if (file.id === activeFileId) tab.classList.add('active');
+      if (matched) tab.classList.add('matched');
+      if (dimmed) tab.classList.add('dimmed');
+
+      tab.innerHTML = `${createTabDiskSvg()}<span>${escapeHtml(file.name)}</span><span class="npp-tab-close" aria-hidden="true">×</span>`;
+
+      tab.addEventListener('click', () => {
+        activeFileId = file.id;
+        saveStorage(sessionStorage, 'nppActiveFileId', activeFileId);
+        activeLineNumber = 1;
+        renderTabs();
+        renderEditor();
+      });
+
+      nppTabBar.appendChild(tab);
+    });
+  }
+
+  // =========================================================
+  // 4. EDITOR & STATUS BAR RENDERING
+  // =========================================================
+  function isFoldStartLine(rawLine) {
+    const trimmed = rawLine.trim();
+    if (!trimmed.startsWith('<') || trimmed.startsWith('</') || trimmed.startsWith('<!')) {
+      return false;
+    }
+    const tagMatch = trimmed.match(/^<([a-zA-Z0-9]+)/);
+    if (!tagMatch) return false;
+    const tag = tagMatch[1].toLowerCase();
+    const voidTags = new Set(['br', 'hr', 'img', 'input', 'meta', 'link']);
+    if (voidTags.has(tag)) return false;
+    return !trimmed.includes(`</${tag}>`);
+  }
+
+  function updateStatusPosition(file, lineNum) {
+    const lines = file.code.split('\n');
+    const clamped = Math.max(1, Math.min(lineNum, lines.length));
+    let pos = 1;
+    for (let i = 0; i < clamped - 1; i++) {
+      pos += lines[i].length + 2;
+    }
+    nppStatusPos.innerHTML = `Ln : ${clamped} &nbsp;&nbsp; Col : 1 &nbsp;&nbsp; Pos : ${pos}`;
+  }
+
+  function renderEditor() {
+    const file = files.find(f => f.id === activeFileId) || files[0];
+    if (!file) return;
+
+    nppStatusLang.textContent = file.language || 'Hyper Text Markup Language file';
+
+    const rawLines = file.code.split('\n');
+    const highlightedLines = highlightHtmlCode(file.code);
+
+    nppStatusLength.innerHTML = `length : ${file.code.length} &nbsp;&nbsp; lines : ${rawLines.length}`;
+    updateStatusPosition(file, activeLineNumber);
+
+    const numsFrag = document.createDocumentFragment();
+    const foldFrag = document.createDocumentFragment();
+    const codeFrag = document.createDocumentFragment();
+
+    rawLines.forEach((rawLine, idx) => {
+      const lineNum = idx + 1;
+
+      const numDiv = document.createElement('div');
+      numDiv.className = 'npp-line-num';
+      numDiv.textContent = String(lineNum);
+      numsFrag.appendChild(numDiv);
+
+      const foldDiv = document.createElement('div');
+      foldDiv.className = 'npp-fold-cell';
+      if (isFoldStartLine(rawLine)) {
+        const box = document.createElement('span');
+        box.className = 'npp-fold-box';
+        box.textContent = '-';
+        foldDiv.appendChild(box);
+      } else {
+        const vline = document.createElement('span');
+        vline.className = 'npp-fold-vline';
+        foldDiv.appendChild(vline);
+      }
+      foldFrag.appendChild(foldDiv);
+
+      const codeDiv = document.createElement('div');
+      codeDiv.className = 'npp-line';
+      if (lineNum === activeLineNumber) {
+        codeDiv.classList.add('active-line');
+      }
+      codeDiv.innerHTML = highlightedLines[idx];
+      codeDiv.addEventListener('click', () => {
+        activeLineNumber = lineNum;
+        const prevActive = nppCodeArea.querySelector('.npp-line.active-line');
+        if (prevActive) prevActive.classList.remove('active-line');
+        codeDiv.classList.add('active-line');
+        updateStatusPosition(file, activeLineNumber);
+      });
+      codeFrag.appendChild(codeDiv);
+    });
+
+    nppLineNums.innerHTML = '';
+    nppFoldCol.innerHTML = '';
+    nppCodeArea.innerHTML = '';
+
+    nppLineNums.appendChild(numsFrag);
+    nppFoldCol.appendChild(foldFrag);
+    nppCodeArea.appendChild(codeFrag);
+  }
+
+  // =========================================================
+  // 5. NOTEPAD++ LIGHT / DARK THEME TOGGLE (BUTTON & 'T' KEY)
+  // =========================================================
+  function applyNppTheme(theme) {
+    nppTheme = theme === 'dark' ? 'dark' : 'light';
+    saveStorage(localStorage, 'nppTheme', nppTheme);
+    nppWindow.setAttribute('data-npp-theme', nppTheme);
+    if (nppTheme === 'dark') {
+      nppThemeIcon.textContent = '☀️';
+      nppThemeLabel.textContent = 'Light Theme';
+    } else {
+      nppThemeIcon.textContent = '🌙';
+      nppThemeLabel.textContent = 'Dark Theme';
+    }
+  }
+
+  function toggleNppTheme() {
+    applyNppTheme(nppTheme === 'light' ? 'dark' : 'light');
+  }
+
+  nppThemeToggle.addEventListener('click', toggleNppTheme);
+
+  // =========================================================
+  // 6. CLIPBOARD COPY FEATURE
+  // =========================================================
+  async function copyActiveFileCode() {
+    const file = files.find(f => f.id === activeFileId) || files[0];
+    if (!file) return;
+
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(file.code);
+        copied = true;
+      } catch (_) {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      const helper = document.createElement('textarea');
+      helper.value = file.code;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(helper);
+    }
+
+    const labelSpan = nppCopyBtn.querySelector('span');
+    if (labelSpan) labelSpan.textContent = copied ? 'Copied!' : 'Copy';
+    nppCopyBtn.classList.toggle('copied', copied);
+    nppCopyToast.textContent = copied
+      ? `Copied "${file.name}" to clipboard`
+      : 'Copy failed — select text manually';
+    nppCopyToast.classList.add('show');
+
+    if (copyToastTimer) clearTimeout(copyToastTimer);
+    copyToastTimer = setTimeout(() => {
+      if (labelSpan) labelSpan.textContent = 'Copy';
+      nppCopyBtn.classList.remove('copied');
+      nppCopyToast.classList.remove('show');
+    }, 1800);
+  }
+
+  nppCopyBtn.addEventListener('click', copyActiveFileCode);
+
+  function openActiveFileOutput() {
+    const file = files.find(f => f.id === activeFileId) || files[0];
+    if (!file) return;
+    window.open(`output.html?file=${encodeURIComponent(file.id)}`, '_blank');
+  }
+
+  nppOutputBtn.addEventListener('click', openActiveFileOutput);
+
+  // =========================================================
+  // 7. SEARCH INPUT & KEYBOARD SHORTCUT ('T')
+  // =========================================================
+  nppFileSearch.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    nppSearchClear.classList.toggle('visible', searchQuery.length > 0);
+    renderTabs();
+  });
+
+  nppFileSearch.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const ordered = getOrderedFiles(searchQuery);
+      if (ordered.length > 0 && ordered[0].matched) {
+        activeFileId = ordered[0].file.id;
+        saveStorage(sessionStorage, 'nppActiveFileId', activeFileId);
+        activeLineNumber = 1;
+        renderTabs();
+        renderEditor();
+      }
+    }
+  });
+
+  nppSearchClear.addEventListener('click', () => {
+    searchQuery = '';
+    nppFileSearch.value = '';
+    nppSearchClear.classList.remove('visible');
+    renderTabs();
+    nppFileSearch.focus();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+    if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 't' || e.key === 'T')) {
+      toggleNppTheme();
+    }
+  });
+
+  applyNppTheme(nppTheme);
+  renderTabs();
+  renderEditor();
+})();
