@@ -2048,5 +2048,222 @@ footer {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'form-validation',
+    name: 'Form Validation',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Registration Form Validation</h2>
+
+    <form onsubmit="return validateForm()">
+        <label>Name:</label><br>
+        <input type="text" id="name" placeholder="Enter full name"><br><br>
+
+        <label>Email:</label><br>
+        <input type="text" id="email" placeholder="Enter email"><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" placeholder="Min 6 characters"><br><br>
+
+        <label>Confirm Password:</label><br>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password"><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.querySelector("#email").value.trim();
+            let pass = document.getElementById("password").value;
+            let confirmPass = document.querySelector("#confirmPassword").value;
+            let msg = document.getElementById("msg");
+
+            if (name === "" || email === "" || pass === "" || confirmPass === "") {
+                msg.style.color = "red";
+                msg.innerText = "All fields are required.";
+                return false;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                msg.style.color = "red";
+                msg.innerText = "Please enter a valid email address.";
+                return false;
+            }
+
+            if (pass.length < 6) {
+                msg.style.color = "red";
+                msg.innerText = "Password must be at least 6 characters long.";
+                return false;
+            }
+
+            if (pass !== confirmPass) {
+                msg.style.color = "red";
+                msg.innerText = "Passwords do not match.";
+                return false;
+            }
+
+            msg.style.color = "green";
+            msg.innerText = "Form submitted successfully!";
+            return false;
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'bulb-on-off',
+    name: 'Bulb On/Off',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb On Off</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 40px;
+        }
+        #bulb {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid black;
+            background-color: lightgray;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Bulb On / Off</h2>
+    <div id="bulb"></div>
+    <p id="status">Bulb is OFF</p>
+
+    <button onclick="turnOn()">Turn ON</button>
+    <button onclick="turnOff()">Turn OFF</button>
+
+    <script>
+        function turnOn() {
+            let bulb = document.getElementById("bulb");
+            bulb.style.backgroundColor = "yellow";
+            bulb.style.boxShadow = "0 0 30px gold";
+            document.getElementById("status").innerText = "Bulb is ON";
+        }
+
+        function turnOff() {
+            let bulb = document.getElementById("bulb");
+            bulb.style.backgroundColor = "lightgray";
+            bulb.style.boxShadow = "none";
+            document.getElementById("status").innerText = "Bulb is OFF";
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'show-hide-password',
+    name: 'Show/Hide Password',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Hide Password</title>
+</head>
+<body>
+    <h2>Show / Hide Password</h2>
+
+    <label>Password:</label>
+    <input type="password" id="pass" placeholder="Enter password">
+    <button id="toggleBtn" onclick="togglePassword()">Show</button>
+
+    <script>
+        function togglePassword() {
+            let pass = document.getElementById("pass");
+            let btn = document.getElementById("toggleBtn");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+                btn.innerText = "Hide";
+            } else {
+                pass.type = "password";
+                btn.innerText = "Show";
+            }
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'font-size-changer',
+    name: 'Font Size Changer',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Size Changer</title>
+</head>
+<body>
+    <h2>Font Size Changer</h2>
+
+    <input type="text" id="textInput" placeholder="Type your text here" onkeyup="showText()">
+    <br><br>
+
+    <button onclick="increaseSize()">Increase (+)</button>
+    <button onclick="decreaseSize()">Decrease (-)</button>
+    <button onclick="resetSize()">Reset</button>
+
+    <p id="sizeInfo">Font Size: 20px</p>
+    <p id="display" style="font-size: 20px;">Your typed text will appear here</p>
+
+    <script>
+        let size = 20;
+
+        function showText() {
+            let text = document.getElementById("textInput").value;
+            let display = document.getElementById("display");
+            display.innerText = text === "" ? "Your typed text will appear here" : text;
+        }
+
+        function increaseSize() {
+            size = size + 4;
+            document.getElementById("display").style.fontSize = size + "px";
+            document.getElementById("sizeInfo").innerText = "Font Size: " + size + "px";
+        }
+
+        function decreaseSize() {
+            if (size > 8) {
+                size = size - 4;
+                document.getElementById("display").style.fontSize = size + "px";
+                document.getElementById("sizeInfo").innerText = "Font Size: " + size + "px";
+            }
+        }
+
+        function resetSize() {
+            size = 20;
+            document.getElementById("display").style.fontSize = size + "px";
+            document.getElementById("sizeInfo").innerText = "Font Size: " + size + "px";
+        }
+    </script>
+</body>
+</html>`
   }
 ];
+
+window.WDD_FILES.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
