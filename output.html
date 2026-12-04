@@ -88,9 +88,63 @@
         };
       }
 
+      function extractGenericBundle(rawCode) {
+        var markerRegex = /(?:<!--\s*=+\s*\d+\.\s*([^\s=]+)\s*=+\s*-->|\/\*\s*=+\s*\d+\.\s*([^\s=]+)\s*=+\s*\*\/)/g;
+        var matches = [];
+        var m;
+        while ((m = markerRegex.exec(rawCode)) !== null) {
+          matches.push({
+            name: (m[1] || m[2] || '').toLowerCase(),
+            start: m.index,
+            contentStart: m.index + m[0].length
+          });
+        }
+        if (matches.length < 2) return null;
+
+        var html = '';
+        var cssList = [];
+        var jsList = [];
+        for (var i = 0; i < matches.length; i++) {
+          var end = i + 1 < matches.length ? matches[i + 1].start : rawCode.length;
+          var body = rawCode.slice(matches[i].contentStart, end).trim();
+          var name = matches[i].name;
+          if (name.endsWith('.html') && !html) {
+            html = body;
+          } else if (name.endsWith('.css')) {
+            cssList.push(body);
+          } else if (name.endsWith('.js')) {
+            jsList.push(body);
+          }
+        }
+        if (!html) return null;
+
+        if (cssList.length > 0) {
+          var styleBlock = '<style>\n' + cssList.join('\n\n') + '\n</style>';
+          if (/<link[^>]*rel=["']stylesheet["'][^>]*>/i.test(html)) {
+            html = html.replace(/<link[^>]*rel=["']stylesheet["'][^>]*>/i, styleBlock);
+          } else if (/<\/head>/i.test(html)) {
+            html = html.replace(/<\/head>/i, styleBlock + '\n</head>');
+          } else {
+            html = styleBlock + '\n' + html;
+          }
+        }
+        if (jsList.length > 0) {
+          var scriptBlock = '<script>\n' + jsList.join('\n\n') + '\n<\/script>';
+          if (/<script[^>]*src=["'][^"']+["'][^>]*><\/script>/i.test(html)) {
+            html = html.replace(/<script[^>]*src=["'][^"']+["'][^>]*><\/script>/i, scriptBlock);
+          } else if (/<\/body>/i.test(html)) {
+            html = html.replace(/<\/body>/i, scriptBlock + '\n</body>');
+          } else {
+            html += '\n' + scriptBlock;
+          }
+        }
+        return html;
+      }
+
       var htmlToRender = file.code;
       var multiSections = extractSections(file.code);
       var regSections = !multiSections ? extractRegistrationSections(file.code) : null;
+      var genericHtml = !multiSections && !regSections ? extractGenericBundle(file.code) : null;
       var isMultiPage = Boolean(multiSections);
       var currentSubPage = getQueryParam('page') === 'index' ? 'index' : 'calculator';
 
@@ -105,6 +159,8 @@
         }
       } else if (regSections) {
         htmlToRender = regSections.html;
+      } else if (genericHtml) {
+        htmlToRender = genericHtml;
       }
 
       var fallbackTitle = file.name;

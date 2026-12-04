@@ -457,5 +457,475 @@ form.addEventListener("submit", function(event) {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'college-webpage',
+    name: 'College Webpage',
+    language: 'Hyper Text Markup Language file',
+    code: `<!-- ==================== 1. index.html ==================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .highlight {
+            background-color: lightyellow;
+            padding: 10px;
+            border: 1px dashed black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Information Portal</h1>
+        <p style="color: lightyellow; font-size: 16px;">B.Tech Computer Engineering - Semester 3</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#media">Media</a>
+    </nav>
+
+    <section id="about">
+        <h2>About Department</h2>
+        <article class="box">
+            <h3>Welcome Message</h3>
+            <p>Welcome to the <b>Computer Engineering</b> portal. This page demonstrates <i>HTML5 semantic tags</i>, <u>text formatting</u>, and <mark>CSS Box Model</mark>.</p>
+            <img src="campus.jpg" alt="College Campus" width="300" height="180">
+        </article>
+
+        <aside class="box">
+            <h3>Notice Board</h3>
+            <p class="highlight">Practical exams start next week. Carry your lab file and ID card.</p>
+        </aside>
+    </section>
+
+    <hr>
+
+    <section id="courses">
+        <h2>Courses and Activities</h2>
+        <article class="box">
+            <h3>Core Subjects</h3>
+            <ol>
+                <li>Website Designing and Development</li>
+                <li>Data Structures and Algorithms</li>
+                <li>Python Programming</li>
+                <li>Software Engineering</li>
+            </ol>
+
+            <h3>Student Clubs</h3>
+            <ul>
+                <li>Coding Club</li>
+                <li>Robotics Society</li>
+                <li>Design Committee</li>
+            </ul>
+        </article>
+    </section>
+
+    <hr>
+
+    <section id="media">
+        <h2>Campus Media</h2>
+        <article class="box">
+            <h3>College Anthem</h3>
+            <audio controls>
+                <source src="anthem.mp3" type="audio/mpeg">
+            </audio>
+
+            <h3>Campus Tour</h3>
+            <video width="320" height="200" controls>
+                <source src="campus.mp4" type="video/mp4">
+            </video>
+        </article>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Student Information Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+
+/* ==================== 2. style.css ==================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: whitesmoke;
+    color: black;
+}
+
+header {
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: darkblue;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    margin: 0 5px;
+    border: 1px solid white;
+}
+
+nav a:hover {
+    background-color: white;
+    color: navy;
+}
+
+section {
+    width: 85%;
+    margin: 20px auto;
+}
+
+h2 {
+    color: navy;
+    text-transform: uppercase;
+    border-bottom: 2px solid navy;
+}
+
+.box {
+    background-color: white;
+    border: 2px solid gray;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+aside {
+    background-color: aliceblue;
+    border-left: 5px solid navy;
+}
+
+footer {
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 20px;
+}`
+  },
+  {
+    id: 'timetable',
+    name: 'Timetable',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            color: navy;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        table {
+            width: 85%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 12px;
+            text-align: center;
+        }
+        .title-row {
+            background-color: navy;
+            color: white;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+        .header-row {
+            background-color: lightsteelblue;
+            font-weight: bold;
+        }
+        .day {
+            background-color: aliceblue;
+            font-weight: bold;
+        }
+        .lab {
+            background-color: lightyellow;
+            font-weight: bold;
+            font-style: italic;
+        }
+        .lunch {
+            background-color: lightcoral;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Department of Computer Engineering</h1>
+
+    <table>
+        <tr class="title-row">
+            <th colspan="7">B.Tech Semester 3 - Weekly Timetable</th>
+        </tr>
+        <tr class="header-row">
+            <th>Day</th>
+            <th>9:00 - 10:00</th>
+            <th>10:00 - 11:00</th>
+            <th>11:00 - 12:00</th>
+            <th>12:00 - 1:00</th>
+            <th>1:00 - 2:00</th>
+            <th>2:00 - 3:00</th>
+        </tr>
+        <tr>
+            <td class="day">Monday</td>
+            <td>DSA</td>
+            <td>WDD</td>
+            <td>PS</td>
+            <td rowspan="5" class="lunch">L<br>U<br>N<br>C<br>H</td>
+            <td colspan="2" class="lab">WDD Lab</td>
+        </tr>
+        <tr>
+            <td class="day">Tuesday</td>
+            <td>DCCA</td>
+            <td>SE</td>
+            <td>PPY</td>
+            <td>DSA</td>
+            <td>WDD</td>
+        </tr>
+        <tr>
+            <td class="day">Wednesday</td>
+            <td colspan="2" class="lab">DSA Lab</td>
+            <td>SE</td>
+            <td>PS</td>
+            <td>DCCA</td>
+        </tr>
+        <tr>
+            <td class="day">Thursday</td>
+            <td>PPY</td>
+            <td>WDD</td>
+            <td>DSA</td>
+            <td colspan="2" class="lab">Python Lab</td>
+        </tr>
+        <tr>
+            <td class="day">Friday</td>
+            <td>SE</td>
+            <td>PS</td>
+            <td>DCCA</td>
+            <td>PPY</td>
+            <td>Seminar</td>
+        </tr>
+    </table>
+</body>
+</html>`
+  },
+  {
+    id: 'array-and-loops',
+    name: 'Array and Loops',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays, Switch and Loops</title>
+</head>
+<body>
+    <h2>JavaScript Arrays, Switch and Loops</h2>
+
+    <p id="arrDisplay">Array: 78, 85, 92, 64, 88</p>
+
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="addNum()">Add (Push)</button>
+    <button onclick="removeNum()">Remove (Pop)</button>
+    <br><br>
+
+    <label>Choose Operation:</label>
+    <select id="choice">
+        <option value="for">Sum using for loop</option>
+        <option value="while">Maximum using while loop</option>
+        <option value="dowhile">Reverse using do-while loop</option>
+        <option value="forin">Index and Value using for/in loop</option>
+    </select>
+    <button onclick="runTask()">Run</button>
+
+    <p id="output"></p>
+
+    <script>
+        let nums = [78, 85, 92, 64, 88];
+
+        function showArray() {
+            document.getElementById("arrDisplay").innerText = "Array: " + nums.join(", ");
+        }
+
+        function addNum() {
+            let input = document.getElementById("num").value;
+            if (input != "") {
+                nums.push(Number(input));
+                document.getElementById("num").value = "";
+                showArray();
+            }
+        }
+
+        function removeNum() {
+            nums.pop();
+            showArray();
+        }
+
+        function runTask() {
+            let choice = document.getElementById("choice").value;
+            let out = document.getElementById("output");
+
+            if (nums.length == 0) {
+                out.innerText = "Array is empty.";
+                return;
+            }
+
+            let text = "";
+
+            switch (choice) {
+                case "for":
+                    let sum = 0;
+                    for (let i = 0; i < nums.length; i++) {
+                        sum = sum + nums[i];
+                    }
+                    text = "Sum = " + sum;
+                    break;
+
+                case "while":
+                    let max = nums[0];
+                    let j = 1;
+                    while (j < nums.length) {
+                        if (nums[j] > max) {
+                            max = nums[j];
+                        }
+                        j++;
+                    }
+                    text = "Maximum = " + max;
+                    break;
+
+                case "dowhile":
+                    let k = nums.length - 1;
+                    do {
+                        text = text + nums[k] + " ";
+                        k--;
+                    } while (k >= 0);
+                    text = "Reverse: " + text;
+                    break;
+
+                case "forin":
+                    for (let index in nums) {
+                        text = text + "[" + index + "]: " + nums[index] + " | ";
+                    }
+                    break;
+
+                default:
+                    text = "Invalid choice";
+            }
+
+            out.innerText = text;
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'to-do-list',
+    name: 'To Do List',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation and Events</title>
+</head>
+<body>
+    <h2 id="title" onmouseover="hoverIn()" onmouseout="hoverOut()">Dynamic To-Do List</h2>
+
+    <label>Background Theme:</label>
+    <select id="theme" onchange="changeTheme()">
+        <option value="white">White</option>
+        <option value="lightyellow">Light Yellow</option>
+        <option value="aliceblue">Alice Blue</option>
+        <option value="honeydew">Light Green</option>
+    </select>
+    <br><br>
+
+    <input type="text" id="taskInput" placeholder="Enter a task" onkeyup="livePreview()">
+    <button onclick="addTask()">Add Task</button>
+    <button onclick="clearTasks()">Clear All</button>
+
+    <p id="preview"></p>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+
+            if (taskText == "") {
+                alert("Please enter a task.");
+                return;
+            }
+
+            let list = document.getElementById("taskList");
+            let li = document.createElement("li");
+            li.innerText = taskText + " ";
+
+            let delBtn = document.createElement("button");
+            delBtn.innerText = "Delete";
+            delBtn.onclick = function () {
+                list.removeChild(li);
+            };
+
+            li.appendChild(delBtn);
+            list.appendChild(li);
+
+            input.value = "";
+            document.getElementById("preview").innerText = "";
+        }
+
+        function clearTasks() {
+            document.getElementById("taskList").innerHTML = "";
+        }
+
+        function livePreview() {
+            let text = document.getElementById("taskInput").value;
+            document.getElementById("preview").innerText = "Typing: " + text;
+        }
+
+        function changeTheme() {
+            let color = document.getElementById("theme").value;
+            document.body.style.backgroundColor = color;
+        }
+
+        function hoverIn() {
+            document.getElementById("title").style.color = "blue";
+        }
+
+        function hoverOut() {
+            document.getElementById("title").style.color = "black";
+        }
+    </script>
+</body>
+</html>`
   }
 ];
