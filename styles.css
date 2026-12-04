@@ -389,6 +389,24 @@ body {
   display: none;
 }
 
+.npp-window[data-code-hidden="true"] .npp-search-box,
+.npp-window[data-code-hidden="true"] .npp-search-meta,
+.npp-window[data-code-hidden="true"] #nppCopyBtn,
+.npp-window[data-code-hidden="true"] #nppCopyAllBtn,
+.npp-window[data-code-hidden="true"] #nppOutputBtn,
+.npp-window[data-code-hidden="true"] .npp-action-group .npp-tool-sep,
+.npp-window[data-code-hidden="true"] #nppThemeToggle,
+.npp-window[data-code-hidden="true"] #nppStarLink,
+.npp-window[data-code-hidden="true"] #nppHideBtn span {
+  display: none;
+}
+
+.npp-window[data-code-hidden="true"] #nppHideBtn {
+  padding: 0 5px;
+  background: var(--npp-util-bg);
+  border-color: var(--npp-util-border);
+}
+
 .npp-copy-toast {
   font-size: 11.5px;
   font-weight: 600;

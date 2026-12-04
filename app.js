@@ -799,6 +799,7 @@
   function updateHideButtonUI() {
     const labelSpan = nppHideBtn.querySelector('span');
     if (labelSpan) labelSpan.textContent = isCodeHidden ? 'Show' : 'Hide';
+    nppWindow.setAttribute('data-code-hidden', isCodeHidden ? 'true' : 'false');
     nppHideBtn.classList.toggle('active', isCodeHidden);
     nppHideBtn.setAttribute('aria-pressed', String(isCodeHidden));
     nppHideBtn.setAttribute('aria-label', isCodeHidden ? 'Show code' : 'Hide code');
