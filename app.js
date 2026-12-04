@@ -136,7 +136,7 @@
         result += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
         break;
       }
-      if (line[i] === '"' || line[i] === "'") {
+      if (line[i] === '"' || line[i] === "'" || line[i] === '`') {
         const quote = line[i];
         let j = i + 1;
         while (j < line.length && line[j] !== quote) {
@@ -250,21 +250,21 @@
         inComment = false;
         inStyle = false;
         inScript = false;
-        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+        return `<span class="tok-comment tok-section-comment">${escapeHtml(line)}</span>`;
       }
       if (/^\/\*\s*=+.*\.js\b.*=+\s*\*\/$/i.test(trimmed)) {
         sectionMode = 'js';
         inComment = false;
         inStyle = false;
         inScript = false;
-        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+        return `<span class="tok-comment tok-section-comment">${escapeHtml(line)}</span>`;
       }
       if (/^\/\*\s*=+.*\.css\b.*=+\s*\*\/$/i.test(trimmed)) {
         sectionMode = 'css';
         inComment = false;
         inStyle = false;
         inScript = false;
-        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+        return `<span class="tok-comment tok-section-comment">${escapeHtml(line)}</span>`;
       }
 
       if (sectionMode === 'js') {

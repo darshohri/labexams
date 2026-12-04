@@ -76,8 +76,21 @@
         return sections;
       }
 
+      function extractRegistrationSections(rawCode) {
+        var htmlMarker = /<!--\s*=+\s*1\.\s*registration\.html\s*=+\s*-->/i;
+        var jsMarker = /\/\*\s*=+\s*2\.\s*registration\.js\s*=+\s*\*\//i;
+        var hMatch = rawCode.match(htmlMarker);
+        var jMatch = rawCode.match(jsMarker);
+        if (!hMatch || !jMatch) return null;
+        return {
+          html: rawCode.slice(hMatch.index + hMatch[0].length, jMatch.index).trim(),
+          js: rawCode.slice(jMatch.index + jMatch[0].length).trim()
+        };
+      }
+
       var htmlToRender = file.code;
       var multiSections = extractSections(file.code);
+      var regSections = !multiSections ? extractRegistrationSections(file.code) : null;
       var isMultiPage = Boolean(multiSections);
       var currentSubPage = getQueryParam('page') === 'index' ? 'index' : 'calculator';
 
@@ -90,6 +103,8 @@
           htmlToRender = multiSections.calculator
             .replace(/<script[^>]*src=["']main\.js["'][^>]*><\/script>/i, '<script>\n' + multiSections.mainJs + '\n<\/script>');
         }
+      } else if (regSections) {
+        htmlToRender = regSections.html;
       }
 
       var fallbackTitle = file.name;

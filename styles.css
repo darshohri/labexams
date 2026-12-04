@@ -551,6 +551,9 @@ body {
   color: var(--syn-comment);
   font-style: italic;
 }
+.tok-section-comment {
+  font-weight: 700;
+}
 .tok-doctype {
   color: var(--syn-doctype);
 }

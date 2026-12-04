@@ -5,7 +5,8 @@ window.WDD_FILES = [
     id: 'registration-form',
     name: 'Registration Form',
     language: 'Hyper Text Markup Language file',
-    code: `<!DOCTYPE html>
+    code: `<!-- ==================== 1. registration.html ==================== -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -95,7 +96,24 @@ window.WDD_FILES = [
         <p>&copy; 2026 Student Portal. All rights reserved.</p>
     </footer>
 </body>
-</html>`
+</html>
+
+
+/* ==================== 2. registration.js ==================== */
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("registrationForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById("fullname").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        result.textContent = \`Full Name: \${fullName} | Email: \${email} | Password: \${"*".repeat(password.length)}\`;
+    });
+});`
   },
   {
     id: 'random-number-generator',
@@ -503,5 +521,66 @@ form.addEventListener("submit", function(event) {
         grid-template-columns: 1fr;
     }
 }`
+  },
+  {
+    id: 'numbercalculator-html',
+    name: 'numbercalculator.html',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <h2>Calculator</h2>
+    <label>Number 1: </label>
+    <input type="number" id="num1">
+    <br><br>
+    <label>Number 2: </label>
+    <input type="number" id="num2">
+    <br><br>
+    <button onclick="addition()">+</button>
+    <button onclick="subtraction()">-</button>
+    <button onclick="multiplication()">x</button>
+    <button onclick="division()">/</button>
+    <p id="result"></p>
+
+    <script>
+        function addition(){
+    let num1=document.getElementById("num1").value;
+    let num2=document.getElementById("num2").value;
+    let result= (num1)+(num2);
+
+    document.getElementById("result").innerHTML="The sum is: "+result;
+}
+
+function subtraction(){
+    let num1=document.getElementById("num1").value;
+    let num2=document.getElementById("num2").value;
+    let result= num1-num2;
+
+    document.getElementById("result").innerHTML="The difference is: "+result;
+}
+
+function multiplication(){
+    let num1=document.getElementById("num1").value;
+    let num2=document.getElementById("num2").value;
+    let result= num1*num2;
+
+    document.getElementById("result").innerHTML="The product is: "+result;
+}
+
+function division(){
+    let num1=document.getElementById("num1").value;
+    let num2=document.getElementById("num2").value;
+    let result= num1/num2;
+
+    document.getElementById("result").innerHTML="The quotient is: "+result;
+}
+    </script>
+</body>
+</html>`
   }
 ];
