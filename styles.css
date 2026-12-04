@@ -519,32 +519,17 @@ body {
   background: var(--npp-editor-bg);
   color: var(--npp-editor-text);
   overflow: auto;
-  scrollbar-color: var(--npp-scroll-thumb) var(--npp-scroll-track);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   font-family: var(--npp-editor-font);
   font-size: 14px;
   line-height: 18px;
 }
 
 .npp-editor-wrap::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
-}
-
-.npp-editor-wrap::-webkit-scrollbar-track {
-  background: var(--npp-scroll-track);
-}
-
-.npp-editor-wrap::-webkit-scrollbar-thumb {
-  background: var(--npp-scroll-thumb);
-  border: 2px solid var(--npp-scroll-track);
-}
-
-.npp-editor-wrap::-webkit-scrollbar-thumb:hover {
-  background: var(--npp-scroll-thumb-hover);
-}
-
-.npp-editor-wrap::-webkit-scrollbar-corner {
-  background: var(--npp-scroll-track);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .npp-editor-table {
