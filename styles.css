@@ -74,6 +74,10 @@ body {
   --npp-status-bg: #f0f0f0;
   --npp-status-text: #000000;
   --npp-status-border: #d4d4d4;
+  --npp-scroll-track: #f0f0f0;
+  --npp-scroll-thumb: #c0c0c0;
+  --npp-scroll-thumb-hover: #9e9e9e;
+  color-scheme: light;
 
   /* Official stylers.model.xml Syntax Colors */
   --syn-tag: #0000ff;
@@ -137,6 +141,10 @@ body {
   --npp-status-bg: #202020;
   --npp-status-text: #c0c0c0;
   --npp-status-border: #484848;
+  --npp-scroll-track: #181818;
+  --npp-scroll-thumb: #454545;
+  --npp-scroll-thumb-hover: #606060;
+  color-scheme: dark;
 
   /* Official DarkModeDefault.xml Syntax Colors */
   --syn-tag: #e3ceab;
@@ -434,19 +442,19 @@ body {
 
 .npp-tab {
   height: 22px;
-  padding: 0 6px;
+  padding: 0 5px;
   background: var(--npp-tab-inactive-bg);
   color: var(--npp-tab-inactive-text);
   border: 1px solid var(--npp-tab-inactive-border);
   border-bottom: none;
   border-radius: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 400;
   font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   white-space: nowrap;
   position: relative;
   top: 1px;
@@ -477,25 +485,25 @@ body {
 }
 
 .npp-tab-disk {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
   display: block;
 }
 
 .npp-tab-pin {
-  width: 11px;
-  height: 11px;
-  margin-left: 4px;
+  width: 10px;
+  height: 10px;
+  margin-left: 1px;
   opacity: 0.72;
   pointer-events: none;
   flex-shrink: 0;
 }
 
 .npp-tab-close-img {
-  width: 11px;
-  height: 11px;
-  margin-left: 2px;
+  width: 10px;
+  height: 10px;
+  margin-left: 1px;
   pointer-events: none;
   flex-shrink: 0;
 }
@@ -511,9 +519,32 @@ body {
   background: var(--npp-editor-bg);
   color: var(--npp-editor-text);
   overflow: auto;
+  scrollbar-color: var(--npp-scroll-thumb) var(--npp-scroll-track);
   font-family: var(--npp-editor-font);
   font-size: 14px;
   line-height: 18px;
+}
+
+.npp-editor-wrap::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.npp-editor-wrap::-webkit-scrollbar-track {
+  background: var(--npp-scroll-track);
+}
+
+.npp-editor-wrap::-webkit-scrollbar-thumb {
+  background: var(--npp-scroll-thumb);
+  border: 2px solid var(--npp-scroll-track);
+}
+
+.npp-editor-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--npp-scroll-thumb-hover);
+}
+
+.npp-editor-wrap::-webkit-scrollbar-corner {
+  background: var(--npp-scroll-track);
 }
 
 .npp-editor-table {
