@@ -38,6 +38,7 @@
   const nppToolbarCopyIcon = document.getElementById('nppToolbarCopyIcon');
   const nppOutputBtn = document.getElementById('nppOutputBtn');
   const nppHideBtn = document.getElementById('nppHideBtn');
+  const nppToolbarEyeBtn = document.getElementById('nppToolbarEyeBtn');
   const nppCopyToast = document.getElementById('nppCopyToast');
   const nppFileSearch = document.getElementById('nppFileSearch');
   const nppSearchClear = document.getElementById('nppSearchClear');
@@ -815,6 +816,9 @@
   }
 
   nppHideBtn.addEventListener('click', toggleHideCode);
+  if (nppToolbarEyeBtn) {
+    nppToolbarEyeBtn.addEventListener('click', toggleHideCode);
+  }
 
   // =========================================================
   // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('C', 'S', 'T', 'Ctrl+C')

@@ -1115,5 +1115,150 @@ footer {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'redirect-login',
+    name: 'Redirect Login',
+    language: 'Hyper Text Markup Language file',
+    code: `<!-- ==================== 1. index.html ==================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+    <h2>Student Login</h2>
+    <form onsubmit="return checkLogin()">
+        <label>Username:</label><br>
+        <input type="text" id="username" placeholder="Enter username"><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" placeholder="Enter password"><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+    <p id="error"></p>
+
+    <script>
+        function checkLogin() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            let err = document.getElementById("error");
+
+            if (user == "admin" && pass == "1234") {
+                window.location.href = "welcome.html";
+                return false;
+            } else {
+                err.style.color = "red";
+                err.innerText = "Invalid username or password.";
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+<!-- ==================== 2. login.html ==================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+</head>
+<body>
+    <h1>Login Successful!</h1>
+    <p>Welcome to the Student Dashboard.</p>
+    <a href="login.html">Logout</a>
+</body>
+</html>`
+  },
+  {
+    id: 'background-color',
+    name: 'Background Color',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Background Color</title>
+</head>
+<body>
+    <h2>Change Background Color</h2>
+
+    <button onclick="setColor('lightblue')">Blue</button>
+    <button onclick="setColor('lightgreen')">Green</button>
+    <button onclick="setColor('lightyellow')">Yellow</button>
+    <button onclick="setColor('lightpink')">Pink</button>
+    <button onclick="nextColor()">Change Color</button>
+    <button onclick="setColor('white')">Reset</button>
+
+    <p id="colorName">Current Color: white</p>
+
+    <script>
+        let colors = ["lightblue", "lightgreen", "lightyellow", "lightpink", "lavender", "peachpuff"];
+        let i = 0;
+
+        function setColor(color) {
+            document.body.style.backgroundColor = color;
+            document.getElementById("colorName").innerText = "Current Color: " + color;
+        }
+
+        function nextColor() {
+            setColor(colors[i]);
+            i = (i + 1) % colors.length;
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'age-checker',
+    name: 'Age Checker',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker</title>
+</head>
+<body>
+    <h2>Age Checker</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="checkAge()">Check</button>
+    <p id="result"></p>
+
+    <script>
+        function checkAge() {
+            let val = document.getElementById("ageInput").value;
+            let res = document.getElementById("result");
+
+            if (val === "") {
+                res.style.color = "red";
+                res.innerText = "Please enter an age.";
+                return;
+            }
+
+            let age = Number(val);
+
+            if (age < 0 || age > 120) {
+                res.style.color = "red";
+                res.innerText = "Invalid input.";
+            } else if (age >= 18) {
+                res.style.color = "green";
+                res.innerText = "Adult";
+            } else {
+                res.style.color = "blue";
+                res.innerText = "Minor";
+            }
+        }
+    </script>
+</body>
+</html>`
   }
 ];
