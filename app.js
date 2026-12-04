@@ -862,11 +862,11 @@
       return;
     }
 
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key.toLowerCase() === 'c' || e.code === 'KeyC')) {
       if (activeEl === nppCodeEditor) {
         if (nppCodeEditor.selectionStart === nppCodeEditor.selectionEnd) {
           e.preventDefault();
-          copyActiveFileCode();
+          copyAllFilesCode();
         }
         return;
       }
@@ -874,7 +874,7 @@
         const selectedText = window.getSelection ? window.getSelection().toString() : '';
         if (!selectedText) {
           e.preventDefault();
-          copyActiveFileCode();
+          copyAllFilesCode();
           return;
         }
       }
