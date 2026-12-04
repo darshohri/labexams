@@ -572,13 +572,53 @@ body {
   background: var(--npp-fold-line);
 }
 
-.npp-code-area {
+.npp-code-stage {
+  position: relative;
   flex: 1;
+  min-width: max-content;
+}
+
+.npp-code-area {
+  position: relative;
+  z-index: 1;
   padding: 2px 0 14px;
   -webkit-user-select: text;
   user-select: text;
   white-space: pre;
   min-width: max-content;
+}
+
+.npp-code-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  padding: 2px 20px 14px 6px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: normal;
+  white-space: pre;
+  tab-size: 4;
+  color: transparent;
+  caret-color: var(--npp-editor-text);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.npp-code-editor::selection {
+  background: rgba(0, 120, 215, 0.28);
+}
+
+.npp-code-editor.is-hidden-mode {
+  color: var(--npp-editor-text);
 }
 
 .npp-code-area.is-hidden {

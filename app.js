@@ -26,12 +26,15 @@
   let isCodeHidden = true;
   let activeLineNumber = 1;
   let copyToastTimer = null;
+  const hiddenNotesById = Object.create(null);
+  const shownTextById = Object.create(null);
 
   const nppWindow = document.getElementById('nppWindow');
   const nppThemeToggle = document.getElementById('nppThemeToggle');
   const nppThemeIcon = document.getElementById('nppThemeIcon');
   const nppThemeLabel = document.getElementById('nppThemeLabel');
   const nppCopyBtn = document.getElementById('nppCopyBtn');
+  const nppCopyAllBtn = document.getElementById('nppCopyAllBtn');
   const nppToolbarCopyIcon = document.getElementById('nppToolbarCopyIcon');
   const nppOutputBtn = document.getElementById('nppOutputBtn');
   const nppHideBtn = document.getElementById('nppHideBtn');
@@ -43,6 +46,7 @@
   const nppLineNums = document.getElementById('nppLineNums');
   const nppFoldCol = document.getElementById('nppFoldCol');
   const nppCodeArea = document.getElementById('nppCodeArea');
+  const nppCodeEditor = document.getElementById('nppCodeEditor');
   const nppStatusLang = document.getElementById('nppStatusLang');
   const nppStatusLength = document.getElementById('nppStatusLength');
   const nppStatusPos = document.getElementById('nppStatusPos');
@@ -461,35 +465,87 @@
     return !trimmed.includes(`</${tag}>`);
   }
 
-  function updateStatusPosition(file, lineNum) {
-    const lines = file.code.split('\n');
-    const clamped = Math.max(1, Math.min(lineNum, lines.length));
-    let pos = 1;
-    for (let i = 0; i < clamped - 1; i++) {
-      pos += lines[i].length + 2;
-    }
-    nppStatusPos.innerHTML = `Ln : ${clamped} &nbsp;&nbsp; Col : 1 &nbsp;&nbsp; Pos : ${pos}`;
+  function getActiveFile() {
+    return files.find(f => f.id === activeFileId) || files[0] || null;
   }
 
-  function renderEditor() {
-    const file = files.find(f => f.id === activeFileId) || files[0];
+  function getActiveBufferText(file) {
+    if (!file) return '';
+    if (isCodeHidden) {
+      return hiddenNotesById[file.id] || '';
+    }
+    return shownTextById[file.id] !== undefined ? shownTextById[file.id] : file.code;
+  }
+
+  function updateStatusPosition(text, lineNum, colNum = 1) {
+    const lines = text.split('\n');
+    const clampedLine = Math.max(1, Math.min(lineNum, lines.length));
+    const clampedCol = Math.max(1, Math.min(colNum, (lines[clampedLine - 1] || '').length + 1));
+    let pos = clampedCol;
+    for (let i = 0; i < clampedLine - 1; i++) {
+      pos += lines[i].length + 2;
+    }
+    nppStatusPos.innerHTML = `Ln : ${clampedLine} &nbsp;&nbsp; Col : ${clampedCol} &nbsp;&nbsp; Pos : ${pos}`;
+  }
+
+  function getCaretLineCol(textarea) {
+    const pos = textarea ? textarea.selectionStart || 0 : 0;
+    const before = textarea ? textarea.value.slice(0, pos) : '';
+    const parts = before.split('\n');
+    return {
+      line: parts.length,
+      col: parts[parts.length - 1].length + 1
+    };
+  }
+
+  function syncActiveLineFromEditor() {
+    if (!nppCodeEditor) return;
+    const { line, col } = getCaretLineCol(nppCodeEditor);
+    activeLineNumber = line;
+    const prevActive = nppCodeArea.querySelector('.npp-line.active-line');
+    if (prevActive) prevActive.classList.remove('active-line');
+    const lineEls = nppCodeArea.children;
+    if (lineEls[line - 1]) {
+      lineEls[line - 1].classList.add('active-line');
+    }
+    updateStatusPosition(nppCodeEditor.value, line, col);
+  }
+
+  function renderEditor(syncEditorValue = true) {
+    const file = getActiveFile();
     if (!file) return;
 
+    const bufferText = getActiveBufferText(file);
     nppStatusLang.textContent = file.language || 'Hyper Text Markup Language file';
     nppCodeArea.classList.toggle('is-hidden', isCodeHidden);
+    if (nppCodeEditor) {
+      nppCodeEditor.classList.toggle('is-hidden-mode', isCodeHidden);
+      if (syncEditorValue && nppCodeEditor.value !== bufferText) {
+        nppCodeEditor.value = bufferText;
+      }
+    }
 
-    const rawLines = file.code.split('\n');
-    const highlightedLines = isCodeHidden ? null : highlightHtmlCode(file.code);
+    const fileLines = file.code.split('\n');
+    const bufferLines = bufferText.split('\n');
+    const totalLines = isCodeHidden
+      ? Math.max(fileLines.length, bufferLines.length)
+      : bufferLines.length;
+    const highlightedLines = isCodeHidden ? null : highlightHtmlCode(bufferText);
 
-    nppStatusLength.innerHTML = `length : ${file.code.length} &nbsp;&nbsp; lines : ${rawLines.length}`;
-    updateStatusPosition(file, isCodeHidden ? 1 : activeLineNumber);
+    activeLineNumber = Math.max(1, Math.min(activeLineNumber, totalLines));
+    nppStatusLength.innerHTML = `length : ${bufferText.length} &nbsp;&nbsp; lines : ${totalLines}`;
+    const caret = nppCodeEditor && !syncEditorValue
+      ? getCaretLineCol(nppCodeEditor)
+      : { line: activeLineNumber, col: 1 };
+    updateStatusPosition(bufferText, caret.line, caret.col);
 
     const numsFrag = document.createDocumentFragment();
     const foldFrag = document.createDocumentFragment();
     const codeFrag = document.createDocumentFragment();
 
-    rawLines.forEach((rawLine, idx) => {
+    for (let idx = 0; idx < totalLines; idx++) {
       const lineNum = idx + 1;
+      const rawLine = bufferLines[idx] !== undefined ? bufferLines[idx] : '';
 
       const numDiv = document.createElement('div');
       numDiv.className = 'npp-line-num';
@@ -512,23 +568,16 @@
 
       const codeDiv = document.createElement('div');
       codeDiv.className = 'npp-line';
+      if (lineNum === activeLineNumber) {
+        codeDiv.classList.add('active-line');
+      }
       if (isCodeHidden) {
         codeDiv.textContent = ' ';
       } else {
-        if (lineNum === activeLineNumber) {
-          codeDiv.classList.add('active-line');
-        }
-        codeDiv.innerHTML = highlightedLines[idx];
-        codeDiv.addEventListener('click', () => {
-          activeLineNumber = lineNum;
-          const prevActive = nppCodeArea.querySelector('.npp-line.active-line');
-          if (prevActive) prevActive.classList.remove('active-line');
-          codeDiv.classList.add('active-line');
-          updateStatusPosition(file, activeLineNumber);
-        });
+        codeDiv.innerHTML = highlightedLines[idx] || ' ';
       }
       codeFrag.appendChild(codeDiv);
-    });
+    }
 
     nppLineNums.innerHTML = '';
     nppFoldCol.innerHTML = '';
@@ -537,6 +586,38 @@
     nppLineNums.appendChild(numsFrag);
     nppFoldCol.appendChild(foldFrag);
     nppCodeArea.appendChild(codeFrag);
+  }
+
+  if (nppCodeEditor) {
+    nppCodeEditor.addEventListener('input', () => {
+      const file = getActiveFile();
+      if (!file) return;
+      if (isCodeHidden) {
+        hiddenNotesById[file.id] = nppCodeEditor.value;
+      } else {
+        shownTextById[file.id] = nppCodeEditor.value;
+      }
+      activeLineNumber = getCaretLineCol(nppCodeEditor).line;
+      renderEditor(false);
+    });
+
+    nppCodeEditor.addEventListener('click', syncActiveLineFromEditor);
+    nppCodeEditor.addEventListener('keyup', (e) => {
+      if (e.key !== 'Escape') syncActiveLineFromEditor();
+    });
+    nppCodeEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = nppCodeEditor.selectionStart;
+        const end = nppCodeEditor.selectionEnd;
+        const val = nppCodeEditor.value;
+        nppCodeEditor.value = val.slice(0, start) + '    ' + val.slice(end);
+        nppCodeEditor.selectionStart = nppCodeEditor.selectionEnd = start + 4;
+        nppCodeEditor.dispatchEvent(new Event('input'));
+      } else if (e.key === 'Escape') {
+        nppCodeEditor.blur();
+      }
+    });
   }
 
   // =========================================================
@@ -606,19 +687,25 @@
     return ok;
   }
 
-  function showCopyFeedback(fileName, copied) {
-    const labelSpan = nppCopyBtn.querySelector('span');
-    if (labelSpan) labelSpan.textContent = copied ? 'Copied!' : 'Copy';
-    nppCopyBtn.classList.toggle('copied', copied);
-    nppCopyToast.textContent = copied
-      ? `Copied "${fileName}" to clipboard`
-      : 'Copy failed — select text manually';
+  function showCopyFeedback(btn, defaultLabel, toastMsg, copied) {
+    const labelSpan = btn ? btn.querySelector('span') : null;
+    if (labelSpan) labelSpan.textContent = copied ? 'Copied!' : defaultLabel;
+    if (btn) btn.classList.toggle('copied', copied);
+    nppCopyToast.textContent = copied ? toastMsg : 'Copy failed — select text manually';
     nppCopyToast.classList.add('show');
 
     if (copyToastTimer) clearTimeout(copyToastTimer);
     copyToastTimer = setTimeout(() => {
-      if (labelSpan) labelSpan.textContent = 'Copy';
-      nppCopyBtn.classList.remove('copied');
+      if (nppCopyBtn) {
+        const s = nppCopyBtn.querySelector('span');
+        if (s) s.textContent = 'Copy';
+        nppCopyBtn.classList.remove('copied');
+      }
+      if (nppCopyAllBtn) {
+        const sAll = nppCopyAllBtn.querySelector('span');
+        if (sAll) sAll.textContent = 'Copy All';
+        nppCopyAllBtn.classList.remove('copied');
+      }
       nppCopyToast.classList.remove('show');
     }, 1800);
   }
@@ -630,41 +717,57 @@
     return `${header}\n${file.code}`;
   }
 
-  async function copyActiveFileCode() {
-    const file = files.find(f => f.id === activeFileId) || files[0];
-    if (!file) return;
+  function formatAllClipboardText(allFiles) {
+    const bar = '='.repeat(80);
+    return allFiles
+      .map((file, idx) => `${bar}\n[${idx + 1}] ${file.name}\n${bar}\n${file.code}`)
+      .join('\n\n\n');
+  }
 
-    const textToCopy = formatClipboardText(file);
+  async function writeTextToClipboard(textToCopy) {
     const isFileProtocol = window.location.protocol === 'file:';
     const canUseClipboardApi = !isFileProtocol
       && navigator.clipboard
       && typeof navigator.clipboard.writeText === 'function'
       && window.isSecureContext;
 
-    let copied = false;
     if (canUseClipboardApi) {
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        return true;
+      } catch (_) {
+        return fallbackCopyText(textToCopy);
+      }
+    }
+    let copied = fallbackCopyText(textToCopy);
+    if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       try {
         await navigator.clipboard.writeText(textToCopy);
         copied = true;
       } catch (_) {
-        copied = fallbackCopyText(textToCopy);
-      }
-    } else {
-      copied = fallbackCopyText(textToCopy);
-      if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          copied = true;
-        } catch (_) {
-          copied = false;
-        }
+        copied = false;
       }
     }
+    return copied;
+  }
 
-    showCopyFeedback(file.name, copied);
+  async function copyActiveFileCode() {
+    const file = getActiveFile();
+    if (!file) return;
+    const copied = await writeTextToClipboard(formatClipboardText(file));
+    showCopyFeedback(nppCopyBtn, 'Copy', `Copied "${file.name}" to clipboard`, copied);
+  }
+
+  async function copyAllFilesCode() {
+    if (!files.length) return;
+    const copied = await writeTextToClipboard(formatAllClipboardText(files));
+    showCopyFeedback(nppCopyAllBtn, 'Copy All', `Copied all ${files.length} codes to clipboard`, copied);
   }
 
   nppCopyBtn.addEventListener('click', copyActiveFileCode);
+  if (nppCopyAllBtn) {
+    nppCopyAllBtn.addEventListener('click', copyAllFilesCode);
+  }
   if (nppToolbarCopyIcon) {
     nppToolbarCopyIcon.addEventListener('click', copyActiveFileCode);
   }
@@ -700,7 +803,7 @@
   nppHideBtn.addEventListener('click', toggleHideCode);
 
   // =========================================================
-  // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('S', 'T', 'Ctrl+C')
+  // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('C', 'S', 'T', 'Ctrl+C')
   // =========================================================
   searchQuery = nppFileSearch.value || '';
   nppSearchClear.classList.toggle('visible', searchQuery.length > 0);
@@ -736,13 +839,28 @@
     const tag = activeEl ? activeEl.tagName : '';
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || Boolean(activeEl && activeEl.isContentEditable);
 
-    if (!isTyping && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
-      const selectedText = window.getSelection ? window.getSelection().toString() : '';
-      if (!selectedText) {
-        e.preventDefault();
-        copyActiveFileCode();
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
+      if (activeEl === nppCodeEditor) {
+        if (nppCodeEditor.selectionStart === nppCodeEditor.selectionEnd) {
+          e.preventDefault();
+          copyActiveFileCode();
+        }
         return;
       }
+      if (!isTyping) {
+        const selectedText = window.getSelection ? window.getSelection().toString() : '';
+        if (!selectedText) {
+          e.preventDefault();
+          copyActiveFileCode();
+          return;
+        }
+      }
+    }
+
+    if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'c' || e.key === 'C')) {
+      e.preventDefault();
+      copyActiveFileCode();
+      return;
     }
 
     if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 's' || e.key === 'S')) {

@@ -927,5 +927,193 @@ footer {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'prime-factorial-fibonacci-palindrome',
+    name: 'Prime/Factorial/Fibonacci/Palindrome',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic JS Programs</title>
+</head>
+<body>
+    <h2>Number Programs</h2>
+    <input type="number" id="num" placeholder="Enter a number">
+    <br><br>
+    <button onclick="checkPrime()">Check Prime</button>
+    <button onclick="findFactorial()">Factorial</button>
+    <button onclick="findFibonacci()">Fibonacci</button>
+    <p id="numResult"></p>
+
+    <hr>
+
+    <h2>Palindrome Checker</h2>
+    <input type="text" id="word" placeholder="Enter word or number">
+    <button onclick="checkPalindrome()">Check Palindrome</button>
+    <p id="palResult"></p>
+
+    <script>
+        function checkPrime() {
+            let val = document.getElementById("num").value;
+            let out = document.getElementById("numResult");
+
+            if (val == "") {
+                out.innerText = "Please enter a number.";
+                return;
+            }
+
+            let n = Number(val);
+            if (n <= 1) {
+                out.innerText = n + " is not a Prime number.";
+                return;
+            }
+
+            let isPrime = true;
+            for (let i = 2; i < n; i++) {
+                if (n % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+
+            if (isPrime) {
+                out.innerText = n + " is a Prime number.";
+            } else {
+                out.innerText = n + " is not a Prime number.";
+            }
+        }
+
+        function findFactorial() {
+            let val = document.getElementById("num").value;
+            let out = document.getElementById("numResult");
+
+            if (val == "" || Number(val) < 0) {
+                out.innerText = "Enter a non-negative number.";
+                return;
+            }
+
+            let n = Number(val);
+            let fact = 1;
+            for (let i = 1; i <= n; i++) {
+                fact = fact * i;
+            }
+
+            out.innerText = "Factorial of " + n + " = " + fact;
+        }
+
+        function findFibonacci() {
+            let val = document.getElementById("num").value;
+            let out = document.getElementById("numResult");
+
+            if (val == "" || Number(val) <= 0) {
+                out.innerText = "Enter a positive number of terms.";
+                return;
+            }
+
+            let n = Number(val);
+            let a = 0;
+            let b = 1;
+            let series = "";
+
+            for (let i = 1; i <= n; i++) {
+                series = series + a + " ";
+                let next = a + b;
+                a = b;
+                b = next;
+            }
+
+            out.innerText = "Fibonacci Series: " + series;
+        }
+
+        function checkPalindrome() {
+            let str = document.getElementById("word").value.trim().toLowerCase();
+            let out = document.getElementById("palResult");
+
+            if (str == "") {
+                out.innerText = "Please enter a word or number.";
+                return;
+            }
+
+            let rev = "";
+            for (let i = str.length - 1; i >= 0; i--) {
+                rev = rev + str[i];
+            }
+
+            if (str == rev) {
+                out.innerText = str + " is a Palindrome.";
+            } else {
+                out.innerText = str + " is not a Palindrome.";
+            }
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'timeout-callback',
+    name: 'Timeout/Callback',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asynchronous JavaScript</title>
+</head>
+<body>
+    <h2>Asynchronous JavaScript Demo</h2>
+
+    <button onclick="runTimeout()">1. Run setTimeout</button>
+    <button onclick="runCallback()">2. Run Callback</button>
+    <button onclick="runAsync()">3. Run Async / Await</button>
+
+    <p id="status"></p>
+
+    <script>
+        function runTimeout() {
+            let status = document.getElementById("status");
+            status.innerText = "Waiting 2 seconds...";
+
+            setTimeout(function () {
+                status.innerText = "setTimeout finished after 2 seconds!";
+            }, 2000);
+        }
+
+        function loadData(callback) {
+            setTimeout(function () {
+                callback("Student record loaded using Callback!");
+            }, 1500);
+        }
+
+        function runCallback() {
+            let status = document.getElementById("status");
+            status.innerText = "Fetching with callback...";
+
+            loadData(function (message) {
+                status.innerText = message;
+            });
+        }
+
+        function fetchPromise() {
+            return new Promise(function (resolve) {
+                setTimeout(function () {
+                    resolve("Student record loaded using Promise and Async/Await!");
+                }, 2000);
+            });
+        }
+
+        async function runAsync() {
+            let status = document.getElementById("status");
+            status.innerText = "Fetching with async/await...";
+
+            let result = await fetchPromise();
+            status.innerText = result;
+        }
+    </script>
+</body>
+</html>`
   }
 ];
