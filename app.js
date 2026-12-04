@@ -26,7 +26,7 @@
   let isCodeHidden = true;
   let activeLineNumber = 1;
   let copyToastTimer = null;
-  const hiddenNotesById = Object.create(null);
+  let hiddenIndexText = '';
   const shownTextById = Object.create(null);
 
   const nppWindow = document.getElementById('nppWindow');
@@ -412,6 +412,20 @@
   }
 
   function renderTabs() {
+    if (isCodeHidden) {
+      nppSearchMeta.textContent = '1 file';
+      nppTabBar.innerHTML = '';
+
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'npp-tab active';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', 'true');
+      tab.innerHTML = `${createTabIconsHtml()}<span>index.html</span>${createTabEndIconsHtml()}`;
+      nppTabBar.appendChild(tab);
+      return;
+    }
+
     const ordered = getOrderedFiles(searchQuery);
     const matchCount = ordered.filter(item => item.matched).length;
 
@@ -470,10 +484,10 @@
   }
 
   function getActiveBufferText(file) {
-    if (!file) return '';
     if (isCodeHidden) {
-      return hiddenNotesById[file.id] || '';
+      return hiddenIndexText;
     }
+    if (!file) return '';
     return shownTextById[file.id] !== undefined ? shownTextById[file.id] : file.code;
   }
 
@@ -525,11 +539,8 @@
       }
     }
 
-    const fileLines = file.code.split('\n');
     const bufferLines = bufferText.split('\n');
-    const totalLines = isCodeHidden
-      ? Math.max(fileLines.length, bufferLines.length)
-      : bufferLines.length;
+    const totalLines = Math.max(1, bufferLines.length);
     const highlightedLines = isCodeHidden ? null : highlightHtmlCode(bufferText);
 
     activeLineNumber = Math.max(1, Math.min(activeLineNumber, totalLines));
@@ -590,11 +601,11 @@
 
   if (nppCodeEditor) {
     nppCodeEditor.addEventListener('input', () => {
-      const file = getActiveFile();
-      if (!file) return;
       if (isCodeHidden) {
-        hiddenNotesById[file.id] = nppCodeEditor.value;
+        hiddenIndexText = nppCodeEditor.value;
       } else {
+        const file = getActiveFile();
+        if (!file) return;
         shownTextById[file.id] = nppCodeEditor.value;
       }
       activeLineNumber = getCaretLineCol(nppCodeEditor).line;
@@ -791,12 +802,14 @@
     nppHideBtn.classList.toggle('active', isCodeHidden);
     nppHideBtn.setAttribute('aria-pressed', String(isCodeHidden));
     nppHideBtn.setAttribute('aria-label', isCodeHidden ? 'Show code' : 'Hide code');
-    nppHideBtn.title = isCodeHidden ? 'Show code (Shortcut: S)' : 'Hide code (Shortcut: S)';
+    nppHideBtn.title = isCodeHidden ? 'Show code (Shortcut: S or Ctrl+S)' : 'Hide code (Shortcut: S or Ctrl+S)';
   }
 
   function toggleHideCode() {
     isCodeHidden = !isCodeHidden;
+    activeLineNumber = 1;
     updateHideButtonUI();
+    renderTabs();
     renderEditor();
   }
 
@@ -834,10 +847,19 @@
     nppFileSearch.focus();
   });
 
-  document.addEventListener('keydown', (e) => {
+  window.addEventListener('keydown', (e) => {
     const activeEl = document.activeElement;
     const tag = activeEl ? activeEl.tagName : '';
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || Boolean(activeEl && activeEl.isContentEditable);
+
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key.toLowerCase() === 's' || e.code === 'KeyS')) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) {
+        toggleHideCode();
+      }
+      return;
+    }
 
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
       if (activeEl === nppCodeEditor) {
@@ -865,14 +887,16 @@
 
     if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 's' || e.key === 'S')) {
       e.preventDefault();
-      toggleHideCode();
+      if (!e.repeat) {
+        toggleHideCode();
+      }
       return;
     }
 
     if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 't' || e.key === 'T')) {
       toggleNppTheme();
     }
-  });
+  }, { capture: true });
 
   applyNppTheme(nppTheme);
   updateHideButtonUI();
