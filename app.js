@@ -32,6 +32,7 @@
   const nppThemeIcon = document.getElementById('nppThemeIcon');
   const nppThemeLabel = document.getElementById('nppThemeLabel');
   const nppCopyBtn = document.getElementById('nppCopyBtn');
+  const nppToolbarCopyIcon = document.getElementById('nppToolbarCopyIcon');
   const nppOutputBtn = document.getElementById('nppOutputBtn');
   const nppHideBtn = document.getElementById('nppHideBtn');
   const nppCopyToast = document.getElementById('nppCopyToast');
@@ -397,12 +398,13 @@
     return scored;
   }
 
-  function createTabDiskSvg() {
-    return `<svg class="npp-tab-disk" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M2 2h10l2 2v10H2V2z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/>
-      <rect x="4" y="2" width="6" height="4" fill="#e2e8f0"/>
-      <rect x="4" y="9" width="8" height="5" fill="#ffffff"/>
-    </svg>`;
+  function createTabIconsHtml() {
+    return `<img class="npp-tab-disk" src="icons/standard/tabbar/saved.ico" alt="" aria-hidden="true">`;
+  }
+
+  function createTabEndIconsHtml() {
+    const folder = nppTheme === 'dark' ? 'dark' : 'standard';
+    return `<img class="npp-tab-pin" src="icons/${folder}/tabbar/pinTabButton.ico" alt="" aria-hidden="true"><img class="npp-tab-close-img" src="icons/${folder}/tabbar/closeTabButton.ico" alt="" aria-hidden="true">`;
   }
 
   function renderTabs() {
@@ -429,7 +431,7 @@
       if (matched) tab.classList.add('matched');
       if (dimmed) tab.classList.add('dimmed');
 
-      tab.innerHTML = `${createTabDiskSvg()}<span>${escapeHtml(file.name)}</span><span class="npp-tab-close" aria-hidden="true">×</span>`;
+      tab.innerHTML = `${createTabIconsHtml()}<span>${escapeHtml(file.name)}</span>${createTabEndIconsHtml()}`;
 
       tab.addEventListener('click', () => {
         activeFileId = file.id;
@@ -551,6 +553,11 @@
       nppThemeIcon.textContent = '🌙';
       nppThemeLabel.textContent = 'Dark Theme';
     }
+    const themeImgs = document.querySelectorAll('img[data-light][data-dark]');
+    themeImgs.forEach((img) => {
+      img.src = nppTheme === 'dark' ? img.getAttribute('data-dark') : img.getAttribute('data-light');
+    });
+    renderTabs();
   }
 
   function toggleNppTheme() {
@@ -650,6 +657,9 @@
   }
 
   nppCopyBtn.addEventListener('click', copyActiveFileCode);
+  if (nppToolbarCopyIcon) {
+    nppToolbarCopyIcon.addEventListener('click', copyActiveFileCode);
+  }
 
   function openActiveFileOutput() {
     const file = files.find(f => f.id === activeFileId) || files[0];
@@ -725,6 +735,5 @@
 
   applyNppTheme(nppTheme);
   updateHideButtonUI();
-  renderTabs();
   renderEditor();
 })();
