@@ -50,9 +50,51 @@
         sessionStorage.setItem('lastOutputFileId', file.id);
       } catch (_) {}
 
+      function extractSections(rawCode) {
+        var markers = [
+          { key: 'calculator', pattern: /<!--\s*=+\s*1\.\s*calculator\.html\s*=+\s*-->/i },
+          { key: 'index', pattern: /<!--\s*=+\s*2\.\s*index\.html\s*=+\s*-->/i },
+          { key: 'mainJs', pattern: /\/\*\s*=+\s*3\.\s*main\.js\s*=+\s*\*\//i },
+          { key: 'styleCss', pattern: /\/\*\s*=+\s*4\.\s*style\.css\s*=+\s*\*\//i }
+        ];
+        var positions = [];
+        for (var m = 0; m < markers.length; m++) {
+          var match = rawCode.match(markers[m].pattern);
+          if (!match) return null;
+          positions.push({
+            key: markers[m].key,
+            start: match.index,
+            contentStart: match.index + match[0].length
+          });
+        }
+        positions.sort(function (a, b) { return a.start - b.start; });
+        var sections = {};
+        for (var p = 0; p < positions.length; p++) {
+          var end = p + 1 < positions.length ? positions[p + 1].start : rawCode.length;
+          sections[positions[p].key] = rawCode.slice(positions[p].contentStart, end).trim();
+        }
+        return sections;
+      }
+
+      var htmlToRender = file.code;
+      var multiSections = extractSections(file.code);
+      var isMultiPage = Boolean(multiSections);
+      var currentSubPage = getQueryParam('page') === 'index' ? 'index' : 'calculator';
+
+      if (multiSections) {
+        if (currentSubPage === 'index') {
+          htmlToRender = multiSections.index
+            .replace(/<link[^>]*href=["']style\.css["'][^>]*>/i, '<style>\n' + multiSections.styleCss + '\n</style>')
+            .replace(/<img([^>]*src=["']bg\.jpg["'][^>]*)>/i, '<img$1 onerror="this.style.display=\'none\'; this.parentNode.style.minHeight=\'260px\'; this.parentNode.style.background=\'linear-gradient(135deg,#0f2f54,#1456a0)\';">');
+        } else {
+          htmlToRender = multiSections.calculator
+            .replace(/<script[^>]*src=["']main\.js["'][^>]*><\/script>/i, '<script>\n' + multiSections.mainJs + '\n<\/script>');
+        }
+      }
+
       var fallbackTitle = file.name;
       document.open();
-      document.write(file.code);
+      document.write(htmlToRender);
       document.close();
 
       if (!document.title || document.title === 'Output') {
@@ -65,6 +107,24 @@
           e.preventDefault();
         }
       });
+
+      if (isMultiPage) {
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          while (target && target.tagName !== 'A') {
+            target = target.parentElement;
+          }
+          if (!target) return;
+          var href = target.getAttribute('href');
+          if (href === 'index.html') {
+            e.preventDefault();
+            window.location.href = 'output.html?file=' + encodeURIComponent(file.id) + '&page=index';
+          } else if (href === 'calculator.html') {
+            e.preventDefault();
+            window.location.href = 'output.html?file=' + encodeURIComponent(file.id) + '&page=calculator';
+          }
+        });
+      }
     })();
   </script>
 </body>

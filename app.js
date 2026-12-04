@@ -97,10 +97,16 @@
       return `${escapeHtml(indent)}<span class="tok-css-prop">${escapeHtml(prop)}</span>${escapeHtml(colon)}${highlightCssValue(rest)}${commentPart}`;
     }
 
-    const selMatch = codePart.match(/^(\s*)([.#]?[a-zA-Z0-9_-]+)(\s*\{.*)$/);
+    const selMatch = codePart.match(/^(\s*)([.#@][a-zA-Z0-9_\s,.:()-]+)(\s*\{.*)$/);
     if (selMatch) {
       const [, indent, sel, braceRest] = selMatch;
       return `${escapeHtml(indent)}<span class="tok-tag">${escapeHtml(sel)}</span>${escapeHtml(braceRest)}${commentPart}`;
+    }
+
+    const multiSelMatch = codePart.match(/^(\s*)([.#][a-zA-Z0-9_-]+)(,\s*)$/);
+    if (multiSelMatch) {
+      const [, indent, sel, comma] = multiSelMatch;
+      return `${escapeHtml(indent)}<span class="tok-tag">${escapeHtml(sel)}</span>${escapeHtml(comma)}${commentPart}`;
     }
 
     return `${escapeHtml(codePart)}${commentPart}` || ' ';
@@ -116,6 +122,16 @@
     ]);
 
     while (i < line.length) {
+      if (line[i] === '/' && line[i + 1] === '*') {
+        const endIdx = line.indexOf('*/', i + 2);
+        if (endIdx === -1) {
+          result += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+          break;
+        }
+        result += `<span class="tok-comment">${escapeHtml(line.slice(i, endIdx + 2))}</span>`;
+        i = endIdx + 2;
+        continue;
+      }
       if (line[i] === '/' && line[i + 1] === '/') {
         result += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
         break;
@@ -225,8 +241,39 @@
     let inComment = false;
     let inStyle = false;
     let inScript = false;
+    let sectionMode = 'html';
 
     return lines.map((line) => {
+      const trimmed = line.trim();
+      if (/^<!--\s*=+.*\.html\b.*=+\s*-->$/i.test(trimmed)) {
+        sectionMode = 'html';
+        inComment = false;
+        inStyle = false;
+        inScript = false;
+        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+      }
+      if (/^\/\*\s*=+.*\.js\b.*=+\s*\*\/$/i.test(trimmed)) {
+        sectionMode = 'js';
+        inComment = false;
+        inStyle = false;
+        inScript = false;
+        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+      }
+      if (/^\/\*\s*=+.*\.css\b.*=+\s*\*\/$/i.test(trimmed)) {
+        sectionMode = 'css';
+        inComment = false;
+        inStyle = false;
+        inScript = false;
+        return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+      }
+
+      if (sectionMode === 'js') {
+        return highlightJsLine(line);
+      }
+      if (sectionMode === 'css') {
+        return highlightCssLine(line);
+      }
+
       if (inStyle) {
         const endStyleIdx = line.toLowerCase().indexOf('</style>');
         if (endStyleIdx !== -1) {
@@ -283,7 +330,11 @@
           if (closeIdx !== -1) {
             const tagText = line.slice(i, closeIdx + 1);
             out += highlightTagChunk(tagText);
-            if (/^<style\b/i.test(tagText) && !tagText.endsWith('/>')) {
+            if (/^<\/style\b/i.test(tagText)) {
+              inStyle = false;
+            } else if (/^<\/script\b/i.test(tagText)) {
+              inScript = false;
+            } else if (/^<style\b/i.test(tagText) && !tagText.endsWith('/>')) {
               inStyle = true;
             } else if (/^<script\b/i.test(tagText) && !tagText.endsWith('/>')) {
               inScript = true;
