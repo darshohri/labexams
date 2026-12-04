@@ -100,24 +100,27 @@ window.WDD_FILES = [
 
 
 /* ==================== 2. registration.js ==================== */
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("registrationForm");
-    const result = document.getElementById("result");
+let form = document.getElementById("registrationForm");
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-        const fullName = document.getElementById("fullname").value;
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
+    let fullName = document.getElementById("fullname").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
 
-        result.textContent = \`Full Name: \${fullName} | Email: \${email} | Password: \${"*".repeat(password.length)}\`;
-    });
+    let masked = "";
+    for (let i = 0; i < password.length; i++) {
+        masked = masked + "*";
+    }
+
+    document.getElementById("result").textContent =
+        "Full Name: " + fullName + " | Email: " + email + " | Password: " + masked;
 });`
   },
   {
     id: 'random-number-generator',
-    name: 'Random Number Generator',
+    name: 'Random Number Guesser',
     language: 'Hyper Text Markup Language file',
     code: `<!DOCTYPE html>
 <html>
@@ -155,71 +158,80 @@ document.addEventListener("DOMContentLoaded", function () {
     language: 'Hyper Text Markup Language file',
     code: `<!-- ==================== 1. calculator.html ==================== -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Calculate Your Grades</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Your Grades</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
 </head>
 <body>
-  <center>
     <h1>Calculate Your Grades</h1>
     <p>Enter your marks for all 6 subjects</p>
-  </center>
 
-  <form id="grade-form">
-    <table border="1" cellpadding="10" cellspacing="0" align="center">
-      <tr>
-        <th>Subject Name</th>
-        <th>Internal Marks</th>
-        <th>External Marks</th>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject1" placeholder="Subject 1"></td>
-        <td><input type="number" id="internal1" placeholder="Out of 50"></td>
-        <td><input type="number" id="external1" placeholder="Out of 50"></td>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject2" placeholder="Subject 2"></td>
-        <td><input type="number" id="internal2" placeholder="Out of 50"></td>
-        <td><input type="number" id="external2" placeholder="Out of 50"></td>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject3" placeholder="Subject 3"></td>
-        <td><input type="number" id="internal3" placeholder="Out of 50"></td>
-        <td><input type="number" id="external3" placeholder="Out of 50"></td>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject4" placeholder="Subject 4"></td>
-        <td><input type="number" id="internal4" placeholder="Out of 50"></td>
-        <td><input type="number" id="external4" placeholder="Out of 50"></td>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject5" placeholder="Subject 5"></td>
-        <td><input type="number" id="internal5" placeholder="Out of 50"></td>
-        <td><input type="number" id="external5" placeholder="Out of 50"></td>
-      </tr>
-      <tr>
-        <td><input type="text" id="subject6" placeholder="Subject 6"></td>
-        <td><input type="number" id="internal6" placeholder="Out of 50"></td>
-        <td><input type="number" id="external6" placeholder="Out of 50"></td>
-      </tr>
-    </table>
-    <br>
-    <center>
-      <button type="submit">Calculate Grades</button>
-    </center>
-  </form>
-  <br>
-  
-  <center>
+    <form id="grade-form">
+        <table>
+            <tr>
+                <th>Subject Name</th>
+                <th>Internal Marks</th>
+                <th>External Marks</th>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject1" placeholder="Subject 1"></td>
+                <td><input type="number" id="internal1" placeholder="Out of 50"></td>
+                <td><input type="number" id="external1" placeholder="Out of 50"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject2" placeholder="Subject 2"></td>
+                <td><input type="number" id="internal2" placeholder="Out of 50"></td>
+                <td><input type="number" id="external2" placeholder="Out of 50"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject3" placeholder="Subject 3"></td>
+                <td><input type="number" id="internal3" placeholder="Out of 50"></td>
+                <td><input type="number" id="external3" placeholder="Out of 50"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject4" placeholder="Subject 4"></td>
+                <td><input type="number" id="internal4" placeholder="Out of 50"></td>
+                <td><input type="number" id="external4" placeholder="Out of 50"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject5" placeholder="Subject 5"></td>
+                <td><input type="number" id="internal5" placeholder="Out of 50"></td>
+                <td><input type="number" id="external5" placeholder="Out of 50"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="subject6" placeholder="Subject 6"></td>
+                <td><input type="number" id="internal6" placeholder="Out of 50"></td>
+                <td><input type="number" id="external6" placeholder="Out of 50"></td>
+            </tr>
+        </table>
+        <br>
+        <button type="submit">Calculate Grades</button>
+    </form>
+
     <h2>Final Result</h2>
     <p id="total"></p>
     <p id="percentage"></p>
     <p id="grade"></p>
     <br>
     <a href="index.html">Back to Grading Criteria</a>
-  </center>
 
-  <script src="main.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
 
@@ -359,18 +371,17 @@ form.addEventListener("submit", function(event) {
     position: relative;
     width: 100%;
 }
+
 .container img {
     width: 100%;
     height: 400px;
-    object-fit: cover;
     display: block;
 }
 
 .Grades {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 40%;
+    width: 100%;
     text-align: center;
     color: white;
 }
@@ -384,142 +395,6 @@ form.addEventListener("submit", function(event) {
 .Grades p {
     margin-top: 10px;
     font-size: 18px;
-}
-
-.calculator-page {
-    min-height: 100vh;
-    margin: 0;
-    padding: 40px 20px;
-    box-sizing: border-box;
-    background: linear-gradient(135deg, #eaf4ff, #f8fbff);
-    font-family: Arial, sans-serif;
-}
-
-.calculator-card {
-    width: min(560px, 100%);
-    margin: 0 auto;
-    padding: 32px;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 60, 120, 0.14);
-}
-
-.back-link {
-    color: #1456a0;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.calculator-card h1 {
-    margin: 28px 0 8px;
-    color: #123b68;
-}
-
-.calculator-intro {
-    margin: 0 0 28px;
-    color: #555555;
-}
-
-.marks-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.marks-grid label {
-    color: #123b68;
-    font-weight: bold;
-}
-
-.marks-grid label span {
-    display: block;
-    margin: 5px 0 8px;
-    color: #777777;
-    font-size: 13px;
-    font-weight: normal;
-}
-
-.marks-grid input {
-    width: 100%;
-    padding: 12px;
-    box-sizing: border-box;
-    border: 1px solid #b5c7d9;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-.calculate-button {
-    width: 100%;
-    margin-top: 24px;
-    padding: 13px;
-    border: 0;
-    border-radius: 6px;
-    background: #1456a0;
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.calculate-button:hover {
-    background: #0d407a;
-}
-
-.form-message {
-    min-height: 20px;
-    margin: 12px 0 0;
-    color: #c62828;
-}
-
-.result {
-    margin-top: 20px;
-    padding: 22px;
-    border-left: 5px solid #1456a0;
-    background: #eef6ff;
-    text-align: center;
-}
-
-.result-label,
-.total-marks,
-.letter-grade,
-.performance-level {
-    margin: 6px 0;
-}
-
-.result-label {
-    color: #555555;
-    font-weight: bold;
-}
-
-.total-marks {
-    color: #123b68;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-.letter-grade {
-    color: #1456a0;
-    font-size: 48px;
-    font-weight: bold;
-}
-
-.performance-level {
-    color: #444444;
-}
-
-@media (max-width: 520px) {
-    .calculator-page {
-        padding: 20px 12px;
-    }
-
-    .calculator-card {
-        padding: 24px 18px;
-    }
-
-    .marks-grid {
-        grid-template-columns: 1fr;
-    }
 }`
   },
   {
@@ -548,37 +423,37 @@ form.addEventListener("submit", function(event) {
     <p id="result"></p>
 
     <script>
-        function addition(){
-    let num1=document.getElementById("num1").value;
-    let num2=document.getElementById("num2").value;
-    let result= (num1)+(num2);
+        function addition() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let result = num1 + num2;
 
-    document.getElementById("result").innerHTML="The sum is: "+result;
-}
+            document.getElementById("result").innerHTML = "The sum is: " + result;
+        }
 
-function subtraction(){
-    let num1=document.getElementById("num1").value;
-    let num2=document.getElementById("num2").value;
-    let result= num1-num2;
+        function subtraction() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let result = num1 - num2;
 
-    document.getElementById("result").innerHTML="The difference is: "+result;
-}
+            document.getElementById("result").innerHTML = "The difference is: " + result;
+        }
 
-function multiplication(){
-    let num1=document.getElementById("num1").value;
-    let num2=document.getElementById("num2").value;
-    let result= num1*num2;
+        function multiplication() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let result = num1 * num2;
 
-    document.getElementById("result").innerHTML="The product is: "+result;
-}
+            document.getElementById("result").innerHTML = "The product is: " + result;
+        }
 
-function division(){
-    let num1=document.getElementById("num1").value;
-    let num2=document.getElementById("num2").value;
-    let result= num1/num2;
+        function division() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let result = num1 / num2;
 
-    document.getElementById("result").innerHTML="The quotient is: "+result;
-}
+            document.getElementById("result").innerHTML = "The quotient is: " + result;
+        }
     </script>
 </body>
 </html>`
