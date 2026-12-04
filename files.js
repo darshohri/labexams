@@ -524,7 +524,7 @@ form.addEventListener("submit", function(event) {
   },
   {
     id: 'numbercalculator-html',
-    name: 'numbercalculator.html',
+    name: 'Number Calculator',
     language: 'Hyper Text Markup Language file',
     code: `<!DOCTYPE html>
 <html lang="en">

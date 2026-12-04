@@ -23,7 +23,7 @@
     : (files.length > 0 ? files[0].id : null);
   let searchQuery = '';
   let nppTheme = loadStorage(localStorage, 'nppTheme') === 'dark' ? 'dark' : 'light';
-  let isCodeHidden = loadStorage(sessionStorage, 'nppCodeHidden') === '1';
+  let isCodeHidden = true;
   let activeLineNumber = 1;
   let copyToastTimer = null;
 
@@ -623,10 +623,18 @@
     }, 1800);
   }
 
+  function formatClipboardText(file) {
+    const header = /^\s*</.test(file.code)
+      ? `<!-- ${file.name} -->`
+      : `/* ${file.name} */`;
+    return `${header}\n${file.code}`;
+  }
+
   async function copyActiveFileCode() {
     const file = files.find(f => f.id === activeFileId) || files[0];
     if (!file) return;
 
+    const textToCopy = formatClipboardText(file);
     const isFileProtocol = window.location.protocol === 'file:';
     const canUseClipboardApi = !isFileProtocol
       && navigator.clipboard
@@ -636,16 +644,16 @@
     let copied = false;
     if (canUseClipboardApi) {
       try {
-        await navigator.clipboard.writeText(file.code);
+        await navigator.clipboard.writeText(textToCopy);
         copied = true;
       } catch (_) {
-        copied = fallbackCopyText(file.code);
+        copied = fallbackCopyText(textToCopy);
       }
     } else {
-      copied = fallbackCopyText(file.code);
+      copied = fallbackCopyText(textToCopy);
       if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         try {
-          await navigator.clipboard.writeText(file.code);
+          await navigator.clipboard.writeText(textToCopy);
           copied = true;
         } catch (_) {
           copied = false;
@@ -680,12 +688,11 @@
     nppHideBtn.classList.toggle('active', isCodeHidden);
     nppHideBtn.setAttribute('aria-pressed', String(isCodeHidden));
     nppHideBtn.setAttribute('aria-label', isCodeHidden ? 'Show code' : 'Hide code');
-    nppHideBtn.title = isCodeHidden ? 'Show code' : 'Hide code';
+    nppHideBtn.title = isCodeHidden ? 'Show code (Shortcut: S)' : 'Hide code (Shortcut: S)';
   }
 
   function toggleHideCode() {
     isCodeHidden = !isCodeHidden;
-    saveStorage(sessionStorage, 'nppCodeHidden', isCodeHidden ? '1' : '0');
     updateHideButtonUI();
     renderEditor();
   }
@@ -693,7 +700,7 @@
   nppHideBtn.addEventListener('click', toggleHideCode);
 
   // =========================================================
-  // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('T', 'Ctrl+C')
+  // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('S', 'T', 'Ctrl+C')
   // =========================================================
   searchQuery = nppFileSearch.value || '';
   nppSearchClear.classList.toggle('visible', searchQuery.length > 0);
@@ -725,8 +732,9 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement ? document.activeElement.tagName : '';
-    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+    const activeEl = document.activeElement;
+    const tag = activeEl ? activeEl.tagName : '';
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || Boolean(activeEl && activeEl.isContentEditable);
 
     if (!isTyping && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
       const selectedText = window.getSelection ? window.getSelection().toString() : '';
@@ -735,6 +743,12 @@
         copyActiveFileCode();
         return;
       }
+    }
+
+    if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      toggleHideCode();
+      return;
     }
 
     if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 't' || e.key === 'T')) {

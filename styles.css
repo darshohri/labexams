@@ -233,6 +233,10 @@ body {
   width: 16px;
   height: 16px;
   display: block;
+  image-rendering: auto;
+}
+
+.npp-window[data-npp-theme="light"] .npp-toolbar .npp-icon-img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: pixelated;
 }
@@ -482,6 +486,7 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
+  flex-direction: column;
   background: var(--npp-editor-bg);
   color: var(--npp-editor-text);
   overflow: auto;
@@ -492,12 +497,16 @@ body {
 
 .npp-editor-table {
   display: flex;
+  align-items: stretch;
+  flex: 1 0 auto;
+  align-self: flex-start;
+  width: max-content;
   min-width: 100%;
-  min-height: 100%;
 }
 
 .npp-gutter {
   display: flex;
+  align-items: stretch;
   flex-shrink: 0;
   background: var(--npp-gutter-bg);
   border-right: 1px solid var(--npp-gutter-border);
@@ -505,7 +514,7 @@ body {
   user-select: none;
   position: sticky;
   left: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 .npp-line-nums {
@@ -513,10 +522,12 @@ body {
   padding: 2px 6px 14px 4px;
   text-align: right;
   color: var(--npp-gutter-text);
+  background: var(--npp-gutter-bg);
 }
 
 .npp-line-num {
   height: 18px;
+  line-height: 18px;
   font-size: 14px;
 }
 
@@ -532,6 +543,7 @@ body {
 
 .npp-fold-cell {
   height: 18px;
+  flex-shrink: 0;
   width: 100%;
   display: flex;
   align-items: center;
