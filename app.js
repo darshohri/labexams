@@ -502,43 +502,51 @@
   nppThemeToggle.addEventListener('click', toggleNppTheme);
 
   // =========================================================
-  // 6. CLIPBOARD COPY FEATURE
+  // 6. CLIPBOARD COPY & OUTPUT PREVIEW FEATURES
   // =========================================================
-  async function copyActiveFileCode() {
-    const file = files.find(f => f.id === activeFileId) || files[0];
-    if (!file) return;
+  function fallbackCopyText(text) {
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('aria-hidden', 'true');
+    helper.style.position = 'fixed';
+    helper.style.top = '0';
+    helper.style.left = '0';
+    helper.style.width = '1px';
+    helper.style.height = '1px';
+    helper.style.padding = '0';
+    helper.style.border = 'none';
+    helper.style.outline = 'none';
+    helper.style.boxShadow = 'none';
+    helper.style.background = 'transparent';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
 
-    let copied = false;
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(file.code);
-        copied = true;
-      } catch (_) {
-        copied = false;
-      }
+    try {
+      helper.focus({ preventScroll: true });
+    } catch (_) {
+      helper.focus();
     }
+    helper.select();
+    try {
+      helper.setSelectionRange(0, text.length);
+    } catch (_) {}
 
-    if (!copied) {
-      const helper = document.createElement('textarea');
-      helper.value = file.code;
-      helper.setAttribute('readonly', '');
-      helper.style.position = 'fixed';
-      helper.style.left = '-9999px';
-      document.body.appendChild(helper);
-      helper.select();
-      try {
-        copied = document.execCommand('copy');
-      } catch (_) {
-        copied = false;
-      }
-      document.body.removeChild(helper);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
     }
+    document.body.removeChild(helper);
+    return ok;
+  }
 
+  function showCopyFeedback(fileName, copied) {
     const labelSpan = nppCopyBtn.querySelector('span');
     if (labelSpan) labelSpan.textContent = copied ? 'Copied!' : 'Copy';
     nppCopyBtn.classList.toggle('copied', copied);
     nppCopyToast.textContent = copied
-      ? `Copied "${file.name}" to clipboard`
+      ? `Copied "${fileName}" to clipboard`
       : 'Copy failed — select text manually';
     nppCopyToast.classList.add('show');
 
@@ -550,12 +558,50 @@
     }, 1800);
   }
 
+  async function copyActiveFileCode() {
+    const file = files.find(f => f.id === activeFileId) || files[0];
+    if (!file) return;
+
+    const isFileProtocol = window.location.protocol === 'file:';
+    const canUseClipboardApi = !isFileProtocol
+      && navigator.clipboard
+      && typeof navigator.clipboard.writeText === 'function'
+      && window.isSecureContext;
+
+    let copied = false;
+    if (canUseClipboardApi) {
+      try {
+        await navigator.clipboard.writeText(file.code);
+        copied = true;
+      } catch (_) {
+        copied = fallbackCopyText(file.code);
+      }
+    } else {
+      copied = fallbackCopyText(file.code);
+      if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(file.code);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+    }
+
+    showCopyFeedback(file.name, copied);
+  }
+
   nppCopyBtn.addEventListener('click', copyActiveFileCode);
 
   function openActiveFileOutput() {
     const file = files.find(f => f.id === activeFileId) || files[0];
     if (!file) return;
-    window.open(`output.html?file=${encodeURIComponent(file.id)}`, '_blank');
+    saveStorage(sessionStorage, 'lastOutputFileId', file.id);
+    const url = `output.html?file=${encodeURIComponent(file.id)}`;
+    const win = window.open(url, '_blank');
+    if (!win) {
+      window.location.href = url;
+    }
   }
 
   nppOutputBtn.addEventListener('click', openActiveFileOutput);
@@ -563,6 +609,8 @@
   // =========================================================
   // 7. SEARCH INPUT & KEYBOARD SHORTCUT ('T')
   // =========================================================
+  searchQuery = nppFileSearch.value || '';
+  nppSearchClear.classList.toggle('visible', searchQuery.length > 0);
   nppFileSearch.addEventListener('input', (e) => {
     searchQuery = e.target.value;
     nppSearchClear.classList.toggle('visible', searchQuery.length > 0);

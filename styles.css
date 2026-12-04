@@ -18,9 +18,11 @@ body {
 .npp-window {
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -459,6 +461,7 @@ body {
   flex-shrink: 0;
   background: var(--npp-gutter-bg);
   border-right: 1px solid var(--npp-gutter-border);
+  -webkit-user-select: none;
   user-select: none;
   position: sticky;
   left: 0;
@@ -515,6 +518,7 @@ body {
 .npp-code-area {
   flex: 1;
   padding: 6px 0 16px;
+  -webkit-user-select: text;
   user-select: text;
   white-space: pre;
   min-width: max-content;
