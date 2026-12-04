@@ -1260,5 +1260,793 @@ footer {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'portfolio-resume',
+    name: 'Portfolio/Resume',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+</head>
+<body>
+    <header align="center">
+        <h1>Name</h1>
+        <p><b>B.Tech Computer Engineering Student</b></p>
+        <nav>
+            <a href="#about">About</a> |
+            <a href="#education">Education</a> |
+            <a href="#skills">Skills</a> |
+            <a href="#projects">Projects</a> |
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <img src="profile.jpg" alt="Profile Photo" width="120" height="120">
+        <p>I am a Semester 3 B.Tech student interested in web development, Python, and software engineering.</p>
+    </section>
+
+    <hr>
+
+    <section id="education">
+        <h2>Education</h2>
+        <table border="1" cellpadding="8" cellspacing="0" width="80%">
+            <tr bgcolor="lightgray">
+                <th>Course</th>
+                <th>Institute</th>
+                <th>Year</th>
+                <th>Score</th>
+            </tr>
+            <tr align="center">
+                <td>B.Tech Computer Engineering</td>
+                <td>NMIMS Chandigarh</td>
+                <td>2025 - 2029</td>
+                <td>8.2 CGPA</td>
+            </tr>
+            <tr align="center">
+                <td>Class 12 (CBSE)</td>
+                <td>Delhi Public School</td>
+                <td>2025</td>
+                <td>91%</td>
+            </tr>
+        </table>
+    </section>
+
+    <hr>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>HTML5 &amp; CSS3</li>
+            <li>JavaScript</li>
+            <li>C &amp; Python Programming</li>
+            <li>Node.js Basics</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <ol>
+            <li><b>Student Grading System</b> - Calculates marks, percentage, and final grade for 6 subjects.</li>
+            <li><b>Number Guessing Game</b> - Interactive browser game built with HTML and JavaScript.</li>
+        </ol>
+    </section>
+
+    <hr>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form action="#" method="post">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" placeholder="Your Name" required><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" placeholder="Your Email" required><br><br>
+
+            <label for="message">Message:</label><br>
+            <textarea id="message" rows="4" cols="35" placeholder="Your Message"></textarea><br><br>
+
+            <input type="submit" value="Send Message">
+            <input type="reset" value="Clear">
+        </form>
+    </section>
+
+    <hr>
+
+    <footer align="center">
+        <p>&copy; 2026 Name. All rights reserved.</p>
+    </footer>
+</body>
+</html>`
+  },
+  {
+    id: 'product-store',
+    name: 'Product Store',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model and Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            text-align: center;
+            margin: 20px;
+        }
+        .card {
+            display: inline-block;
+            width: 220px;
+            background-color: white;
+            border: 2px solid navy;
+            padding: 15px;
+            margin: 12px;
+            text-align: left;
+        }
+        .price {
+            color: green;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            background-color: navy;
+            color: white;
+            border: none;
+        }
+        .block-demo {
+            display: block;
+            background-color: lightyellow;
+            border: 1px solid black;
+            padding: 8px;
+            margin: 10px auto;
+            width: 60%;
+        }
+        .inline-demo {
+            display: inline;
+            background-color: lightblue;
+            border: 1px solid black;
+            padding: 5px;
+        }
+        .hidden-demo {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Product Store (Box Model &amp; inline-block)</h1>
+
+    <div class="card">
+        <h3>Wireless Mouse</h3>
+        <p>Smooth optical tracking with USB receiver.</p>
+        <p class="price">₹699</p>
+        <button class="btn">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <h3>Mechanical Keyboard</h3>
+        <p>Compact layout with backlit keys.</p>
+        <p class="price">₹2,499</p>
+        <button class="btn">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <h3>Laptop Stand</h3>
+        <p>Foldable aluminium stand for better posture.</p>
+        <p class="price">₹899</p>
+        <button class="btn">Buy Now</button>
+    </div>
+
+    <hr>
+
+    <h2>CSS Display Properties</h2>
+    <div class="block-demo">This uses display: block</div>
+    <span class="inline-demo">Inline Item 1</span>
+    <span class="inline-demo">Inline Item 2</span>
+    <p class="hidden-demo">This paragraph is hidden using display: none</p>
+</body>
+</html>`
+  },
+  {
+    id: 'restaurant-menu',
+    name: 'Restaurant Menu',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Junction Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: ivory;
+            margin: 20px;
+        }
+        h1, h2 {
+            color: maroon;
+        }
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid maroon;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: maroon;
+            color: white;
+        }
+        dt {
+            font-weight: bold;
+            color: darkred;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spice Junction Restaurant</h1>
+
+    <h2>Menu Categories (Nested List)</h2>
+    <ul>
+        <li>Starters
+            <ol>
+                <li>Paneer Tikka</li>
+                <li>Veg Spring Roll</li>
+            </ol>
+        </li>
+        <li>Main Course
+            <ol>
+                <li>Dal Makhani</li>
+                <li>Shahi Paneer</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h2>Chef's Specials (Description List)</h2>
+    <dl>
+        <dt>Paneer Tikka</dt>
+        <dd>Char-grilled cottage cheese cubes marinated in curd and spices.</dd>
+        <dt>Dal Makhani</dt>
+        <dd>Slow-cooked black lentils finished with butter and cream.</dd>
+    </dl>
+
+    <h2>Price Table</h2>
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+        </tr>
+        <tr>
+            <td>Paneer Tikka</td>
+            <td>Starter</td>
+            <td>240</td>
+        </tr>
+        <tr>
+            <td>Dal Makhani</td>
+            <td>Main Course</td>
+            <td>280</td>
+        </tr>
+        <tr>
+            <td>Butter Naan</td>
+            <td>Bread</td>
+            <td>50</td>
+        </tr>
+    </table>
+</body>
+</html>`
+  },
+  {
+    id: 'shopping-cart-gst',
+    name: 'Shopping Cart + GST',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bill Calculator</title>
+</head>
+<body>
+    <h2>Shopping Cart &amp; GST Bill Calculator</h2>
+
+    <input type="text" id="item" placeholder="Item Name">
+    <input type="number" id="price" placeholder="Price (₹)">
+    <input type="number" id="qty" placeholder="Quantity">
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="clearBill()">Clear Bill</button>
+    <br><br>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Qty</th>
+                <th>Total (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+    </table>
+
+    <p id="subtotal">Subtotal: ₹0.00</p>
+    <p id="gst">GST (18%): ₹0.00</p>
+    <h3 id="grandTotal">Grand Total: ₹0.00</h3>
+
+    <script>
+        let subtotal = 0;
+
+        function addItem() {
+            let item = document.getElementById("item").value.trim();
+            let price = Number(document.getElementById("price").value);
+            let qty = Number(document.getElementById("qty").value);
+
+            if (item == "" || price <= 0 || qty <= 0) {
+                alert("Enter valid item, price, and quantity.");
+                return;
+            }
+
+            let rowTotal = price * qty;
+            subtotal = subtotal + rowTotal;
+
+            let tbody = document.getElementById("billBody");
+            tbody.innerHTML +=
+                "<tr>" +
+                "<td>" + item + "</td>" +
+                "<td>" + price + "</td>" +
+                "<td>" + qty + "</td>" +
+                "<td>" + rowTotal + "</td>" +
+                "</tr>";
+
+            updateSummary();
+
+            document.getElementById("item").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("qty").value = "";
+        }
+
+        function updateSummary() {
+            let gst = subtotal * 0.18;
+            let grand = subtotal + gst;
+
+            document.getElementById("subtotal").innerText = "Subtotal: ₹" + subtotal.toFixed(2);
+            document.getElementById("gst").innerText = "GST (18%): ₹" + gst.toFixed(2);
+            document.getElementById("grandTotal").innerText = "Grand Total: ₹" + grand.toFixed(2);
+        }
+
+        function clearBill() {
+            subtotal = 0;
+            document.getElementById("billBody").innerHTML = "";
+            updateSummary();
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'mcq-app',
+    name: 'MCQ App',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WDD Quiz</title>
+</head>
+<body>
+    <h2>Web Development Quiz</h2>
+
+    <form onsubmit="return checkQuiz()">
+        <p>1. Which tag is used to create a hyperlink in HTML?</p>
+        <input type="radio" name="q1" id="q1a"> &lt;link&gt;<br>
+        <input type="radio" name="q1" id="q1b"> &lt;a&gt;<br>
+        <input type="radio" name="q1" id="q1c"> &lt;href&gt;<br>
+
+        <p>2. Which CSS property changes text color?</p>
+        <input type="radio" name="q2" id="q2a"> color<br>
+        <input type="radio" name="q2" id="q2b"> font-color<br>
+        <input type="radio" name="q2" id="q2c"> text-color<br>
+
+        <p>3. Which method selects an element by ID in JavaScript?</p>
+        <input type="radio" name="q3" id="q3a"> getElement()<br>
+        <input type="radio" name="q3" id="q3b"> queryId()<br>
+        <input type="radio" name="q3" id="q3c"> getElementById()<br><br>
+
+        <button type="submit">Submit Quiz</button>
+        <button type="reset" onclick="resetScore()">Reset</button>
+    </form>
+
+    <h3 id="score"></h3>
+
+    <script>
+        function checkQuiz() {
+            let score = 0;
+
+            if (document.getElementById("q1b").checked) {
+                score++;
+            }
+            if (document.getElementById("q2a").checked) {
+                score++;
+            }
+            if (document.getElementById("q3c").checked) {
+                score++;
+            }
+
+            document.getElementById("score").innerText = "Your Score: " + score + " / 3";
+            return false;
+        }
+
+        function resetScore() {
+            document.getElementById("score").innerText = "";
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'digital-clock',
+    name: 'Digital Clock',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock and Timer</title>
+</head>
+<body>
+    <h2>Live Digital Clock</h2>
+    <h1 id="clock"></h1>
+
+    <hr>
+
+    <h2>Countdown Timer</h2>
+    <input type="number" id="seconds" placeholder="Enter seconds">
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <button onclick="resetTimer()">Reset</button>
+    <h2 id="timerDisplay">0</h2>
+
+    <script>
+        function updateClock() {
+            let now = new Date();
+            document.getElementById("clock").innerText = now.toLocaleTimeString();
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        let timeLeft = 0;
+        let timerId = null;
+
+        function startTimer() {
+            if (timerId !== null) {
+                return;
+            }
+            if (timeLeft <= 0) {
+                timeLeft = Number(document.getElementById("seconds").value);
+            }
+            if (timeLeft <= 0) {
+                alert("Enter seconds greater than 0.");
+                return;
+            }
+
+            document.getElementById("timerDisplay").innerText = timeLeft;
+
+            timerId = setInterval(function () {
+                timeLeft--;
+                document.getElementById("timerDisplay").innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    timerId = null;
+                    document.getElementById("timerDisplay").innerText = "Time Up!";
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerId);
+            timerId = null;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timeLeft = 0;
+            document.getElementById("seconds").value = "";
+            document.getElementById("timerDisplay").innerText = "0";
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'armstrong-leap-vowels-temp-bmi',
+    name: 'Armstrong/Leap/Vowels/Temp/BMI',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic JS Pack 2</title>
+</head>
+<body>
+    <h2>Number Checks</h2>
+    <input type="number" id="num" placeholder="Enter a number or year">
+    <button onclick="checkArmstrong()">Armstrong</button>
+    <button onclick="printTable()">Table</button>
+    <button onclick="checkLeap()">Leap Year</button>
+    <p id="numOut"></p>
+
+    <hr>
+
+    <h2>Vowel Counter</h2>
+    <input type="text" id="text" placeholder="Enter a sentence">
+    <button onclick="countVowels()">Count Vowels</button>
+    <p id="vowelOut"></p>
+
+    <hr>
+
+    <h2>Temperature Converter (C to F)</h2>
+    <input type="number" id="celsius" placeholder="Enter Celsius">
+    <button onclick="convertTemp()">Convert</button>
+    <p id="tempOut"></p>
+
+    <hr>
+
+    <h2>BMI Calculator</h2>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <button onclick="calcBMI()">Calculate BMI</button>
+    <p id="bmiOut"></p>
+
+    <script>
+        function checkArmstrong() {
+            let str = document.getElementById("num").value;
+            let n = Number(str);
+            let digits = str.length;
+            let temp = n;
+            let sum = 0;
+
+            while (temp > 0) {
+                let rem = temp % 10;
+                sum = sum + Math.pow(rem, digits);
+                temp = Math.floor(temp / 10);
+            }
+
+            if (sum == n && str != "") {
+                document.getElementById("numOut").innerText = n + " is an Armstrong number.";
+            } else {
+                document.getElementById("numOut").innerText = n + " is not an Armstrong number.";
+            }
+        }
+
+        function printTable() {
+            let n = Number(document.getElementById("num").value);
+            let res = "";
+            for (let i = 1; i <= 10; i++) {
+                res = res + n + " x " + i + " = " + (n * i) + "<br>";
+            }
+            document.getElementById("numOut").innerHTML = res;
+        }
+
+        function checkLeap() {
+            let y = Number(document.getElementById("num").value);
+            if ((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0)) {
+                document.getElementById("numOut").innerText = y + " is a Leap Year.";
+            } else {
+                document.getElementById("numOut").innerText = y + " is not a Leap Year.";
+            }
+        }
+
+        function countVowels() {
+            let str = document.getElementById("text").value.toLowerCase();
+            let count = 0;
+            for (let i = 0; i < str.length; i++) {
+                let ch = str[i];
+                if (ch == "a" || ch == "e" || ch == "i" || ch == "o" || ch == "u") {
+                    count++;
+                }
+            }
+            document.getElementById("vowelOut").innerText = "Total Vowels: " + count;
+        }
+
+        function convertTemp() {
+            let c = Number(document.getElementById("celsius").value);
+            let f = (c * 9 / 5) + 32;
+            document.getElementById("tempOut").innerText = c + "°C = " + f.toFixed(2) + "°F";
+        }
+
+        function calcBMI() {
+            let w = Number(document.getElementById("weight").value);
+            let h = Number(document.getElementById("height").value) / 100;
+            let bmi = w / (h * h);
+            document.getElementById("bmiOut").innerText = "BMI: " + bmi.toFixed(2);
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'student-directory',
+    name: 'Student Directory',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+</head>
+<body>
+    <h2>Student Directory</h2>
+
+    <input type="text" id="roll" placeholder="Roll No">
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="course" placeholder="Course">
+    <button onclick="addStudent()">Add Student</button>
+    <br><br>
+
+    <input type="text" id="search" placeholder="Search by name" onkeyup="displayStudents()">
+    <br><br>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+        let students = [
+            { roll: "101", name: "Riya", course: "B.Tech" },
+            { roll: "102", name: "Kabir", course: "BCA" }
+        ];
+
+        function displayStudents() {
+            let query = document.getElementById("search").value.toLowerCase();
+            let tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            for (let i = 0; i < students.length; i++) {
+                let s = students[i];
+                if (s.name.toLowerCase().indexOf(query) != -1) {
+                    tbody.innerHTML +=
+                        "<tr>" +
+                        "<td>" + s.roll + "</td>" +
+                        "<td>" + s.name + "</td>" +
+                        "<td>" + s.course + "</td>" +
+                        "<td><button onclick='deleteStudent(" + i + ")'>Delete</button></td>" +
+                        "</tr>";
+                }
+            }
+        }
+
+        function addStudent() {
+            let roll = document.getElementById("roll").value.trim();
+            let name = document.getElementById("name").value.trim();
+            let course = document.getElementById("course").value.trim();
+
+            if (roll == "" || name == "" || course == "") {
+                alert("Fill all fields.");
+                return;
+            }
+
+            students.push({ roll: roll, name: name, course: course });
+
+            document.getElementById("roll").value = "";
+            document.getElementById("name").value = "";
+            document.getElementById("course").value = "";
+            displayStudents();
+        }
+
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            displayStudents();
+        }
+
+        displayStudents();
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'area-perimeter',
+    name: 'Area/Perimeter',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area and Perimeter Calculator</title>
+</head>
+<body>
+    <h2>Area &amp; Perimeter Calculator</h2>
+
+    <h3>Rectangle</h3>
+    <input type="number" id="length" placeholder="Length">
+    <input type="number" id="breadth" placeholder="Breadth">
+    <button onclick="calcRectangle()">Calculate</button>
+    <p id="rectOut"></p>
+
+    <h3>Square</h3>
+    <input type="number" id="side" placeholder="Side">
+    <button onclick="calcSquare()">Calculate</button>
+    <p id="sqOut"></p>
+
+    <h3>Circle</h3>
+    <input type="number" id="radius" placeholder="Radius">
+    <button onclick="calcCircle()">Calculate</button>
+    <p id="cirOut"></p>
+
+    <h3>Triangle</h3>
+    <input type="number" id="base" placeholder="Base">
+    <input type="number" id="height" placeholder="Height">
+    <input type="number" id="s1" placeholder="Side 1">
+    <input type="number" id="s2" placeholder="Side 2">
+    <input type="number" id="s3" placeholder="Side 3">
+    <button onclick="calcTriangle()">Calculate</button>
+    <p id="triOut"></p>
+
+    <script>
+        function calcRectangle() {
+            let l = Number(document.getElementById("length").value);
+            let b = Number(document.getElementById("breadth").value);
+            let area = l * b;
+            let peri = 2 * (l + b);
+            document.getElementById("rectOut").innerText = "Area: " + area + " | Perimeter: " + peri;
+        }
+
+        function calcSquare() {
+            let s = Number(document.getElementById("side").value);
+            let area = s * s;
+            let peri = 4 * s;
+            document.getElementById("sqOut").innerText = "Area: " + area + " | Perimeter: " + peri;
+        }
+
+        function calcCircle() {
+            let r = Number(document.getElementById("radius").value);
+            let area = 3.14 * r * r;
+            let peri = 2 * 3.14 * r;
+            document.getElementById("cirOut").innerText = "Area: " + area.toFixed(2) + " | Circumference: " + peri.toFixed(2);
+        }
+
+        function calcTriangle() {
+            let base = Number(document.getElementById("base").value);
+            let height = Number(document.getElementById("height").value);
+            let s1 = Number(document.getElementById("s1").value);
+            let s2 = Number(document.getElementById("s2").value);
+            let s3 = Number(document.getElementById("s3").value);
+            let area = 0.5 * base * height;
+            let peri = s1 + s2 + s3;
+            document.getElementById("triOut").innerText = "Area: " + area + " | Perimeter: " + peri;
+        }
+    </script>
+</body>
+</html>`
   }
 ];
