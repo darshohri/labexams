@@ -23,6 +23,7 @@
     : (files.length > 0 ? files[0].id : null);
   let searchQuery = '';
   let nppTheme = loadStorage(localStorage, 'nppTheme') === 'dark' ? 'dark' : 'light';
+  let isCodeHidden = loadStorage(sessionStorage, 'nppCodeHidden') === '1';
   let activeLineNumber = 1;
   let copyToastTimer = null;
 
@@ -32,6 +33,7 @@
   const nppThemeLabel = document.getElementById('nppThemeLabel');
   const nppCopyBtn = document.getElementById('nppCopyBtn');
   const nppOutputBtn = document.getElementById('nppOutputBtn');
+  const nppHideBtn = document.getElementById('nppHideBtn');
   const nppCopyToast = document.getElementById('nppCopyToast');
   const nppFileSearch = document.getElementById('nppFileSearch');
   const nppSearchClear = document.getElementById('nppSearchClear');
@@ -472,12 +474,13 @@
     if (!file) return;
 
     nppStatusLang.textContent = file.language || 'Hyper Text Markup Language file';
+    nppCodeArea.classList.toggle('is-hidden', isCodeHidden);
 
     const rawLines = file.code.split('\n');
-    const highlightedLines = highlightHtmlCode(file.code);
+    const highlightedLines = isCodeHidden ? null : highlightHtmlCode(file.code);
 
     nppStatusLength.innerHTML = `length : ${file.code.length} &nbsp;&nbsp; lines : ${rawLines.length}`;
-    updateStatusPosition(file, activeLineNumber);
+    updateStatusPosition(file, isCodeHidden ? 1 : activeLineNumber);
 
     const numsFrag = document.createDocumentFragment();
     const foldFrag = document.createDocumentFragment();
@@ -493,7 +496,7 @@
 
       const foldDiv = document.createElement('div');
       foldDiv.className = 'npp-fold-cell';
-      if (isFoldStartLine(rawLine)) {
+      if (!isCodeHidden && isFoldStartLine(rawLine)) {
         const box = document.createElement('span');
         box.className = 'npp-fold-box';
         box.textContent = '-';
@@ -507,17 +510,21 @@
 
       const codeDiv = document.createElement('div');
       codeDiv.className = 'npp-line';
-      if (lineNum === activeLineNumber) {
-        codeDiv.classList.add('active-line');
+      if (isCodeHidden) {
+        codeDiv.textContent = ' ';
+      } else {
+        if (lineNum === activeLineNumber) {
+          codeDiv.classList.add('active-line');
+        }
+        codeDiv.innerHTML = highlightedLines[idx];
+        codeDiv.addEventListener('click', () => {
+          activeLineNumber = lineNum;
+          const prevActive = nppCodeArea.querySelector('.npp-line.active-line');
+          if (prevActive) prevActive.classList.remove('active-line');
+          codeDiv.classList.add('active-line');
+          updateStatusPosition(file, activeLineNumber);
+        });
       }
-      codeDiv.innerHTML = highlightedLines[idx];
-      codeDiv.addEventListener('click', () => {
-        activeLineNumber = lineNum;
-        const prevActive = nppCodeArea.querySelector('.npp-line.active-line');
-        if (prevActive) prevActive.classList.remove('active-line');
-        codeDiv.classList.add('active-line');
-        updateStatusPosition(file, activeLineNumber);
-      });
       codeFrag.appendChild(codeDiv);
     });
 
@@ -657,6 +664,24 @@
 
   nppOutputBtn.addEventListener('click', openActiveFileOutput);
 
+  function updateHideButtonUI() {
+    const labelSpan = nppHideBtn.querySelector('span');
+    if (labelSpan) labelSpan.textContent = isCodeHidden ? 'Show' : 'Hide';
+    nppHideBtn.classList.toggle('active', isCodeHidden);
+    nppHideBtn.setAttribute('aria-pressed', String(isCodeHidden));
+    nppHideBtn.setAttribute('aria-label', isCodeHidden ? 'Show code' : 'Hide code');
+    nppHideBtn.title = isCodeHidden ? 'Show code' : 'Hide code';
+  }
+
+  function toggleHideCode() {
+    isCodeHidden = !isCodeHidden;
+    saveStorage(sessionStorage, 'nppCodeHidden', isCodeHidden ? '1' : '0');
+    updateHideButtonUI();
+    renderEditor();
+  }
+
+  nppHideBtn.addEventListener('click', toggleHideCode);
+
   // =========================================================
   // 7. SEARCH INPUT & KEYBOARD SHORTCUT ('T')
   // =========================================================
@@ -699,6 +724,7 @@
   });
 
   applyNppTheme(nppTheme);
+  updateHideButtonUI();
   renderTabs();
   renderEditor();
 })();

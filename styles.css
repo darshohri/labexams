@@ -69,6 +69,11 @@ body {
   --npp-output-bg: #ffffff;
   --npp-output-border: #86efac;
   --npp-output-hover: #ecfdf5;
+  --npp-hide-bg: #ffffff;
+  --npp-hide-border: #cbd5e1;
+  --npp-hide-hover: #f1f5f9;
+  --npp-hide-active-bg: #fef2f2;
+  --npp-hide-active-border: #fca5a5;
   --npp-icon-muted: #555555;
 
   /* Classic Notepad++ Syntax Colors (Light) */
@@ -126,6 +131,11 @@ body {
   --npp-output-bg: #1e3a2f;
   --npp-output-border: #2f855a;
   --npp-output-hover: #254b3c;
+  --npp-hide-bg: #2f2f32;
+  --npp-hide-border: #52525b;
+  --npp-hide-hover: #3f3f46;
+  --npp-hide-active-bg: #3f2226;
+  --npp-hide-active-border: #b91c1c;
   --npp-icon-muted: #c2c2c2;
 
   /* Notepad++ Dark Mode Syntax Colors */
@@ -211,9 +221,10 @@ body {
   flex-shrink: 0;
 }
 
-/* Functional Copy & Output Symbols in Toolbar */
+/* Functional Copy, Output & Hide Symbols in Toolbar */
 .npp-copy-btn,
-.npp-output-btn {
+.npp-output-btn,
+.npp-hide-btn {
   width: auto;
   padding: 0 7px;
   gap: 5px;
@@ -246,6 +257,25 @@ body {
 
 .npp-output-btn:hover {
   background: var(--npp-output-hover);
+}
+
+.npp-hide-btn {
+  background: var(--npp-hide-bg);
+  border: 1px solid var(--npp-hide-border);
+  margin-left: 2px;
+}
+
+.npp-hide-btn:hover {
+  background: var(--npp-hide-hover);
+}
+
+.npp-hide-btn.active {
+  background: var(--npp-hide-active-bg);
+  border-color: var(--npp-hide-active-border);
+}
+
+.npp-hide-btn.active .npp-hide-slash {
+  display: none;
 }
 
 .npp-copy-toast {
@@ -524,10 +554,19 @@ body {
   min-width: max-content;
 }
 
+.npp-code-area.is-hidden {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .npp-line {
   height: 20px;
   padding: 0 20px 0 8px;
   cursor: text;
+}
+
+.npp-code-area.is-hidden .npp-line {
+  cursor: default;
 }
 
 .npp-line.active-line {
