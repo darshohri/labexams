@@ -693,7 +693,7 @@
   nppHideBtn.addEventListener('click', toggleHideCode);
 
   // =========================================================
-  // 7. SEARCH INPUT & KEYBOARD SHORTCUT ('T')
+  // 7. SEARCH INPUT & KEYBOARD SHORTCUTS ('T', 'Ctrl+C')
   // =========================================================
   searchQuery = nppFileSearch.value || '';
   nppSearchClear.classList.toggle('visible', searchQuery.length > 0);
@@ -727,6 +727,15 @@
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement ? document.activeElement.tagName : '';
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+    if (!isTyping && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') {
+      const selectedText = window.getSelection ? window.getSelection().toString() : '';
+      if (!selectedText) {
+        e.preventDefault();
+        copyActiveFileCode();
+        return;
+      }
+    }
 
     if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 't' || e.key === 'T')) {
       toggleNppTheme();
