@@ -2263,6 +2263,225 @@ footer {
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'popup',
+    name: 'Popup',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup Based JS</title>
+</head>
+<body>
+    <h2>JavaScript Popups Demo</h2>
+
+    <button onclick="addWithPrompt()">Add Two Numbers (Prompt &amp; Alert)</button>
+    <button onclick="confirmAction()">Delete Confirmation (Confirm)</button>
+    <p id="output"></p>
+
+    <script>
+        function addWithPrompt() {
+            let name = prompt("Enter your name:");
+            let a = Number(prompt("Enter first number:"));
+            let b = Number(prompt("Enter second number:"));
+            let sum = a + b;
+
+            alert("Hello " + name + "! Sum = " + sum);
+            document.getElementById("output").innerText = "Hello " + name + ", Sum = " + sum;
+        }
+
+        function confirmAction() {
+            let choice = confirm("Do you want to clear the output?");
+            if (choice) {
+                document.getElementById("output").innerText = "";
+                alert("Output cleared.");
+            } else {
+                alert("Action cancelled.");
+            }
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'patterns',
+    name: 'Patterns',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nested Loop Patterns</title>
+</head>
+<body>
+    <h2>Nested Loop Patterns</h2>
+
+    <input type="number" id="rows" placeholder="Enter rows (e.g. 5)">
+    <br><br>
+    <button onclick="starTriangle()">Star Triangle</button>
+    <button onclick="numberTriangle()">Number Triangle</button>
+    <button onclick="invertedTriangle()">Inverted Triangle</button>
+    <button onclick="starPyramid()">Star Pyramid</button>
+
+    <pre id="patternOut"></pre>
+
+    <script>
+        function starTriangle() {
+            let n = Number(document.getElementById("rows").value);
+            let out = "";
+            for (let i = 1; i <= n; i++) {
+                for (let j = 1; j <= i; j++) {
+                    out = out + "* ";
+                }
+                out = out + "\\n";
+            }
+            document.getElementById("patternOut").innerText = out;
+        }
+
+        function numberTriangle() {
+            let n = Number(document.getElementById("rows").value);
+            let out = "";
+            for (let i = 1; i <= n; i++) {
+                for (let j = 1; j <= i; j++) {
+                    out = out + j + " ";
+                }
+                out = out + "\\n";
+            }
+            document.getElementById("patternOut").innerText = out;
+        }
+
+        function invertedTriangle() {
+            let n = Number(document.getElementById("rows").value);
+            let out = "";
+            for (let i = n; i >= 1; i--) {
+                for (let j = 1; j <= i; j++) {
+                    out = out + "* ";
+                }
+                out = out + "\\n";
+            }
+            document.getElementById("patternOut").innerText = out;
+        }
+
+        function starPyramid() {
+            let n = Number(document.getElementById("rows").value);
+            let out = "";
+            for (let i = 1; i <= n; i++) {
+                for (let s = 1; s <= n - i; s++) {
+                    out = out + " ";
+                }
+                for (let j = 1; j <= 2 * i - 1; j++) {
+                    out = out + "*";
+                }
+                out = out + "\\n";
+            }
+            document.getElementById("patternOut").innerText = out;
+        }
+    </script>
+</body>
+</html>`
+  },
+  {
+    id: 'even-odd-sod-reverse-largest',
+    name: 'Even/Odd/SOD/Reverse/Largest',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Number Logics</title>
+</head>
+<body>
+    <h2>Single Number Operations</h2>
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="checkEvenOdd()">Even / Odd</button>
+    <button onclick="sumOfDigits()">Sum of Digits</button>
+    <button onclick="reverseNum()">Reverse Number</button>
+    <p id="singleOut"></p>
+
+    <hr>
+
+    <h2>Largest of 3 Numbers</h2>
+    <input type="number" id="n1" placeholder="Number 1">
+    <input type="number" id="n2" placeholder="Number 2">
+    <input type="number" id="n3" placeholder="Number 3">
+    <button onclick="findLargest()">Find Largest</button>
+    <p id="largeOut"></p>
+
+    <hr>
+
+    <h2>Simple &amp; Compound Interest</h2>
+    <input type="number" id="principal" placeholder="Principal (₹)">
+    <input type="number" id="rate" placeholder="Rate (%)">
+    <input type="number" id="time" placeholder="Time (Years)">
+    <button onclick="calcInterest()">Calculate</button>
+    <p id="intOut"></p>
+
+    <script>
+        function checkEvenOdd() {
+            let n = Number(document.getElementById("num").value);
+            if (n % 2 == 0) {
+                document.getElementById("singleOut").innerText = n + " is Even.";
+            } else {
+                document.getElementById("singleOut").innerText = n + " is Odd.";
+            }
+        }
+
+        function sumOfDigits() {
+            let n = Math.abs(Number(document.getElementById("num").value));
+            let sum = 0;
+            while (n > 0) {
+                sum = sum + (n % 10);
+                n = Math.floor(n / 10);
+            }
+            document.getElementById("singleOut").innerText = "Sum of digits = " + sum;
+        }
+
+        function reverseNum() {
+            let n = Math.abs(Number(document.getElementById("num").value));
+            let rev = 0;
+            while (n > 0) {
+                rev = rev * 10 + (n % 10);
+                n = Math.floor(n / 10);
+            }
+            document.getElementById("singleOut").innerText = "Reversed Number = " + rev;
+        }
+
+        function findLargest() {
+            let a = Number(document.getElementById("n1").value);
+            let b = Number(document.getElementById("n2").value);
+            let c = Number(document.getElementById("n3").value);
+            let max;
+
+            if (a >= b && a >= c) {
+                max = a;
+            } else if (b >= a && b >= c) {
+                max = b;
+            } else {
+                max = c;
+            }
+
+            document.getElementById("largeOut").innerText = "Largest = " + max;
+        }
+
+        function calcInterest() {
+            let p = Number(document.getElementById("principal").value);
+            let r = Number(document.getElementById("rate").value);
+            let t = Number(document.getElementById("time").value);
+
+            let si = (p * r * t) / 100;
+            let ci = p * Math.pow(1 + r / 100, t) - p;
+
+            document.getElementById("intOut").innerText =
+                "Simple Interest: ₹" + si.toFixed(2) + " | Compound Interest: ₹" + ci.toFixed(2);
+        }
+    </script>
+</body>
+</html>`
   }
 ];
 
