@@ -2630,6 +2630,63 @@ document.write("Remark = " + getRemark(average));
     </script>
 </body>
 </html>`
+  },
+  {
+    id: 'prime-checker',
+    name: 'Prime Checker',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prime Number Checker</title>
+</head>
+<body>
+    <script>
+        var input = prompt("Enter a positive integer:");
+        var n = Number(input);
+
+        if (input === null || input.trim() === "" || isNaN(n) || n < 1 || !Number.isInteger(n)) {
+            document.write("Invalid input");
+        } else {
+            var isPrime = true;
+
+            if (n === 1) {
+                isPrime = false;
+            } else {
+                for (var i = 2; i < n; i++) {
+                    if (n % i === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+            }
+
+            if (isPrime) {
+                document.write(n + " is a prime number.<br>");
+            } else {
+                document.write(n + " is not a prime number.<br>");
+            }
+
+            var primes = "";
+            for (var num = 2; num <= n; num++) {
+                var primeFlag = true;
+                for (var d = 2; d < num; d++) {
+                    if (num % d === 0) {
+                        primeFlag = false;
+                        break;
+                    }
+                }
+                if (primeFlag) {
+                    primes += num + " ";
+                }
+            }
+
+            document.write("Prime numbers from 2 to " + n + ": " + primes.trim());
+        }
+    </script>
+</body>
+</html>`
   }
 ];
 
