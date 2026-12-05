@@ -625,113 +625,46 @@ footer {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>College Timetable</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: whitesmoke;
-            text-align: center;
-            margin: 20px;
-        }
-        h1 {
-            color: navy;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        table {
-            width: 85%;
-            margin: 20px auto;
-            border-collapse: collapse;
-            background-color: white;
-        }
-        th, td {
-            border: 2px solid black;
-            padding: 12px;
-            text-align: center;
-        }
-        .title-row {
-            background-color: navy;
-            color: white;
-            font-size: 20px;
-            letter-spacing: 1px;
-        }
-        .header-row {
-            background-color: lightsteelblue;
-            font-weight: bold;
-        }
-        .day {
-            background-color: aliceblue;
-            font-weight: bold;
-        }
-        .lab {
-            background-color: lightyellow;
-            font-weight: bold;
-            font-style: italic;
-        }
-        .lunch {
-            background-color: lightcoral;
-            color: white;
-            font-weight: bold;
-            letter-spacing: 3px;
-        }
-    </style>
+    <title>Weekly Timetable</title>
 </head>
 <body>
-    <h1>Department of Computer Engineering</h1>
+    <h2>Weekly Timetable</h2>
+    <img src="logo.png" width="100" height="100" alt="College Logo">
 
-    <table>
-        <tr class="title-row">
-            <th colspan="7">B.Tech Semester 3 - Weekly Timetable</th>
-        </tr>
-        <tr class="header-row">
+    <table border="1">
+        <caption>Semester III - Division A</caption>
+        <tr>
             <th>Day</th>
-            <th>9:00 - 10:00</th>
-            <th>10:00 - 11:00</th>
-            <th>11:00 - 12:00</th>
-            <th>12:00 - 1:00</th>
-            <th>1:00 - 2:00</th>
-            <th>2:00 - 3:00</th>
+            <th>9:00-10:00</th>
+            <th>10:00-11:00</th>
+            <th>11:00-12:00</th>
         </tr>
         <tr>
-            <td class="day">Monday</td>
-            <td>DSA</td>
-            <td>WDD</td>
-            <td>PS</td>
-            <td rowspan="5" class="lunch">L<br>U<br>N<br>C<br>H</td>
-            <td colspan="2" class="lab">WDD Lab</td>
+            <td>Monday</td>
+            <td>HTML</td>
+            <td>CSS</td>
+            <td>JavaScript</td>
         </tr>
         <tr>
-            <td class="day">Tuesday</td>
-            <td>DCCA</td>
-            <td>SE</td>
-            <td>PPY</td>
-            <td>DSA</td>
-            <td>WDD</td>
+            <td>Tuesday</td>
+            <td colspan="2">Lab Session</td>
+            <td>Node.js</td>
         </tr>
         <tr>
-            <td class="day">Wednesday</td>
-            <td colspan="2" class="lab">DSA Lab</td>
-            <td>SE</td>
-            <td>PS</td>
-            <td>DCCA</td>
+            <td>Wednesday</td>
+            <td rowspan="2">Library</td>
+            <td>Revision</td>
+            <td>Quiz</td>
         </tr>
         <tr>
-            <td class="day">Thursday</td>
-            <td>PPY</td>
-            <td>WDD</td>
-            <td>DSA</td>
-            <td colspan="2" class="lab">Python Lab</td>
-        </tr>
-        <tr>
-            <td class="day">Friday</td>
-            <td>SE</td>
-            <td>PS</td>
-            <td>DCCA</td>
-            <td>PPY</td>
+            <td>Thursday</td>
             <td>Seminar</td>
+            <td>Doubt Session</td>
         </tr>
     </table>
+
+    <br>
+    <a href="syllabus.html">View Syllabus</a>
 </body>
 </html>`
   },
@@ -1188,8 +1121,9 @@ footer {
     <title>Change Background Color</title>
 </head>
 <body>
-    <h2>Change Background Color</h2>
+    <h2>Change Background &amp; Text Color</h2>
 
+    <h3>Background Color</h3>
     <button onclick="setColor('lightblue')">Blue</button>
     <button onclick="setColor('lightgreen')">Green</button>
     <button onclick="setColor('lightyellow')">Yellow</button>
@@ -1197,20 +1131,43 @@ footer {
     <button onclick="nextColor()">Change Color</button>
     <button onclick="setColor('white')">Reset</button>
 
-    <p id="colorName">Current Color: white</p>
+    <p id="colorName">Current Background Color: white</p>
+
+    <h3>Text Color</h3>
+    <button onclick="setTextColor('darkblue')">Dark Blue</button>
+    <button onclick="setTextColor('darkred')">Dark Red</button>
+    <button onclick="setTextColor('darkgreen')">Dark Green</button>
+    <button onclick="setTextColor('purple')">Purple</button>
+    <button onclick="nextTextColor()">Change Text Color</button>
+    <button onclick="setTextColor('black')">Reset Text</button>
+
+    <p id="textColorName">Current Text Color: black</p>
 
     <script>
         let colors = ["lightblue", "lightgreen", "lightyellow", "lightpink", "lavender", "peachpuff"];
         let i = 0;
 
+        let textColors = ["darkblue", "darkred", "darkgreen", "purple", "brown", "navy"];
+        let j = 0;
+
         function setColor(color) {
             document.body.style.backgroundColor = color;
-            document.getElementById("colorName").innerText = "Current Color: " + color;
+            document.getElementById("colorName").innerText = "Current Background Color: " + color;
         }
 
         function nextColor() {
             setColor(colors[i]);
             i = (i + 1) % colors.length;
+        }
+
+        function setTextColor(color) {
+            document.body.style.color = color;
+            document.getElementById("textColorName").innerText = "Current Text Color: " + color;
+        }
+
+        function nextTextColor() {
+            setTextColor(textColors[j]);
+            j = (j + 1) % textColors.length;
         }
     </script>
 </body>
@@ -2057,65 +2014,44 @@ footer {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Validation</title>
+    <title>Login Form</title>
 </head>
 <body>
-    <h2>Registration Form Validation</h2>
-
-    <form onsubmit="return validateForm()">
-        <label>Name:</label><br>
-        <input type="text" id="name" placeholder="Enter full name"><br><br>
-
-        <label>Email:</label><br>
-        <input type="text" id="email" placeholder="Enter email"><br><br>
-
-        <label>Password:</label><br>
-        <input type="password" id="password" placeholder="Min 6 characters"><br><br>
-
-        <label>Confirm Password:</label><br>
-        <input type="password" id="confirmPassword" placeholder="Re-enter password"><br><br>
-
-        <button type="submit">Register</button>
+    <form onsubmit="return validate();">
+        Username: <input type="text" id="user"><br>
+        Password: <input type="password" id="pass"><br>
+        Confirm Password: <input type="password" id="cpass"><br>
+        <input type="checkbox" id="terms"> I agree to the terms<br>
+        <input type="submit" value="Login">
     </form>
-
-    <p id="msg"></p>
+    <p id="err"></p>
 
     <script>
-        function validateForm() {
-            let name = document.getElementById("name").value.trim();
-            let email = document.querySelector("#email").value.trim();
-            let pass = document.getElementById("password").value;
-            let confirmPass = document.querySelector("#confirmPassword").value;
-            let msg = document.getElementById("msg");
+        function validate() {
+            var u = document.getElementById("user").value;
+            var p = document.getElementById("pass").value;
+            var c = document.getElementById("cpass").value;
+            var t = document.getElementById("terms").checked;
+            var err = document.getElementById("err");
 
-            if (name === "" || email === "" || pass === "" || confirmPass === "") {
-                msg.style.color = "red";
-                msg.innerText = "All fields are required.";
+            if (u.length < 5) {
+                err.innerText = "Username must have at least 5 characters";
                 return false;
             }
-
-            if (!email.includes("@") || !email.includes(".")) {
-                msg.style.color = "red";
-                msg.innerText = "Please enter a valid email address.";
+            if (p.length < 8 || p.length > 12) {
+                err.innerText = "Password must have 8 to 12 characters";
                 return false;
             }
-
-            if (pass.length < 6) {
-                msg.style.color = "red";
-                msg.innerText = "Password must be at least 6 characters long.";
+            if (p != c) {
+                err.innerText = "Passwords do not match";
                 return false;
             }
-
-            if (pass !== confirmPass) {
-                msg.style.color = "red";
-                msg.innerText = "Passwords do not match.";
+            if (!t) {
+                err.innerText = "Accept the terms";
                 return false;
             }
-
-            msg.style.color = "green";
-            msg.innerText = "Form submitted successfully!";
-            return false;
+            err.innerText = "";
+            return true;
         }
     </script>
 </body>
@@ -2284,13 +2220,12 @@ footer {
 
     <script>
         function addWithPrompt() {
-            let name = prompt("Enter your name:");
             let a = Number(prompt("Enter first number:"));
             let b = Number(prompt("Enter second number:"));
             let sum = a + b;
 
-            alert("Hello " + name + "! Sum = " + sum);
-            document.getElementById("output").innerText = "Hello " + name + ", Sum = " + sum;
+            alert("Sum = " + sum);
+            document.getElementById("output").innerText = "Sum = " + sum;
         }
 
         function confirmAction() {
@@ -2480,6 +2415,169 @@ footer {
                 "Simple Interest: ₹" + si.toFixed(2) + " | Compound Interest: ₹" + ci.toFixed(2);
         }
     </script>
+</body>
+</html>`
+  },
+  {
+    id: 'profile-card',
+    name: 'Profile Card',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Card</title>
+    <style>
+        .card {
+            width: 320px;
+            padding: 15px;
+            border: 3px dashed #333333;
+            margin: 20px auto;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        img {
+            border: 2px solid gray;
+            padding: 5px;
+        }
+        h2 {
+            font-family: Georgia, serif;
+            color: #1a237e;
+        }
+        p {
+            font-size: 16px;
+            color: #555555;
+        }
+        .title {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="photo.jpg" width="100" height="100" alt="Profile">
+        <h2>Rahul Sharma</h2>
+        <p class="title">Web Developer</p>
+        <p>Hyderabad, India</p>
+    </div>
+</body>
+</html>`
+  },
+  {
+    id: 'fruit-prices',
+    name: 'Fruit Prices',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Price List</title>
+    <style>
+        table {
+            width: 500px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+        }
+        th {
+            background-color: navy;
+            color: white;
+            font-size: 18px;
+            padding: 8px;
+        }
+        td {
+            padding: 8px;
+            text-align: center;
+        }
+        .alt {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h2>Fruit Price List</h2>
+    <table>
+        <caption>Wholesale Rates</caption>
+        <tr>
+            <th>Fruit</th>
+            <th>Price per kg (Rs)</th>
+            <th>Origin</th>
+        </tr>
+        <tr>
+            <td>Apple</td>
+            <td>180</td>
+            <td>Kashmir</td>
+        </tr>
+        <tr class="alt">
+            <td>Banana</td>
+            <td>60</td>
+            <td>Kerala</td>
+        </tr>
+        <tr>
+            <td>Mango</td>
+            <td>120</td>
+            <td>Ratnagiri</td>
+        </tr>
+        <tr class="alt">
+            <td>Orange</td>
+            <td>90</td>
+            <td>Nagpur</td>
+        </tr>
+        <tr>
+            <td colspan="2">Fruits listed</td>
+            <td>4</td>
+        </tr>
+    </table>
+</body>
+</html>`
+  },
+  {
+    id: 'array-debugging',
+    name: 'Array Debugging',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Summary</title>
+</head>
+<body>
+<script>
+var marks = [56, 72, 40, 90, 45];
+var total = 0;
+var highest = 0;
+var passed = 0;
+
+for (var i = 0; i < marks.length; i++) {
+    total += marks[i];
+    if (marks[i] > highest) {
+        highest = marks[i];
+    }
+    if (marks[i] >= 40) {
+        passed++;
+    }
+}
+
+var average = total / marks.length;
+
+function getRemark(avg) {
+    if (avg >= 75) {
+        return "Distinction";
+    } else if (avg >= 60) {
+        return "First Class";
+    } else if (avg >= 40) {
+        return "Pass";
+    } else {
+        return "Fail";
+    }
+}
+
+document.write("Total = " + total + "<br>");
+document.write("Average = " + average + "<br>");
+document.write("Highest = " + highest + "<br>");
+document.write("Passed = " + passed + "<br>");
+document.write("Remark = " + getRemark(average));
+</script>
 </body>
 </html>`
   }
