@@ -2208,33 +2208,33 @@ footer {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Popup Based JS</title>
+    <title>Digit Sum and Palindrome</title>
 </head>
 <body>
-    <h2>JavaScript Popups Demo</h2>
-
-    <button onclick="addWithPrompt()">Add Two Numbers (Prompt &amp; Alert)</button>
-    <button onclick="confirmAction()">Delete Confirmation (Confirm)</button>
-    <p id="output"></p>
-
     <script>
-        function addWithPrompt() {
-            let a = Number(prompt("Enter first number:"));
-            let b = Number(prompt("Enter second number:"));
-            let sum = a + b;
+        var input = prompt("Enter a positive integer:");
+        var num = Number(input);
 
-            alert("Sum = " + sum);
-            document.getElementById("output").innerText = "Sum = " + sum;
-        }
+        if (input === null || input.trim() === "" || isNaN(num) || num < 1 || !Number.isInteger(num)) {
+            document.write("Invalid input");
+        } else {
+            var original = num;
+            var temp = num;
+            var sum = 0;
+            var rev = 0;
 
-        function confirmAction() {
-            let choice = confirm("Do you want to clear the output?");
-            if (choice) {
-                document.getElementById("output").innerText = "";
-                alert("Output cleared.");
+            while (temp > 0) {
+                var digit = temp % 10;
+                sum = sum + digit;
+                rev = rev * 10 + digit;
+                temp = Math.floor(temp / 10);
+            }
+
+            document.write("Sum of digits = " + sum + "<br>");
+            if (rev === original) {
+                document.write(original + " is a palindrome.");
             } else {
-                alert("Action cancelled.");
+                document.write(original + " is not a palindrome.");
             }
         }
     </script>
