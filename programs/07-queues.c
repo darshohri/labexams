@@ -1,5 +1,7 @@
 /* ==================== 19. Linear Queue ==================== */
-/* Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations. */
+/*
+ * Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations.
+ */
 
 #include <stdio.h>
 
@@ -90,7 +92,9 @@ int main()
 
 
 /* ==================== 20. Circular Queue ==================== */
-/* Description: Implement a circular queue using an array to reuse empty positions. */
+/*
+ * Description: Implement a circular queue using an array to reuse empty positions.
+ */
 
 #include <stdio.h>
 

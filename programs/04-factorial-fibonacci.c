@@ -1,5 +1,7 @@
 /* ==================== 12. Factorial ==================== */
-/* Description: Calculate the factorial of a number using a recursive function. */
+/*
+ * Description: Calculate the factorial of a number using a recursive function.
+ */
 
 #include <stdio.h>
 
@@ -28,7 +30,9 @@ int main()
 
 
 /* ==================== 13. Fibonacci ==================== */
-/* Description: Generate the Fibonacci series using recursion. */
+/*
+ * Description: Generate the Fibonacci series using recursion.
+ */
 
 #include <stdio.h>
 

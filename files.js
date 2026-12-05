@@ -6,7 +6,9 @@ window.WDD_FILES = [
     name: "Array Operations",
     language: "C source file",
     code: `/* ==================== 1. Array Insertion ==================== */
-/* Description: Insert an element at a user-specified position in an array. */
+/*
+ * Description: Insert an element at a user-specified position in an array.
+ */
 
 #include <stdio.h>
 
@@ -47,7 +49,9 @@ int main()
 
 
 /* ==================== 2. Array Deletion ==================== */
-/* Description: Delete an element from a specified position in an array. */
+/*
+ * Description: Delete an element from a specified position in an array.
+ */
 
 #include <stdio.h>
 
@@ -87,7 +91,9 @@ int main()
 
 
 /* ==================== 3. Array Statistics ==================== */
-/* Description: Find the largest, smallest, second-largest element, sum and average of array elements. */
+/*
+ * Description: Find the largest, smallest, second-largest element, sum and average of array elements.
+ */
 
 #include <stdio.h>
 
@@ -152,7 +158,9 @@ int main()
 
 
 /* ==================== 4. Array Reverse ==================== */
-/* Description: Reverse an array and display the elements in reverse order. */
+/*
+ * Description: Reverse an array and display the elements in reverse order.
+ */
 
 #include <stdio.h>
 
@@ -188,7 +196,9 @@ int main()
     name: "Searching",
     language: "C source file",
     code: `/* ==================== 5. Linear Search ==================== */
-/* Description: Search for an element in an array and count the number of comparisons. */
+/*
+ * Description: Search for an element in an array and count the number of comparisons.
+ */
 
 #include <stdio.h>
 
@@ -230,7 +240,9 @@ int main()
 
 
 /* ==================== 6. Binary Search ==================== */
-/* Description: Search for an element in a sorted array using Binary Search and count comparisons. */
+/*
+ * Description: Search for an element in a sorted array using Binary Search and count comparisons.
+ */
 
 #include <stdio.h>
 
@@ -284,7 +296,9 @@ int main()
     name: "Sorting",
     language: "C source file",
     code: `/* ==================== 7. Bubble Sort ==================== */
-/* Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them. */
+/*
+ * Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them.
+ */
 
 #include <stdio.h>
 
@@ -331,7 +345,9 @@ int main()
 
 
 /* ==================== 8. Selection Sort ==================== */
-/* Description: Repeatedly select the smallest remaining element and place it in its correct position. */
+/*
+ * Description: Repeatedly select the smallest remaining element and place it in its correct position.
+ */
 
 #include <stdio.h>
 
@@ -383,7 +399,9 @@ int main()
 
 
 /* ==================== 9. Insertion Sort ==================== */
-/* Description: Sort an array by inserting each element into its correct position in the already sorted portion. */
+/*
+ * Description: Sort an array by inserting each element into its correct position in the already sorted portion.
+ */
 
 #include <stdio.h>
 
@@ -435,7 +453,9 @@ int main()
 
 
 /* ==================== 10. Quick Sort ==================== */
-/* Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array. */
+/*
+ * Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array.
+ */
 
 #include <stdio.h>
 
@@ -500,7 +520,9 @@ int main()
 
 
 /* ==================== 11. Merge Sort ==================== */
-/* Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order. */
+/*
+ * Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order.
+ */
 
 #include <stdio.h>
 
@@ -570,7 +592,9 @@ int main()
     name: "Factorial & Fibonacci",
     language: "C source file",
     code: `/* ==================== 12. Factorial ==================== */
-/* Description: Calculate the factorial of a number using a recursive function. */
+/*
+ * Description: Calculate the factorial of a number using a recursive function.
+ */
 
 #include <stdio.h>
 
@@ -599,7 +623,9 @@ int main()
 
 
 /* ==================== 13. Fibonacci ==================== */
-/* Description: Generate the Fibonacci series using recursion. */
+/*
+ * Description: Generate the Fibonacci series using recursion.
+ */
 
 #include <stdio.h>
 
@@ -638,7 +664,9 @@ int main()
     name: "Tower Hanoi & Digits",
     language: "C source file",
     code: `/* ==================== 14. Tower Hanoi ==================== */
-/* Description: Transfer disks from Source to Destination using Temporary and count the total movements. */
+/*
+ * Description: Transfer disks from Source to Destination using Temporary and count the total movements.
+ */
 
 #include <stdio.h>
 
@@ -683,7 +711,9 @@ int main()
 
 
 /* ==================== 15. Digit Recursion ==================== */
-/* Description: Calculate the sum of digits, reverse a number and count its digits using recursion. */
+/*
+ * Description: Calculate the sum of digits, reverse a number and count its digits using recursion.
+ */
 
 #include <stdio.h>
 
@@ -736,7 +766,9 @@ int main()
     name: "Stack & Expressions",
     language: "C source file",
     code: `/* ==================== 16. Stack Operations ==================== */
-/* Description: Implement a stack using an array with Push, Pop, Peek and Display operations. */
+/*
+ * Description: Implement a stack using an array with Push, Pop, Peek and Display operations.
+ */
 
 #include <stdio.h>
 
@@ -830,7 +862,9 @@ int main()
 
 
 /* ==================== 17. Balanced Parentheses ==================== */
-/* Description: Check whether opening and closing brackets match correctly using a stack. */
+/*
+ * Description: Check whether opening and closing brackets match correctly using a stack.
+ */
 
 #include <stdio.h>
 #include <string.h>
@@ -883,8 +917,10 @@ int main()
 }
 
 
-/* ==================== 18. Infix Postfix ==================== */
-/* Description: Convert an arithmetic expression from infix notation to postfix notation using a stack. Supports single-character operands (e.g., A+B*C) and operators +, -, *, /, ^. */
+/* ==================== 18. Infix to Postfix ==================== */
+/*
+ * Description: Converts an infix expression into postfix notation using an operator stack.
+ */
 
 #include <stdio.h>
 #include <ctype.h>
@@ -894,15 +930,9 @@ int top = -1;
 
 int precedence(char c)
 {
-    if(c == '^')
-        return 3;
-
-    if(c == '*' || c == '/')
-        return 2;
-
-    if(c == '+' || c == '-')
-        return 1;
-
+    if(c == '^') return 3;
+    if(c == '*' || c == '/') return 2;
+    if(c == '+' || c == '-') return 1;
     return 0;
 }
 
@@ -919,13 +949,11 @@ int main()
         char c = infix[i];
 
         if(isalnum((unsigned char)c))
-        {
             postfix[k++] = c;
-        }
+
         else if(c == '(')
-        {
             stack[++top] = c;
-        }
+
         else if(c == ')')
         {
             while(top != -1 && stack[top] != '(')
@@ -939,21 +967,20 @@ int main()
 
             top--;
         }
+
         else if(c == '+' || c == '-' || c == '*' ||
                 c == '/' || c == '^')
         {
             while(top != -1 && stack[top] != '(' &&
-                  (precedence(stack[top]) > precedence(c) ||
-                  (precedence(stack[top]) == precedence(c) && c != '^')))
-            {
+                 (precedence(stack[top]) > precedence(c) ||
+                 (precedence(stack[top]) == precedence(c) && c != '^')))
                 postfix[k++] = stack[top--];
-            }
 
             stack[++top] = c;
         }
         else
         {
-            printf("Invalid character");
+            printf("Invalid expression");
             return 0;
         }
     }
@@ -974,6 +1001,154 @@ int main()
     printf("Postfix = %s", postfix);
 
     return 0;
+}
+
+
+/* ==================== 36. Postfix Evaluation ==================== */
+/*
+ * Description: Evaluates a postfix expression using a stack and displays the final result.
+ */
+
+#include <stdio.h>
+#include <ctype.h>
+
+int stack[100], top = -1;
+
+int main()
+{
+    char exp[100];
+    int i, a, b, result;
+
+    printf("Enter postfix expression: ");
+    scanf("%99s", exp);
+
+    for(i = 0; exp[i] != '\\0'; i++)
+    {
+        if(isdigit((unsigned char)exp[i]))
+            stack[++top] = exp[i] - '0';
+        else
+        {
+            if(top < 1)
+            {
+                printf("Invalid expression");
+                return 0;
+            }
+
+            b = stack[top--];
+            a = stack[top--];
+
+            switch(exp[i])
+            {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+
+                case '/':
+                    if(b == 0)
+                    {
+                        printf("Division by zero");
+                        return 0;
+                    }
+                    result = a / b;
+                    break;
+
+                default:
+                    printf("Invalid operator");
+                    return 0;
+            }
+
+            stack[++top] = result;
+        }
+    }
+
+    if(top == 0)
+        printf("Result = %d", stack[top]);
+    else
+        printf("Invalid expression");
+
+    return 0;
+}
+
+
+/* ==================== 37. Undo Redo ==================== */
+/*
+ * Description: Implements undo and redo operations using two stacks to restore previous values.
+ */
+
+#include <stdio.h>
+
+#define SIZE 100
+
+int undoStack[SIZE], redoStack[SIZE];
+int uTop = -1, rTop = -1;
+int current = 0;
+
+void undo()
+{
+    if(uTop == -1)
+    {
+        printf("Nothing to undo\\n");
+        return;
+    }
+
+    redoStack[++rTop] = current;
+    current = undoStack[uTop--];
+
+    printf("Current value = %d\\n", current);
+}
+
+void redo()
+{
+    if(rTop == -1)
+    {
+        printf("Nothing to redo\\n");
+        return;
+    }
+
+    undoStack[++uTop] = current;
+    current = redoStack[rTop--];
+
+    printf("Current value = %d\\n", current);
+}
+
+void perform(int x)
+{
+    if(uTop < SIZE - 1)
+        undoStack[++uTop] = current;
+
+    current = x;
+    rTop = -1;
+
+    printf("Current value = %d\\n", current);
+}
+
+int main()
+{
+    int ch, x;
+
+    do
+    {
+        printf("\\n1.Perform 2.Undo 3.Redo 4.Display 5.Exit\\n");
+        scanf("%d", &ch);
+
+        switch(ch)
+        {
+            case 1:
+                printf("Enter value: ");
+                scanf("%d", &x);
+                perform(x);
+                break;
+
+            case 2: undo(); break;
+            case 3: redo(); break;
+            case 4: printf("Current = %d\\n", current); break;
+            case 5: break;
+            default: printf("Invalid choice\\n");
+        }
+
+    } while(ch != 5);
+
+    return 0;
 }`
   },
   {
@@ -981,7 +1156,9 @@ int main()
     name: "Queues",
     language: "C source file",
     code: `/* ==================== 19. Linear Queue ==================== */
-/* Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations. */
+/*
+ * Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations.
+ */
 
 #include <stdio.h>
 
@@ -1072,7 +1249,9 @@ int main()
 
 
 /* ==================== 20. Circular Queue ==================== */
-/* Description: Implement a circular queue using an array to reuse empty positions. */
+/*
+ * Description: Implement a circular queue using an array to reuse empty positions.
+ */
 
 #include <stdio.h>
 
@@ -1181,7 +1360,9 @@ int main()
     name: "Linked Lists",
     language: "C source file",
     code: `/* ==================== 21. Singly Linked List ==================== */
-/* Description: Implement a singly linked list with insertion, deletion, searching and display operations. */
+/*
+ * Description: Implement a singly linked list with insertion, deletion, searching and display operations.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1322,7 +1503,9 @@ int main()
 
 
 /* ==================== 22. Doubly Linked List ==================== */
-/* Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal. */
+/*
+ * Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1464,7 +1647,9 @@ int main()
 
 
 /* ==================== 23. Circular Linked List ==================== */
-/* Description: Implement a circular linked list with insertion, deletion and display operations. */
+/*
+ * Description: Implement a circular linked list with insertion, deletion and display operations.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1601,7 +1786,9 @@ int main()
 
 
 /* ==================== 24. Reverse Linked List ==================== */
-/* Description: Reverse the links of a singly linked list and display the reversed list. */
+/*
+ * Description: Reverse the links of a singly linked list and display the reversed list.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1694,11 +1881,13 @@ int main()
 }`
   },
   {
-    id: "binary-search-tree",
-    name: "Binary Search Tree",
+    id: "trees-heap",
+    name: "Trees & Heap",
     language: "C source file",
     code: `/* ==================== 25. BST Traversals ==================== */
-/* Description: Create a Binary Search Tree by inserting elements and display Inorder, Preorder and Postorder traversals. */
+/*
+ * Description: Create a Binary Search Tree by inserting elements and display Inorder, Preorder and Postorder traversals.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1791,7 +1980,9 @@ int main()
 
 
 /* ==================== 26. BST Search ==================== */
-/* Description: Search for an element in a BST and find its minimum and maximum values. */
+/*
+ * Description: Search for an element in a BST and find its minimum and maximum values.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1894,7 +2085,9 @@ int main()
 
 
 /* ==================== 27. BST Deletion ==================== */
-/* Description: Delete a node from a BST while handling leaf nodes, nodes with one child and nodes with two children. */
+/*
+ * Description: Delete a node from a BST while handling leaf nodes, nodes with one child and nodes with two children.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -2008,6 +2201,60 @@ int main()
     inorder(root);
 
     return 0;
+}
+
+
+/* ==================== 31. Heapify ==================== */
+/*
+ * Description: Convert an array into a Max Heap and display the resulting heap.
+ */
+
+#include <stdio.h>
+
+void heapify(int a[], int n, int i)
+{
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+    int temp;
+
+    if(left < n && a[left] > a[largest])
+        largest = left;
+
+    if(right < n && a[right] > a[largest])
+        largest = right;
+
+    if(largest != i)
+    {
+        temp = a[i];
+        a[i] = a[largest];
+        a[largest] = temp;
+
+        heapify(a, n, largest);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\\n");
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = n / 2 - 1; i >= 0; i--)
+        heapify(a, n, i);
+
+    printf("Max Heap:\\n");
+
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
 }`
   },
   {
@@ -2015,7 +2262,9 @@ int main()
     name: "Graphs (Matrix, BFS & DFS)",
     language: "C source file",
     code: `/* ==================== 28. Graph Matrix ==================== */
-/* Description: Represent a graph using an adjacency matrix and display its connections. */
+/*
+ * Description: Represent a graph using an adjacency matrix and display its connections.
+ */
 
 #include <stdio.h>
 
@@ -2056,7 +2305,9 @@ int main()
 
 
 /* ==================== 29. BFS Traversal ==================== */
-/* Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue. */
+/*
+ * Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue.
+ */
 
 #include <stdio.h>
 
@@ -2120,7 +2371,9 @@ int main()
 
 
 /* ==================== 30. DFS Traversal ==================== */
-/* Description: Perform Depth First Search on a graph using an adjacency matrix and recursion. */
+/*
+ * Description: Perform Depth First Search on a graph using an adjacency matrix and recursion.
+ */
 
 #include <stdio.h>
 
@@ -2178,6 +2431,278 @@ int main()
     printf("DFS Traversal: ");
 
     DFS(start);
+
+    return 0;
+}`
+  },
+  {
+    id: "graph-algorithms",
+    name: "Graph Algorithms (MST & Shortest Path)",
+    language: "C source file",
+    code: `/* ==================== 32. Dijkstra's Algorithm ==================== */
+/*
+ * Description: Find the shortest distance from a source vertex to every other vertex in a weighted graph.
+ * Remember:
+ * - dist[] stores shortest distances.
+ * - visited[] tracks processed vertices.
+ * - Always select the unvisited vertex with minimum distance.
+ * - Dijkstra does not work correctly with negative-weight edges.
+ */
+
+#include <stdio.h>
+
+#define INF 9999
+
+int main()
+{
+    int a[20][20], dist[20], visited[20] = {0};
+    int n, source, i, j, count;
+    int min, u;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter weighted adjacency matrix (0 for no edge):\\n");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+
+            if(i != j && a[i][j] == 0)
+                a[i][j] = INF;
+        }
+    }
+
+    printf("Enter source vertex: ");
+    scanf("%d", &source);
+
+    if(source < 0 || source >= n)
+    {
+        printf("Invalid source");
+        return 0;
+    }
+
+    for(i = 0; i < n; i++)
+        dist[i] = INF;
+
+    dist[source] = 0;
+
+    for(count = 0; count < n - 1; count++)
+    {
+        min = INF;
+        u = -1;
+
+        for(i = 0; i < n; i++)
+        {
+            if(!visited[i] && dist[i] < min)
+            {
+                min = dist[i];
+                u = i;
+            }
+        }
+
+        if(u == -1)
+            break;
+
+        visited[u] = 1;
+
+        for(j = 0; j < n; j++)
+        {
+            if(!visited[j] && a[u][j] != INF &&
+               dist[u] + a[u][j] < dist[j])
+            {
+                dist[j] = dist[u] + a[u][j];
+            }
+        }
+    }
+
+    printf("\\nShortest distances:\\n");
+
+    for(i = 0; i < n; i++)
+    {
+        if(dist[i] == INF)
+            printf("%d -> Unreachable\\n", i);
+        else
+            printf("%d -> %d\\n", i, dist[i]);
+    }
+
+    return 0;
+}
+
+
+/* ==================== 33. Prim's Algorithm ==================== */
+/*
+ * Description: Find the Minimum Spanning Tree (MST) of a connected, undirected, weighted graph.
+ * Remember:
+ * - Start from any vertex.
+ * - Find the minimum edge connecting visited to unvisited vertices.
+ * - Add the new vertex.
+ * - Repeat until n-1 edges are selected.
+ */
+
+#include <stdio.h>
+
+#define INF 9999
+
+int main()
+{
+    int a[20][20], visited[20] = {0};
+    int n, i, j, edges = 0;
+    int min, u = -1, v = -1;
+    int cost = 0;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter weighted adjacency matrix:\\n");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+
+            if(i != j && a[i][j] == 0)
+                a[i][j] = INF;
+        }
+    }
+
+    visited[0] = 1;
+
+    printf("MST Edges:\\n");
+
+    while(edges < n - 1)
+    {
+        min = INF;
+        u = -1;
+        v = -1;
+
+        for(i = 0; i < n; i++)
+        {
+            if(visited[i])
+            {
+                for(j = 0; j < n; j++)
+                {
+                    if(!visited[j] && a[i][j] < min)
+                    {
+                        min = a[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        if(u == -1)
+        {
+            printf("Graph is disconnected");
+            return 0;
+        }
+
+        printf("%d - %d = %d\\n", u, v, min);
+
+        cost += min;
+        visited[v] = 1;
+        edges++;
+    }
+
+    printf("Minimum Cost = %d", cost);
+
+    return 0;
+}
+
+
+/* ==================== 34. Kruskal's Algorithm ==================== */
+/*
+ * Description: Find the Minimum Spanning Tree by selecting edges in increasing order of weight without creating cycles.
+ * Remember:
+ * - Sort all edges by weight.
+ * - Select the smallest edge.
+ * - Check whether it creates a cycle.
+ * - If no cycle, include it.
+ * - Stop after selecting n-1 edges.
+ */
+
+#include <stdio.h>
+
+struct Edge
+{
+    int u, v, w;
+};
+
+int parent[20];
+
+int find(int x)
+{
+    while(parent[x] != x)
+        x = parent[x];
+
+    return x;
+}
+
+void sort(struct Edge e[], int m)
+{
+    int i, j;
+    struct Edge temp;
+
+    for(i = 0; i < m - 1; i++)
+    {
+        for(j = 0; j < m - 1 - i; j++)
+        {
+            if(e[j].w > e[j + 1].w)
+            {
+                temp = e[j];
+                e[j] = e[j + 1];
+                e[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    struct Edge e[200];
+    int n, m, i, count = 0;
+    int cost = 0, u, v;
+
+    printf("Enter vertices and edges: ");
+    scanf("%d%d", &n, &m);
+
+    printf("Enter edges (u v weight):\\n");
+
+    for(i = 0; i < m; i++)
+        scanf("%d%d%d", &e[i].u, &e[i].v, &e[i].w);
+
+    for(i = 0; i < n; i++)
+        parent[i] = i;
+
+    sort(e, m);
+
+    printf("MST Edges:\\n");
+
+    for(i = 0; i < m && count < n - 1; i++)
+    {
+        u = find(e[i].u);
+        v = find(e[i].v);
+
+        if(u != v)
+        {
+            printf("%d - %d = %d\\n",
+                   e[i].u, e[i].v, e[i].w);
+
+            parent[u] = v;
+
+            cost += e[i].w;
+            count++;
+        }
+    }
+
+    if(count != n - 1)
+        printf("Graph is disconnected");
+    else
+        printf("Minimum Cost = %d", cost);
 
     return 0;
 }`

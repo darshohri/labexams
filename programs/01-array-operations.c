@@ -1,5 +1,7 @@
 /* ==================== 1. Array Insertion ==================== */
-/* Description: Insert an element at a user-specified position in an array. */
+/*
+ * Description: Insert an element at a user-specified position in an array.
+ */
 
 #include <stdio.h>
 
@@ -40,7 +42,9 @@ int main()
 
 
 /* ==================== 2. Array Deletion ==================== */
-/* Description: Delete an element from a specified position in an array. */
+/*
+ * Description: Delete an element from a specified position in an array.
+ */
 
 #include <stdio.h>
 
@@ -80,7 +84,9 @@ int main()
 
 
 /* ==================== 3. Array Statistics ==================== */
-/* Description: Find the largest, smallest, second-largest element, sum and average of array elements. */
+/*
+ * Description: Find the largest, smallest, second-largest element, sum and average of array elements.
+ */
 
 #include <stdio.h>
 
@@ -145,7 +151,9 @@ int main()
 
 
 /* ==================== 4. Array Reverse ==================== */
-/* Description: Reverse an array and display the elements in reverse order. */
+/*
+ * Description: Reverse an array and display the elements in reverse order.
+ */
 
 #include <stdio.h>
 

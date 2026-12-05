@@ -1,5 +1,7 @@
 /* ==================== 21. Singly Linked List ==================== */
-/* Description: Implement a singly linked list with insertion, deletion, searching and display operations. */
+/*
+ * Description: Implement a singly linked list with insertion, deletion, searching and display operations.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -140,7 +142,9 @@ int main()
 
 
 /* ==================== 22. Doubly Linked List ==================== */
-/* Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal. */
+/*
+ * Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -282,7 +286,9 @@ int main()
 
 
 /* ==================== 23. Circular Linked List ==================== */
-/* Description: Implement a circular linked list with insertion, deletion and display operations. */
+/*
+ * Description: Implement a circular linked list with insertion, deletion and display operations.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -419,7 +425,9 @@ int main()
 
 
 /* ==================== 24. Reverse Linked List ==================== */
-/* Description: Reverse the links of a singly linked list and display the reversed list. */
+/*
+ * Description: Reverse the links of a singly linked list and display the reversed list.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>

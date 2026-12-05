@@ -1,5 +1,7 @@
 /* ==================== 5. Linear Search ==================== */
-/* Description: Search for an element in an array and count the number of comparisons. */
+/*
+ * Description: Search for an element in an array and count the number of comparisons.
+ */
 
 #include <stdio.h>
 
@@ -41,7 +43,9 @@ int main()
 
 
 /* ==================== 6. Binary Search ==================== */
-/* Description: Search for an element in a sorted array using Binary Search and count comparisons. */
+/*
+ * Description: Search for an element in a sorted array using Binary Search and count comparisons.
+ */
 
 #include <stdio.h>
 

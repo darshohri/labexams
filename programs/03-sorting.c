@@ -1,5 +1,7 @@
 /* ==================== 7. Bubble Sort ==================== */
-/* Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them. */
+/*
+ * Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them.
+ */
 
 #include <stdio.h>
 
@@ -46,7 +48,9 @@ int main()
 
 
 /* ==================== 8. Selection Sort ==================== */
-/* Description: Repeatedly select the smallest remaining element and place it in its correct position. */
+/*
+ * Description: Repeatedly select the smallest remaining element and place it in its correct position.
+ */
 
 #include <stdio.h>
 
@@ -98,7 +102,9 @@ int main()
 
 
 /* ==================== 9. Insertion Sort ==================== */
-/* Description: Sort an array by inserting each element into its correct position in the already sorted portion. */
+/*
+ * Description: Sort an array by inserting each element into its correct position in the already sorted portion.
+ */
 
 #include <stdio.h>
 
@@ -150,7 +156,9 @@ int main()
 
 
 /* ==================== 10. Quick Sort ==================== */
-/* Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array. */
+/*
+ * Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array.
+ */
 
 #include <stdio.h>
 
@@ -215,7 +223,9 @@ int main()
 
 
 /* ==================== 11. Merge Sort ==================== */
-/* Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order. */
+/*
+ * Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order.
+ */
 
 #include <stdio.h>
 

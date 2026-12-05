@@ -1,5 +1,7 @@
 /* ==================== 14. Tower Hanoi ==================== */
-/* Description: Transfer disks from Source to Destination using Temporary and count the total movements. */
+/*
+ * Description: Transfer disks from Source to Destination using Temporary and count the total movements.
+ */
 
 #include <stdio.h>
 
@@ -44,7 +46,9 @@ int main()
 
 
 /* ==================== 15. Digit Recursion ==================== */
-/* Description: Calculate the sum of digits, reverse a number and count its digits using recursion. */
+/*
+ * Description: Calculate the sum of digits, reverse a number and count its digits using recursion.
+ */
 
 #include <stdio.h>
 

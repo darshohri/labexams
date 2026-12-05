@@ -1,5 +1,7 @@
 /* ==================== 28. Graph Matrix ==================== */
-/* Description: Represent a graph using an adjacency matrix and display its connections. */
+/*
+ * Description: Represent a graph using an adjacency matrix and display its connections.
+ */
 
 #include <stdio.h>
 
@@ -40,7 +42,9 @@ int main()
 
 
 /* ==================== 29. BFS Traversal ==================== */
-/* Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue. */
+/*
+ * Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue.
+ */
 
 #include <stdio.h>
 
@@ -104,7 +108,9 @@ int main()
 
 
 /* ==================== 30. DFS Traversal ==================== */
-/* Description: Perform Depth First Search on a graph using an adjacency matrix and recursion. */
+/*
+ * Description: Perform Depth First Search on a graph using an adjacency matrix and recursion.
+ */
 
 #include <stdio.h>
 
