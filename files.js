@@ -1327,7 +1327,7 @@ footer {
   },
   {
     id: 'product-store',
-    name: 'Product Store',
+    name: 'Product Card',
     language: 'Hyper Text Markup Language file',
     code: `<!DOCTYPE html>
 <html lang="en">
