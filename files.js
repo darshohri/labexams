@@ -1,0 +1,1 @@
+window.WDD_FILES = [];

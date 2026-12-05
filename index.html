@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notepad++</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="nppWindow" class="npp-window" data-npp-theme="light" data-code-hidden="true" aria-label="Notepad++ Editor">
+    <!-- 1. Official Notepad++ Menu Bar (Non-Functional, Mnemonic Underlines) -->
+    <nav class="npp-menubar" aria-label="Notepad++ Menu">
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>F</u>ile</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>E</u>dit</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>S</u>earch</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>V</u>iew</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true">E<u>n</u>coding</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>L</u>anguage</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true">Se<u>t</u>tings</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>T</u>ools</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>M</u>acro</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>R</u>un</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>P</u>lugins</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>W</u>indow</button>
+      <button class="npp-menu-item" type="button" tabindex="-1" aria-disabled="true"><u>?</u></button>
+    </nav>
+
+    <!-- 2. Official Notepad++ Standard Toolbar (All icons from Notepad++ repo; Copy icon works) -->
+    <div class="npp-toolbar" role="toolbar" aria-label="Notepad++ Toolbar">
+      <!-- File Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="New">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/newFile.png" data-dark="icons/dark/toolbar/new_off.ico" src="icons/standard/toolbar/newFile.png" alt="New">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Open">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/openFile.png" data-dark="icons/dark/toolbar/open_off.ico" src="icons/standard/toolbar/openFile.png" alt="Open">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Save">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/saveFile.png" data-dark="icons/dark/toolbar/save_dis.ico" src="icons/standard/toolbar/saveFile.png" alt="Save">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Save All">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/saveAll.png" data-dark="icons/dark/toolbar/saveall_dis.ico" src="icons/standard/toolbar/saveAll.png" alt="Save All">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Close">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/closeFile.png" data-dark="icons/dark/toolbar/close_off.ico" src="icons/standard/toolbar/closeFile.png" alt="Close">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Close All">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/closeAll.png" data-dark="icons/dark/toolbar/closeall_off.ico" src="icons/standard/toolbar/closeAll.png" alt="Close All">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Print">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/print.png" data-dark="icons/dark/toolbar/print_off.ico" src="icons/standard/toolbar/print.png" alt="Print">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Clipboard Group (Official Copy icon is functional) -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Cut">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/cut.png" data-dark="icons/dark/toolbar/cut_off.ico" src="icons/standard/toolbar/cut.png" alt="Cut">
+      </button>
+      <button id="nppToolbarCopyIcon" class="npp-tool-btn is-functional" type="button" title="Copy code to clipboard (Shortcut: C)" aria-label="Copy code">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/copy.png" data-dark="icons/dark/toolbar/copy_off.png" src="icons/standard/toolbar/copy.png" alt="Copy">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Paste">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/paste.png" data-dark="icons/dark/toolbar/paste_dis.ico" src="icons/standard/toolbar/paste.png" alt="Paste">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Undo / Redo Group -->
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Undo">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/undo.png" data-dark="icons/dark/toolbar/undo_dis.ico" src="icons/standard/toolbar/undo.png" alt="Undo">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Redo">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/redo.png" data-dark="icons/dark/toolbar/redo_dis.ico" src="icons/standard/toolbar/redo.png" alt="Redo">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Find / Replace Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Find">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/find.png" data-dark="icons/dark/toolbar/find_off.ico" src="icons/standard/toolbar/find.png" alt="Find">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Replace">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/findReplace.png" data-dark="icons/dark/toolbar/findrep_off.ico" src="icons/standard/toolbar/findReplace.png" alt="Replace">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Zoom Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Zoom In">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/zoomIn.png" data-dark="icons/dark/toolbar/zoomIn_off.ico" src="icons/standard/toolbar/zoomIn.png" alt="Zoom In">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Zoom Out">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/zoomOut.png" data-dark="icons/dark/toolbar/zoomOut_off.ico" src="icons/standard/toolbar/zoomOut.png" alt="Zoom Out">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Sync Scroll Group -->
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Synchronize Vertical Scrolling">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/syncV.png" data-dark="icons/dark/toolbar/syncV_dis.ico" src="icons/standard/toolbar/syncV.png" alt="Sync Vertical">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Synchronize Horizontal Scrolling">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/syncH.png" data-dark="icons/dark/toolbar/syncH_dis.ico" src="icons/standard/toolbar/syncH.png" alt="Sync Horizontal">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- View Symbols Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Word wrap">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/wrap.png" data-dark="icons/dark/toolbar/wrap_off.ico" src="icons/standard/toolbar/wrap.png" alt="Word wrap">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Show All Characters">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/allChars.png" data-dark="icons/dark/toolbar/allChars_off.ico" src="icons/standard/toolbar/allChars.png" alt="Show All Characters">
+      </button>
+      <button class="npp-tool-btn is-checked" type="button" tabindex="-1" aria-disabled="true" title="Show Indent Guide">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/indentGuide.png" data-dark="icons/dark/toolbar/indentGuide_off.ico" src="icons/standard/toolbar/indentGuide.png" alt="Show Indent Guide">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Panels Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="User Defined Language">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/udl.png" data-dark="icons/dark/toolbar/udl_off.ico" src="icons/standard/toolbar/udl.png" alt="UDL">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Document Map">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/docMap.png" data-dark="icons/dark/toolbar/docMap_off.ico" src="icons/standard/toolbar/docMap.png" alt="Document Map">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Document List">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/docList.png" data-dark="icons/dark/toolbar/docList_off.ico" src="icons/standard/toolbar/docList.png" alt="Document List">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Function List">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/funcList.png" data-dark="icons/dark/toolbar/funcList_off.ico" src="icons/standard/toolbar/funcList.png" alt="Function List">
+      </button>
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Folder as Workspace">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/fileBrowser.png" data-dark="icons/dark/toolbar/fileBrowser_off.ico" src="icons/standard/toolbar/fileBrowser.png" alt="Folder as Workspace">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Monitoring -->
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Monitoring (tail -f)">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/monitoring.png" data-dark="icons/dark/toolbar/monitoring_dis.ico" src="icons/standard/toolbar/monitoring.png" alt="Monitoring">
+      </button>
+
+      <span class="npp-tool-sep"></span>
+
+      <!-- Macro Group -->
+      <button class="npp-tool-btn" type="button" tabindex="-1" aria-disabled="true" title="Start Recording">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/startRecord.png" data-dark="icons/dark/toolbar/startrecord_off.ico" src="icons/standard/toolbar/startRecord.png" alt="Start Recording">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Stop Recording">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/stopRecord.png" data-dark="icons/dark/toolbar/stoprecord_dis.ico" src="icons/standard/toolbar/stopRecord.png" alt="Stop Recording">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Playback">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/playRecord.png" data-dark="icons/dark/toolbar/playrecord_dis.ico" src="icons/standard/toolbar/playRecord.png" alt="Playback">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Run a Macro Multiple Times">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/playRecord_m.png" data-dark="icons/dark/toolbar/playrecord_m_dis.ico" src="icons/standard/toolbar/playRecord_m.png" alt="Run Multiple">
+      </button>
+      <button class="npp-tool-btn is-muted" type="button" tabindex="-1" aria-disabled="true" title="Save Current Recorded Macro">
+        <img class="npp-icon-img" data-light="icons/standard/toolbar/saveRecord.png" data-dark="icons/dark/toolbar/saverecord_dis.ico" src="icons/standard/toolbar/saveRecord.png" alt="Save Macro">
+      </button>
+      <button id="nppToolbarEyeBtn" class="npp-tool-btn is-functional npp-toolbar-eye" type="button" title="Show code (Shortcut: S or Ctrl+S)" aria-label="Show code">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M1.8 8s2.3-4 6.2-4 6.2 4 6.2 4-2.3 4-6.2 4-6.2-4-6.2-4z" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 3. Search Bar + Copy / Output / Hide / Theme Utility Strip -->
+    <div class="npp-search-strip">
+      <div class="npp-search-box">
+        <img class="npp-search-icon" data-light="icons/standard/toolbar/find.png" data-dark="icons/dark/toolbar/find_off.ico" src="icons/standard/toolbar/find.png" alt="">
+        <input id="nppFileSearch" class="npp-search-input" type="text" placeholder="Search file name..." autocomplete="off">
+        <button id="nppSearchClear" class="npp-search-clear" type="button" title="Clear search">×</button>
+      </div>
+      <span id="nppSearchMeta" class="npp-search-meta">4 files</span>
+
+      <div class="npp-action-group">
+        <span id="nppCopyToast" class="npp-copy-toast" aria-live="polite"></span>
+
+        <button id="nppCopyBtn" class="npp-util-btn" type="button" title="Copy code to clipboard (Shortcut: C)" aria-label="Copy code">
+          <img class="npp-icon-img" data-light="icons/standard/toolbar/copy.png" data-dark="icons/dark/toolbar/copy_off.png" src="icons/standard/toolbar/copy.png" alt="">
+          <span>Copy</span>
+        </button>
+
+        <button id="nppCopyAllBtn" class="npp-util-btn" type="button" title="Copy all codes in order (Shortcut: Ctrl+C)" aria-label="Copy all codes">
+          <img class="npp-icon-img" data-light="icons/standard/toolbar/copy.png" data-dark="icons/dark/toolbar/copy_off.png" src="icons/standard/toolbar/copy.png" alt="">
+          <span>Copy All</span>
+        </button>
+
+        <button id="nppOutputBtn" class="npp-util-btn" type="button" title="Run output in browser" aria-label="Show output in browser">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>
+            <polygon points="6.5,5 12,8 6.5,11" fill="#16a34a"/>
+          </svg>
+          <span>Output</span>
+        </button>
+
+        <button id="nppHideBtn" class="npp-util-btn npp-hide-btn active" type="button" title="Show code (Shortcut: S or Ctrl+S)" aria-pressed="true" aria-label="Show code">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M1.8 8s2.3-4 6.2-4 6.2 4 6.2 4-2.3 4-6.2 4-6.2-4-6.2-4z" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+            <path class="npp-hide-slash" d="M3 13L13 3" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>Show</span>
+        </button>
+
+        <span class="npp-tool-sep"></span>
+
+        <button id="nppThemeToggle" class="npp-util-btn" type="button" title="Switch Light / Dark Theme (Shortcut: T)">
+          <span id="nppThemeIcon">🌙</span>
+          <span id="nppThemeLabel">Dark Theme</span>
+        </button>
+
+        <a id="nppStarLink" class="npp-util-btn npp-star-btn" href="https://gemini.google.com/app?hl=en-IN" target="_blank" rel="noopener noreferrer" title="Open Gemini" aria-label="Open Gemini">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5l1.95 4.05L14.4 6.2l-3.2 3.12.76 4.43L8 11.65l-3.96 2.1.76-4.43L1.6 6.2l4.45-.65L8 1.5z" fill="#f59e0b" stroke="#d97706" stroke-width="1" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. Official Notepad++ File Tabs Strip -->
+    <div id="nppTabBar" class="npp-tabbar" role="tablist" aria-label="Open files"></div>
+
+    <!-- 5. Official Notepad++ Code Editor Workspace -->
+    <div class="npp-editor-wrap">
+      <div class="npp-editor-table">
+        <div class="npp-gutter" aria-hidden="true">
+          <div id="nppLineNums" class="npp-line-nums"></div>
+          <div id="nppFoldCol" class="npp-fold-col"></div>
+        </div>
+        <div class="npp-code-stage">
+          <div id="nppCodeArea" class="npp-code-area" role="region" aria-label="Code Viewer"></div>
+          <textarea id="nppCodeEditor" class="npp-code-editor" spellcheck="false" wrap="off" aria-label="Notepad++ editor"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Official Notepad++ Status Bar -->
+    <footer class="npp-statusbar">
+      <span id="nppStatusLang">Hyper Text Markup Language file</span>
+      <div class="npp-status-right">
+        <span id="nppStatusLength" class="npp-status-seg">length : 0 &nbsp;&nbsp; lines : 0</span>
+        <span id="nppStatusPos" class="npp-status-seg">Ln : 1 &nbsp;&nbsp; Col : 1 &nbsp;&nbsp; Pos : 1</span>
+        <span class="npp-status-seg">Windows (CR LF)</span>
+        <span class="npp-status-seg">UTF-8</span>
+        <span class="npp-status-seg">INS</span>
+      </div>
+    </footer>
+  </section>
+
+  <script src="files.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
