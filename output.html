@@ -163,6 +163,28 @@
         htmlToRender = genericHtml;
       }
 
+      if (file.language === 'C source file' || (!multiSections && !regSections && !genericHtml && !/^\s*</.test(file.code))) {
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+        htmlToRender =
+          '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+          '<title>' + escapeHtml(file.name) + '</title>' +
+          '<style>body{font-family:Segoe UI,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px;}' +
+          '.wrap{max-width:900px;margin:0 auto;}h1{font-size:20px;margin:0 0 8px;}' +
+          '.note{color:#94a3b8;font-size:14px;margin:0 0 16px;}' +
+          'pre{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:16px;overflow:auto;font-family:Consolas,monospace;font-size:13px;line-height:1.5;color:#f8fafc;}</style>' +
+          '</head><body><div class="wrap"><h1>' + escapeHtml(file.name) + '</h1>' +
+          '<p class="note">C source file — compile and run with <code>gcc program.c -o program &amp;&amp; ./program</code>.</p>' +
+          '<pre>' + escapeHtml(file.code) + '</pre></div></body></html>';
+      }
+
       var fallbackTitle = file.name;
       document.open();
       document.write(htmlToRender);

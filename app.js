@@ -362,6 +362,109 @@
     });
   }
 
+  function highlightCCode(code) {
+    const lines = code.split('\n');
+    let inBlockComment = false;
+    const cKeywords = new Set([
+      'int', 'char', 'float', 'double', 'void', 'long', 'short', 'unsigned',
+      'signed', 'struct', 'typedef', 'enum', 'union', 'const', 'static',
+      'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default',
+      'break', 'continue', 'return', 'sizeof', 'NULL'
+    ]);
+
+    return lines.map((line) => {
+      if (line === '') return ' ';
+      let out = '';
+      let i = 0;
+      const len = line.length;
+
+      while (i < len) {
+        if (inBlockComment) {
+          const endIdx = line.indexOf('*/', i);
+          if (endIdx === -1) {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+            i = len;
+          } else {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i, endIdx + 2))}</span>`;
+            inBlockComment = false;
+            i = endIdx + 2;
+          }
+          continue;
+        }
+
+        if (i === 0 && /^\s*#/.test(line)) {
+          const directiveMatch = line.match(/^(\s*#[a-zA-Z_]+)(.*)$/);
+          if (directiveMatch) {
+            out += `<span class="tok-keyword">${escapeHtml(directiveMatch[1])}</span>`;
+            const rest = directiveMatch[2];
+            const includeMatch = rest.match(/^(\s*)(<[^>]+>|"[^"]+")(.*)$/);
+            if (includeMatch) {
+              out += `${escapeHtml(includeMatch[1])}<span class="tok-string">${escapeHtml(includeMatch[2])}</span>${escapeHtml(includeMatch[3])}`;
+            } else {
+              out += escapeHtml(rest);
+            }
+            break;
+          }
+        }
+
+        if (line[i] === '/' && line[i + 1] === '*') {
+          const endIdx = line.indexOf('*/', i + 2);
+          if (endIdx === -1) {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+            inBlockComment = true;
+            i = len;
+          } else {
+            out += `<span class="tok-comment">${escapeHtml(line.slice(i, endIdx + 2))}</span>`;
+            i = endIdx + 2;
+          }
+          continue;
+        }
+
+        if (line[i] === '/' && line[i + 1] === '/') {
+          out += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+          break;
+        }
+
+        if (line[i] === '"' || line[i] === "'") {
+          const quote = line[i];
+          let j = i + 1;
+          while (j < len && line[j] !== quote) {
+            if (line[j] === '\\') j++;
+            j++;
+          }
+          const strToken = line.slice(i, Math.min(j + 1, len));
+          out += `<span class="tok-string">${escapeHtml(strToken)}</span>`;
+          i = j + 1;
+          continue;
+        }
+
+        if (/[a-zA-Z_]/.test(line[i])) {
+          let j = i;
+          while (j < len && /[a-zA-Z0-9_]/.test(line[j])) j++;
+          const word = line.slice(i, j);
+          out += cKeywords.has(word)
+            ? `<span class="tok-keyword">${escapeHtml(word)}</span>`
+            : escapeHtml(word);
+          i = j;
+          continue;
+        }
+
+        if (/\d/.test(line[i])) {
+          let j = i;
+          while (j < len && /[\d.]/.test(line[j])) j++;
+          out += `<span class="tok-number">${escapeHtml(line.slice(i, j))}</span>`;
+          i = j;
+          continue;
+        }
+
+        out += escapeHtml(line[i]);
+        i++;
+      }
+
+      return out === '' ? ' ' : out;
+    });
+  }
+
   // =========================================================
   // 3. SEARCH ORDERING & TABS RENDERING
   // =========================================================
@@ -467,8 +570,12 @@
   // =========================================================
   // 4. EDITOR & STATUS BAR RENDERING
   // =========================================================
-  function isFoldStartLine(rawLine) {
+  function isFoldStartLine(rawLine, isCFile = false) {
     const trimmed = rawLine.trim();
+    if (isCFile) {
+      if (trimmed.startsWith('/*') && !trimmed.includes('*/')) return true;
+      return trimmed === '{' || (trimmed.endsWith('{') && !trimmed.includes('}'));
+    }
     if (!trimmed.startsWith('<') || trimmed.startsWith('</') || trimmed.startsWith('<!')) {
       return false;
     }
@@ -538,9 +645,12 @@
       }
     }
 
+    const isCFile = Boolean(file && file.language === 'C source file');
     const bufferLines = bufferText.split('\n');
     const totalLines = Math.max(1, bufferLines.length);
-    const highlightedLines = isCodeHidden ? null : highlightHtmlCode(bufferText);
+    const highlightedLines = isCodeHidden
+      ? null
+      : (isCFile ? highlightCCode(bufferText) : highlightHtmlCode(bufferText));
 
     activeLineNumber = Math.max(1, Math.min(activeLineNumber, totalLines));
     nppStatusLength.innerHTML = `length : ${bufferText.length} &nbsp;&nbsp; lines : ${totalLines}`;
@@ -564,7 +674,7 @@
 
       const foldDiv = document.createElement('div');
       foldDiv.className = 'npp-fold-cell';
-      if (!isCodeHidden && isFoldStartLine(rawLine)) {
+      if (!isCodeHidden && isFoldStartLine(rawLine, isCFile)) {
         const box = document.createElement('span');
         box.className = 'npp-fold-box';
         box.textContent = '-';
@@ -721,6 +831,9 @@
   }
 
   function formatClipboardText(file) {
+    if (/^\s*(<!--|\/\*)/.test(file.code)) {
+      return file.code;
+    }
     const header = /^\s*</.test(file.code)
       ? `<!-- ${file.name} -->`
       : `/* ${file.name} */`;
