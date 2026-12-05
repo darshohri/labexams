@@ -2,13 +2,11 @@
 
 window.WDD_FILES = [
   {
-    id: "array-insertion",
-    name: "1. Array Insertion",
+    id: "array-operations",
+    name: "Array Operations",
     language: "C source file",
-    code: `/*
- * 1. Array Insertion
- * Description: Insert an element at a user-specified position in an array.
- */
+    code: `/* ==================== 1. Array Insertion ==================== */
+/* Description: Insert an element at a user-specified position in an array. */
 
 #include <stdio.h>
 
@@ -45,16 +43,11 @@ int main()
     }
 
     return 0;
-}`
-  },
-  {
-    id: "array-deletion",
-    name: "2. Array Deletion",
-    language: "C source file",
-    code: `/*
- * 2. Array Deletion
- * Description: Delete an element from a specified position in an array.
- */
+}
+
+
+/* ==================== 2. Array Deletion ==================== */
+/* Description: Delete an element from a specified position in an array. */
 
 #include <stdio.h>
 
@@ -90,16 +83,11 @@ int main()
     }
 
     return 0;
-}`
-  },
-  {
-    id: "array-statistics",
-    name: "3. Array Statistics",
-    language: "C source file",
-    code: `/*
- * 3. Array Statistics
- * Description: Find the largest, smallest, second-largest element, sum and average of array elements.
- */
+}
+
+
+/* ==================== 3. Array Statistics ==================== */
+/* Description: Find the largest, smallest, second-largest element, sum and average of array elements. */
 
 #include <stdio.h>
 
@@ -160,16 +148,11 @@ int main()
         printf("No second largest distinct element");
 
     return 0;
-}`
-  },
-  {
-    id: "array-reverse",
-    name: "4. Array Reverse",
-    language: "C source file",
-    code: `/*
- * 4. Array Reverse
- * Description: Reverse an array and display the elements in reverse order.
- */
+}
+
+
+/* ==================== 4. Array Reverse ==================== */
+/* Description: Reverse an array and display the elements in reverse order. */
 
 #include <stdio.h>
 
@@ -201,13 +184,11 @@ int main()
 }`
   },
   {
-    id: "linear-search",
-    name: "5. Linear Search",
+    id: "searching",
+    name: "Searching",
     language: "C source file",
-    code: `/*
- * 5. Linear Search
- * Description: Search for an element in an array and count the number of comparisons.
- */
+    code: `/* ==================== 5. Linear Search ==================== */
+/* Description: Search for an element in an array and count the number of comparisons. */
 
 #include <stdio.h>
 
@@ -245,16 +226,11 @@ int main()
     printf("Comparisons = %d", count);
 
     return 0;
-}`
-  },
-  {
-    id: "binary-search",
-    name: "6. Binary Search",
-    language: "C source file",
-    code: `/*
- * 6. Binary Search
- * Description: Search for an element in a sorted array using Binary Search and count comparisons.
- */
+}
+
+
+/* ==================== 6. Binary Search ==================== */
+/* Description: Search for an element in a sorted array using Binary Search and count comparisons. */
 
 #include <stdio.h>
 
@@ -304,13 +280,11 @@ int main()
 }`
   },
   {
-    id: "bubble-sort",
-    name: "7. Bubble Sort",
+    id: "sorting",
+    name: "Sorting",
     language: "C source file",
-    code: `/*
- * 7. Bubble Sort
- * Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them.
- */
+    code: `/* ==================== 7. Bubble Sort ==================== */
+/* Description: Sort elements in ascending order by repeatedly comparing neighbouring elements and swapping them. */
 
 #include <stdio.h>
 
@@ -353,16 +327,11 @@ int main()
     printf("\\nSwaps = %d", swaps);
 
     return 0;
-}`
-  },
-  {
-    id: "selection-sort",
-    name: "8. Selection Sort",
-    language: "C source file",
-    code: `/*
- * 8. Selection Sort
- * Description: Repeatedly select the smallest remaining element and place it in its correct position.
- */
+}
+
+
+/* ==================== 8. Selection Sort ==================== */
+/* Description: Repeatedly select the smallest remaining element and place it in its correct position. */
 
 #include <stdio.h>
 
@@ -410,16 +379,11 @@ int main()
     printf("\\nSwaps = %d", swaps);
 
     return 0;
-}`
-  },
-  {
-    id: "insertion-sort",
-    name: "9. Insertion Sort",
-    language: "C source file",
-    code: `/*
- * 9. Insertion Sort
- * Description: Sort an array by inserting each element into its correct position in the already sorted portion.
- */
+}
+
+
+/* ==================== 9. Insertion Sort ==================== */
+/* Description: Sort an array by inserting each element into its correct position in the already sorted portion. */
 
 #include <stdio.h>
 
@@ -467,16 +431,11 @@ int main()
     printf("\\nShifts = %d", shifts);
 
     return 0;
-}`
-  },
-  {
-    id: "quick-sort",
-    name: "10. Quick Sort",
-    language: "C source file",
-    code: `/*
- * 10. Quick Sort
- * Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array.
- */
+}
+
+
+/* ==================== 10. Quick Sort ==================== */
+/* Description: Sort an array using the Quick Sort algorithm by selecting a pivot and partitioning the array. */
 
 #include <stdio.h>
 
@@ -537,16 +496,11 @@ int main()
         printf("%d ", a[i]);
 
     return 0;
-}`
-  },
-  {
-    id: "merge-sort",
-    name: "11. Merge Sort",
-    language: "C source file",
-    code: `/*
- * 11. Merge Sort
- * Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order.
- */
+}
+
+
+/* ==================== 11. Merge Sort ==================== */
+/* Description: Sort an array by recursively dividing it into smaller arrays and merging them in sorted order. */
 
 #include <stdio.h>
 
@@ -612,13 +566,11 @@ int main()
 }`
   },
   {
-    id: "factorial",
-    name: "12. Factorial",
+    id: "factorial-fibonacci",
+    name: "Factorial & Fibonacci",
     language: "C source file",
-    code: `/*
- * 12. Factorial
- * Description: Calculate the factorial of a number using a recursive function.
- */
+    code: `/* ==================== 12. Factorial ==================== */
+/* Description: Calculate the factorial of a number using a recursive function. */
 
 #include <stdio.h>
 
@@ -643,16 +595,11 @@ int main()
         printf("Factorial = %d", factorial(n));
 
     return 0;
-}`
-  },
-  {
-    id: "fibonacci",
-    name: "13. Fibonacci",
-    language: "C source file",
-    code: `/*
- * 13. Fibonacci
- * Description: Generate the Fibonacci series using recursion.
- */
+}
+
+
+/* ==================== 13. Fibonacci ==================== */
+/* Description: Generate the Fibonacci series using recursion. */
 
 #include <stdio.h>
 
@@ -687,13 +634,11 @@ int main()
 }`
   },
   {
-    id: "tower-hanoi",
-    name: "14. Tower Hanoi",
+    id: "recursion-hanoi-digits",
+    name: "Tower Hanoi & Digits",
     language: "C source file",
-    code: `/*
- * 14. Tower Hanoi
- * Description: Transfer disks from Source to Destination using Temporary and count the total movements.
- */
+    code: `/* ==================== 14. Tower Hanoi ==================== */
+/* Description: Transfer disks from Source to Destination using Temporary and count the total movements. */
 
 #include <stdio.h>
 
@@ -734,16 +679,11 @@ int main()
     printf("Total movements = %d", count);
 
     return 0;
-}`
-  },
-  {
-    id: "digit-recursion",
-    name: "15. Digit Recursion",
-    language: "C source file",
-    code: `/*
- * 15. Digit Recursion
- * Description: Calculate the sum of digits, reverse a number and count its digits using recursion.
- */
+}
+
+
+/* ==================== 15. Digit Recursion ==================== */
+/* Description: Calculate the sum of digits, reverse a number and count its digits using recursion. */
 
 #include <stdio.h>
 
@@ -792,13 +732,11 @@ int main()
 }`
   },
   {
-    id: "stack-operations",
-    name: "16. Stack Operations",
+    id: "stack-expressions",
+    name: "Stack & Expressions",
     language: "C source file",
-    code: `/*
- * 16. Stack Operations
- * Description: Implement a stack using an array with Push, Pop, Peek and Display operations.
- */
+    code: `/* ==================== 16. Stack Operations ==================== */
+/* Description: Implement a stack using an array with Push, Pop, Peek and Display operations. */
 
 #include <stdio.h>
 
@@ -888,16 +826,11 @@ int main()
     } while(ch != 5);
 
     return 0;
-}`
-  },
-  {
-    id: "balanced-parentheses",
-    name: "17. Balanced Parentheses",
-    language: "C source file",
-    code: `/*
- * 17. Balanced Parentheses
- * Description: Check whether opening and closing brackets match correctly using a stack.
- */
+}
+
+
+/* ==================== 17. Balanced Parentheses ==================== */
+/* Description: Check whether opening and closing brackets match correctly using a stack. */
 
 #include <stdio.h>
 #include <string.h>
@@ -947,16 +880,11 @@ int main()
         printf("Unbalanced Expression");
 
     return 0;
-}`
-  },
-  {
-    id: "infix-postfix",
-    name: "18. Infix Postfix",
-    language: "C source file",
-    code: `/*
- * 18. Infix Postfix
- * Description: Convert an arithmetic expression from infix notation to postfix notation using a stack. Supports single-character operands (e.g., A+B*C) and operators +, -, *, /, ^.
- */
+}
+
+
+/* ==================== 18. Infix Postfix ==================== */
+/* Description: Convert an arithmetic expression from infix notation to postfix notation using a stack. Supports single-character operands (e.g., A+B*C) and operators +, -, *, /, ^. */
 
 #include <stdio.h>
 #include <ctype.h>
@@ -1049,13 +977,11 @@ int main()
 }`
   },
   {
-    id: "linear-queue",
-    name: "19. Linear Queue",
+    id: "queues",
+    name: "Queues",
     language: "C source file",
-    code: `/*
- * 19. Linear Queue
- * Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations.
- */
+    code: `/* ==================== 19. Linear Queue ==================== */
+/* Description: Implement a linear queue using an array with Enqueue, Dequeue and Display operations. */
 
 #include <stdio.h>
 
@@ -1142,16 +1068,11 @@ int main()
     } while(ch != 4);
 
     return 0;
-}`
-  },
-  {
-    id: "circular-queue",
-    name: "20. Circular Queue",
-    language: "C source file",
-    code: `/*
- * 20. Circular Queue
- * Description: Implement a circular queue using an array to reuse empty positions.
- */
+}
+
+
+/* ==================== 20. Circular Queue ==================== */
+/* Description: Implement a circular queue using an array to reuse empty positions. */
 
 #include <stdio.h>
 
@@ -1256,13 +1177,11 @@ int main()
 }`
   },
   {
-    id: "singly-linked-list",
-    name: "21. Singly Linked List",
+    id: "linked-lists",
+    name: "Linked Lists",
     language: "C source file",
-    code: `/*
- * 21. Singly Linked List
- * Description: Implement a singly linked list with insertion, deletion, searching and display operations.
- */
+    code: `/* ==================== 21. Singly Linked List ==================== */
+/* Description: Implement a singly linked list with insertion, deletion, searching and display operations. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1399,16 +1318,11 @@ int main()
     } while(ch != 5);
 
     return 0;
-}`
-  },
-  {
-    id: "doubly-linked-list",
-    name: "22. Doubly Linked List",
-    language: "C source file",
-    code: `/*
- * 22. Doubly Linked List
- * Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal.
- */
+}
+
+
+/* ==================== 22. Doubly Linked List ==================== */
+/* Description: Implement a doubly linked list with insertion, deletion and forward/backward traversal. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1546,16 +1460,11 @@ int main()
     } while(ch != 5);
 
     return 0;
-}`
-  },
-  {
-    id: "circular-linked-list",
-    name: "23. Circular Linked List",
-    language: "C source file",
-    code: `/*
- * 23. Circular Linked List
- * Description: Implement a circular linked list with insertion, deletion and display operations.
- */
+}
+
+
+/* ==================== 23. Circular Linked List ==================== */
+/* Description: Implement a circular linked list with insertion, deletion and display operations. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1688,16 +1597,11 @@ int main()
     } while(ch != 4);
 
     return 0;
-}`
-  },
-  {
-    id: "reverse-linked-list",
-    name: "24. Reverse Linked List",
-    language: "C source file",
-    code: `/*
- * 24. Reverse Linked List
- * Description: Reverse the links of a singly linked list and display the reversed list.
- */
+}
+
+
+/* ==================== 24. Reverse Linked List ==================== */
+/* Description: Reverse the links of a singly linked list and display the reversed list. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1790,13 +1694,11 @@ int main()
 }`
   },
   {
-    id: "bst-traversals",
-    name: "25. BST Traversals",
+    id: "binary-search-tree",
+    name: "Binary Search Tree",
     language: "C source file",
-    code: `/*
- * 25. BST Traversals
- * Description: Create a Binary Search Tree by inserting elements and display Inorder, Preorder and Postorder traversals.
- */
+    code: `/* ==================== 25. BST Traversals ==================== */
+/* Description: Create a Binary Search Tree by inserting elements and display Inorder, Preorder and Postorder traversals. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1885,16 +1787,11 @@ int main()
     postorder(root);
 
     return 0;
-}`
-  },
-  {
-    id: "bst-search",
-    name: "26. BST Search",
-    language: "C source file",
-    code: `/*
- * 26. BST Search
- * Description: Search for an element in a BST and find its minimum and maximum values.
- */
+}
+
+
+/* ==================== 26. BST Search ==================== */
+/* Description: Search for an element in a BST and find its minimum and maximum values. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1993,16 +1890,11 @@ int main()
     }
 
     return 0;
-}`
-  },
-  {
-    id: "bst-deletion",
-    name: "27. BST Deletion",
-    language: "C source file",
-    code: `/*
- * 27. BST Deletion
- * Description: Delete a node from a BST while handling leaf nodes, nodes with one child and nodes with two children.
- */
+}
+
+
+/* ==================== 27. BST Deletion ==================== */
+/* Description: Delete a node from a BST while handling leaf nodes, nodes with one child and nodes with two children. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -2119,13 +2011,11 @@ int main()
 }`
   },
   {
-    id: "graph-matrix",
-    name: "28. Graph Matrix",
+    id: "graphs-bfs-dfs",
+    name: "Graphs (Matrix, BFS & DFS)",
     language: "C source file",
-    code: `/*
- * 28. Graph Matrix
- * Description: Represent a graph using an adjacency matrix and display its connections.
- */
+    code: `/* ==================== 28. Graph Matrix ==================== */
+/* Description: Represent a graph using an adjacency matrix and display its connections. */
 
 #include <stdio.h>
 
@@ -2162,16 +2052,11 @@ int main()
     }
 
     return 0;
-}`
-  },
-  {
-    id: "bfs-traversal",
-    name: "29. BFS Traversal",
-    language: "C source file",
-    code: `/*
- * 29. BFS Traversal
- * Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue.
- */
+}
+
+
+/* ==================== 29. BFS Traversal ==================== */
+/* Description: Perform Breadth First Search on a graph using an adjacency matrix and a queue. */
 
 #include <stdio.h>
 
@@ -2231,16 +2116,11 @@ int main()
     }
 
     return 0;
-}`
-  },
-  {
-    id: "dfs-traversal",
-    name: "30. DFS Traversal",
-    language: "C source file",
-    code: `/*
- * 30. DFS Traversal
- * Description: Perform Depth First Search on a graph using an adjacency matrix and recursion.
- */
+}
+
+
+/* ==================== 30. DFS Traversal ==================== */
+/* Description: Perform Depth First Search on a graph using an adjacency matrix and recursion. */
 
 #include <stdio.h>
 

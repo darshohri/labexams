@@ -374,6 +374,9 @@
 
     return lines.map((line) => {
       if (line === '') return ' ';
+      if (/^\/\*\s*=+.*=+\s*\*\/$/.test(line.trim())) {
+        return `<span class="tok-comment tok-section-comment">${escapeHtml(line)}</span>`;
+      }
       let out = '';
       let i = 0;
       const len = line.length;
