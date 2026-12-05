@@ -2580,6 +2580,56 @@ document.write("Remark = " + getRemark(average));
 </script>
 </body>
 </html>`
+  },
+  {
+    id: 'simple-interest',
+    name: 'Simple Interest',
+    language: 'Hyper Text Markup Language file',
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Interest Calculator</title>
+</head>
+<body>
+    <h2>Simple Interest Calculator</h2>
+
+    <label for="principal">Principal:</label>
+    <input type="text" id="principal"><br><br>
+
+    <label for="rate">Rate:</label>
+    <input type="text" id="rate"><br><br>
+
+    <label for="years">Years:</label>
+    <input type="text" id="years"><br><br>
+
+    <button onclick="calcSI()">Calculate</button>
+    <br><br>
+    <div id="result"></div>
+
+    <script>
+        function calcSI() {
+            var pVal = document.getElementById("principal").value.trim();
+            var rVal = document.getElementById("rate").value.trim();
+            var tVal = document.getElementById("years").value.trim();
+            var res = document.getElementById("result");
+
+            var p = Number(pVal);
+            var r = Number(rVal);
+            var t = Number(tVal);
+
+            if (pVal === "" || rVal === "" || tVal === "" || isNaN(p) || isNaN(r) || isNaN(t)) {
+                res.innerText = "Enter valid numbers";
+                return;
+            }
+
+            var si = (p * r * t) / 100;
+            var status = si > 5000 ? "High Interest" : "Normal Interest";
+            res.innerHTML = "Simple Interest = " + si + "<br>" + status;
+        }
+    </script>
+</body>
+</html>`
   }
 ];
 
