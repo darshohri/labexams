@@ -2573,10 +2573,10 @@ int main()
   },
   {
     id: "heapify",
-    name: "34. Heapify",
+    name: "34. Max Heapify",
     language: "C source file",
     code: `/*
- * 34. Heapify
+ * 34. Max Heapify
  * Description: Convert an array into a Max Heap and display the resulting heap.
  */
 
@@ -2629,11 +2629,66 @@ int main()
 }`
   },
   {
-    id: "postfix-evaluation",
-    name: "35. Postfix Evaluation",
+    id: "min-heapify",
+    name: "35. Min Heapify",
     language: "C source file",
     code: `/*
- * 35. Postfix Evaluation
+ * 35. Min Heapify
+ * Description: Converts a binary tree represented as an array into a min heap, where every parent node is smaller than or equal to its children.
+ */
+
+#include <stdio.h>
+
+void minHeapify(int a[], int n, int i)
+{
+    int smallest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+    int temp;
+
+    if(left < n && a[left] < a[smallest])
+        smallest = left;
+
+    if(right < n && a[right] < a[smallest])
+        smallest = right;
+
+    if(smallest != i)
+    {
+        temp = a[i];
+        a[i] = a[smallest];
+        a[smallest] = temp;
+
+        minHeapify(a, n, smallest);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = n / 2 - 1; i >= 0; i--)
+        minHeapify(a, n, i);
+
+    printf("Min Heap: ");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}`
+  },
+  {
+    id: "postfix-evaluation",
+    name: "36. Postfix Evaluation",
+    language: "C source file",
+    code: `/*
+ * 36. Postfix Evaluation
  * Description: Evaluates a postfix expression using a stack and displays the final result.
  */
 
@@ -2699,10 +2754,10 @@ int main()
   },
   {
     id: "undo-redo",
-    name: "36. Undo Redo",
+    name: "37. Undo Redo",
     language: "C source file",
     code: `/*
- * 36. Undo Redo
+ * 37. Undo Redo
  * Description: Implements undo and redo operations using two stacks to restore previous values.
  */
 

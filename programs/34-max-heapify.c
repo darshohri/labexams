@@ -1,5 +1,5 @@
 /*
- * 34. Heapify
+ * 34. Max Heapify
  * Description: Convert an array into a Max Heap and display the resulting heap.
  */
 
